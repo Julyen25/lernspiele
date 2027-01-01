@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Résultats de la classe</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Ma classe</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>
 :root{--ink:#17324a;--sky:#a9def2;--sun:#ffd447;--ligne:#d5e3ea}
@@ -21,14 +21,38 @@ th{font-size:14px;white-space:nowrap}.n{text-align:right;white-space:nowrap}
 tr:last-child td{border:0}.bilan th,.bilan td{text-align:center;padding:8px 6px;border-left:1px solid var(--ligne)}.bilan th:first-child,.bilan td:first-child{text-align:left;border-left:0;position:sticky;left:0;background:#fff;white-space:nowrap;padding-left:12px}
 .bilan th{white-space:normal;vertical-align:bottom;font-size:12.5px;padding-inline:4px}.bilan td b{display:inline-block;min-width:38px;border-radius:8px;padding:2px 7px;color:#111}.bilan small{display:block;white-space:nowrap;font-size:12.5px;color:#45606f;margin-top:2px}
 .erreur{color:#9c2413;min-height:24px;margin:0}.petit{font-size:14px;color:#45606f}
+details{background:#fff;border-radius:18px;padding:6px 22px;margin:18px 0}summary{font-size:21px;font-weight:700;cursor:pointer;min-height:44px;padding:8px 0}
+details h3{font-size:17px;margin:22px 0 8px}#eleves{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 22px;margin-bottom:12px}
+.rg{display:grid;grid-template-columns:26px minmax(0,1fr) 74px;gap:8px;align-items:center}.rg b{text-align:right}.rg select{padding:4px 8px;font-size:22px}
+.prof{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}.prof div{display:grid;gap:4px}.prof select{font-size:22px;padding:4px 8px}#pcode{width:150px}#ancien{width:min(440px,100%)}
+#carte{border-top:1px solid var(--ligne);margin-top:18px;padding-top:6px}#feuille{text-align:center;max-width:340px;margin:12px 0}#feuille svg{width:100%;height:auto}#feuille p{margin:0}.grand{font-size:26px;font-weight:800}
+a.bouton{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;padding:8px 16px;background:#fff;border:1px solid #9dbccb;font-weight:700;color:inherit;text-decoration:none}
+@media print{@page{size:A4;margin:15mm}body{background:#fff}main{padding:0}body>main>:not(#vue),#vue>:not(#classe),#classe>:not(#carte),#carte>:not(#feuille){display:none!important}#classe{margin:0;padding:0}#carte{border:0;margin:0;padding:0}#feuille{max-width:none;margin:14mm 0 0}#feuille svg{width:155mm}#feuille p{max-width:none;font-size:21pt}#feuille .grand{font-size:42pt}}
 </style></head><body><main>
-<h1>Résultats de la classe</h1>
+<h1>Ma classe</h1>
 <form id="porte"><p id="consigne">Entre ton mot de passe pour voir les résultats.</p>
  <label for="nom">Nom de la classe</label><input id="nom" autocomplete="username" autocapitalize="none" spellcheck="false" required>
  <label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
  <div id="deux" hidden><label for="mdp2">Encore une fois</label><br><input id="mdp2" type="password" autocomplete="new-password" maxlength="72" style="width:100%"></div>
  <button id="ok">Ouvrir</button><p class="erreur" id="err" role="alert"></p></form>
 <section id="vue" hidden>
+<details id="classe"><summary>Ma classe et code QR</summary>
+ <h3>1. Les prénoms de tes élèves</h3>
+ <p>Écris un prénom par ligne et choisis l’animal. Garde toujours le même ordre, car la partie d’un élève dépend de son numéro. Un nouvel élève se met à la fin.</p>
+ <div id="eleves"></div><button class="clair" id="plusun">Ajouter un élève</button>
+ <h3>2. Ton profil dans les jeux</h3>
+ <p>Tu apparais tout en bas de la liste. Dans ton profil, tous les niveaux sont ouverts. Ton code le ferme aux enfants.</p>
+ <div class="prof"><div><label for="pnom">Ton prénom</label><input id="pnom" maxlength="30" autocomplete="off"></div><div><label for="panimal">Ton animal</label><select id="panimal"></select></div><div><label for="pcode">Code de 4 chiffres</label><input id="pcode" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+ <h3>3. Le code QR</h3>
+ <button id="fairecode">Faire mon code QR</button><p id="ditc" class="erreur" role="alert" style="margin-top:8px"></p>
+ <div id="carte" hidden><div id="feuille"><p class="grand">Unsere Lernspiele</p><p id="qtitre"></p><div id="qr"></div><p>Scannen und deinen Namen antippen</p></div>
+  <div class="barre"><button id="imprime">Imprimer</button><a class="bouton" id="vers" target="_blank" rel="noopener">Ouvrir les jeux</a><button class="clair" id="copie">Copier le lien</button></div><p id="ditq" role="status"></p>
+  <p>Chaque élève scanne ce code avec l’iPad et touche son prénom. Si tu changes un prénom plus tard, refais le code et imprime-le. Les parties des élèves restent.</p>
+  <p>Ne mets pas ce code sur Internet : il contient les prénoms.</p></div>
+ <p class="petit" style="margin-top:20px">Les prénoms restent sur cet appareil et dans ton code QR. Ils ne sont pas enregistrés en ligne. Sur un autre ordinateur, colle ici le lien de ta classe pour les retrouver.</p>
+ <div class="barre"><label for="ancien">Lien de ma classe</label><input id="ancien" autocomplete="off" spellcheck="false"><button class="clair" id="reprend">Retrouver mes prénoms</button></div><p id="ditr" role="status"></p>
+</details>
+ <h2>Résultats</h2>
  <p id="etat" role="status"></p>
  <div class="barre"><label for="qui">Élève</label><select id="qui"></select><label for="quoi">Jeu</label><select id="quoi"></select><label for="du">Du</label><input type="date" id="du"><label for="au">au</label><input type="date" id="au">
   <button class="clair" id="relire">Actualiser</button><button class="clair" id="sortir">Fermer</button></div>
@@ -45,6 +69,7 @@ tr:last-child td{border:0}.bilan th,.bilan td{text-align:center;padding:8px 6px;
  <h2>Toutes les parties</h2><div class="cadre"><table id="detail"></table></div><p class="petit" id="suite"></p>
  <p class="petit" id="noms" style="margin-top:18px"></p>
 </section></main>
+<script src="qrcode.js"></script>
 <script>
 const SB="https://rhssvzhucatauxeezryz.supabase.co",CLE="sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB",$=i=>document.getElementById(i);
 const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
@@ -62,7 +87,7 @@ async function charge(){const t=[];for(let l;;){l=await rpc("lire?order=date.des
 $("porte").onsubmit=async e=>{e.preventDefault();$("err").textContent="";const n=$("nom").value.trim().toLowerCase(),m=$("mdp").value;
  if(act&&m!==$("mdp2").value){$("err").textContent="Les deux mots de passe sont différents.";return}$("ok").disabled=true;
  try{if(act&&!act.fait){if(!await rpc("choisir_mdp",{nom:n,code:act[2],mdp:m})){$("err").textContent="Ce lien a déjà servi. Ouvre la page sans la fin du lien et entre ton mot de passe.";return}act.fait=1;history.replaceState(null,"",location.pathname)}
-  moi=[n,m];await charge();localStorage.setItem("lsc32_resultats",JSON.stringify(n));$("mdp").value=$("mdp2").value="";$("porte").hidden=true;$("vue").hidden=false}catch(x){dit(x)}finally{$("ok").disabled=false}};
+  moi=[n,m];await charge();localStorage.setItem("lsc32_resultats",JSON.stringify(n));$("mdp").value=$("mdp2").value="";$("porte").hidden=true;$("vue").hidden=false;ouvreClasse().catch(()=>{$("classe").hidden=true})}catch(x){dit(x)}finally{$("ok").disabled=false}};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
 const ligne=(t,cs,tag)=>{const r=el("tr");cs.forEach(([x,c])=>r.append(el(tag||"td",x,c)));t.append(r)};
 const quand=d=>new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
@@ -79,7 +104,7 @@ function dessine(){const l=filtre();$("etat").textContent=R.length?l.length+" r�
  const d=$("detail");d.textContent="";ligne(d,[["Date"],["Élève"],["Jeu"],["Étape"],["Compétence"],["Points","n"],["Réussite","n"],["Boss"]],"th");
  for(const r of l.slice(0,300))ligne(d,[[quand(r.date)],[nom(r.eleve)],[r.jeu],[r.etape],[comp(r)?COMP[comp(r)]+" ("+nomS(sous(r))+")":"–"],[+r.sur>0?+r.points+" / "+ +r.sur:"–","n"],[pc(+r.points,+r.sur),"n"],[r.boss]]);
  $("suite").textContent=l.length>300?"Les 300 derniers sont affichés ici. Le fichier Excel les contient tous.":"";
- $("noms").textContent=P.length?"Les prénoms viennent de cet appareil. Ils ne sont pas enregistrés en ligne.":"Pour voir les prénoms à la place des numéros, mets à jour une fois ton fichier Excel ci-dessus, avec les prénoms dans la page Klass."}
+ $("noms").textContent=P.length?"Les prénoms viennent de cet appareil. Ils ne sont pas enregistrés en ligne.":"Pour voir les prénoms à la place des numéros, ouvre « Ma classe et code QR » en haut et écris-les."}
 $("qui").onchange=$("quoi").onchange=$("du").onchange=$("au").onchange=dessine;
 $("relire").onclick=async()=>{$("etat").textContent="Un instant…";try{await charge()}catch(e){$("etat").textContent="Pas de réponse. Réessaie dans un moment."}};
 $("sortir").onclick=()=>{R=[];moi=null;location.reload()};
@@ -241,6 +266,43 @@ const pourExcel=()=>R.filter(r=>(!$("du").value||jour(r.date)>=$("du").value)&&(
 const donne=b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Lernspiele-Bilan-"+jour(new Date())+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $("excel").onclick=()=>{donne(classeur(pourExcel()));$("ditx").textContent=""};
 $("maj").onclick=()=>$("fich").click();
-$("fich").onchange=async()=>{const f=$("fich").files[0];if(!f)return;$("ditx").textContent="Un instant…";try{const o=await lisAncien(await f.arrayBuffer());if(o.noms.some(x=>x)){localStorage.setItem("lsc32_resultats_noms",JSON.stringify(o.noms));P=o.noms.slice();montre()}donne(classeur(pourExcel(),o));$("ditx").textContent=`C’est fait. Le nouveau fichier contient les derniers résultats des jeux et ${o.nt?`tes ${o.nt} test${o.nt>1?"s":""}`:"aucun test, car tu n’en as pas encore écrit"}. Ton ancien fichier n’a pas changé.`}catch(e){console.error(e);$("ditx").textContent="Je n’arrive pas à lire ce fichier. Choisis celui que tu as téléchargé sur cette page, enregistré en .xlsx."}$("fich").value=""};
+$("fich").onchange=async()=>{const f=$("fich").files[0];if(!f)return;$("ditx").textContent="Un instant…";try{const o=await lisAncien(await f.arrayBuffer());if(o.noms.some(x=>x)){P=Array.from({length:Math.max(o.noms.length,P.length)},(_,i)=>o.noms[i]||P[i]||"");localStorage.setItem("lsc32_resultats_noms",JSON.stringify(P));montre()}donne(classeur(pourExcel(),o));$("ditx").textContent=`C’est fait. Le nouveau fichier contient les derniers résultats des jeux et ${o.nt?`tes ${o.nt} test${o.nt>1?"s":""}`:"aucun test, car tu n’en as pas encore écrit"}. Ton ancien fichier n’a pas changé.`}catch(e){console.error(e);$("ditx").textContent="Je n’arrive pas à lire ce fichier. Choisis celui que tu as téléchargé sur cette page, enregistré en .xlsx."}$("fich").value=""};
+
+/* ---------- Ma classe : prénoms, animaux, code QR à imprimer ----------
+   Les prénoms ne sont jamais envoyés : ils sont dans le lien (après #) et sur cet appareil. */
+const AV=["🦊","🐻","🐼","🐨","🐯","🦁","🐸","🐵","🐧","🐢","🦉","🐙","🦄","🐝","🐬","🦋","🐞","🐰","🐶","🐱","🐮","🐷","🐔","🦒","🐘","🦓","🦔","🐳","🦜","🦩","🐿️","🦦","🐌","🐠","🦀","🐊","🦘","🦥","🐲","🦭"],MC=()=>"lsc32_ma_classe_"+moi[0];let cleC="",autreProf=null,hP="";
+const nsC=k=>{let h=5381;for(const x of k)h=((h*33)^x.charCodeAt(0))>>>0;return"lsc32_"+h.toString(36)+"_"};
+const empC=c=>{let h=5381;for(const x of"lernspiele:"+c)h=((h*33)^x.charCodeAt(0))>>>0;return h.toString(36)};
+/* ligne du lien : « prénom animal », « @ » devant pour un enseignant, empreinte du code après une tabulation */
+const coupe=y=>{const[x,h]=y.split("\t"),m=/^(.*?)\s*(\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u.exec(x);return m?[m[1].trim(),m[2],h||""]:[x.trim(),"",h||""]};
+const choixAnimal=(v,i)=>{const s=el("select");s.setAttribute("aria-label","Animal "+(i?"de l’élève "+i:"de l’enseignant"));for(const a of[...new Set([...AV,...(v?[v]:[])])]){const o=el("option",a);o.value=a;s.append(o)}s.value=v||AV[(i||39)-1]||AV[0];return s};
+function rangee(n,a){const z=$("eleves"),i=z.children.length+1,d=el("div",undefined,"rg"),b=el("b",String(i)),p=el("input");p.value=n||"";p.maxLength=30;p.autocomplete="off";p.spellcheck=false;p.setAttribute("aria-label","Prénom de l’élève "+i);
+ /* une liste copiée depuis Excel ou Word se répartit sur les lignes */
+ p.onpaste=e=>{const l=(e.clipboardData.getData("text")||"").split(/\r?\n/).map(x=>x.replace(/\t/g," ").trim()).filter(Boolean);if(l.length<2)return;e.preventDefault();l.slice(0,41-i).forEach((x,k)=>{while(z.children.length<i+k)rangee();z.children[i+k-1].querySelector("input").value=x.slice(0,30)});change()};
+ p.onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();const s=d.nextElementSibling;if(s)s.querySelector("input").focus();else if(i<40)rangee().querySelector("input").focus()};
+ d.append(b,p,choixAnimal(a,i));z.append(d);$("plusun").hidden=i>=40;return d}
+const change=()=>{$("carte").hidden=true};
+function remplit(c){$("eleves").textContent="";const l=c&&c.l||[];for(let i=0;i<Math.max(l.length,l.length?0:17);i++)rangee(...(l[i]||[]));const t=c&&c.t||[];$("pnom").value=t[0]?t[0][0]:"";hP=t[0]?t[0][2]||"":"";autreProf=t[1]||null;const s=choixAnimal(t[0]?t[0][1]:"",0);s.id="panimal";$("panimal").replaceWith(s);$("pcode").value="";$("pcode").placeholder=hP?"déjà choisi":"";change()}
+async function ouvreClasse(){cleC=await rpc("ma_classe",{nom:moi[0],mdp:moi[1]});let c=L(MC(),null);const k=nsC(cleC)+"names";
+ if(!c){const n=L(k,[]),a=L(k+"_a",[]);if(n.length)c={l:n.map((x,i)=>[x,a[i]||""]),t:L(k+"_t",[])}}
+ const neuf=!c;if(!c&&P.length)c={l:P.map(x=>[x,""]),t:[]};remplit(c);$("classe").open=neuf}
+$("plusun").onclick=()=>{rangee().querySelector("input").focus();change()};
+$("classe").addEventListener("input",change);
+$("reprend").onclick=()=>{const m=/[?&]k=([A-Za-z0-9_-]+).*#e=([A-Za-z0-9_-]+)/.exec($("ancien").value.trim());if(!m){$("ditr").textContent="Ce lien ne va pas. Copie-le en entier.";return}if(m[1]!==cleC){$("ditr").textContent="Ce lien est celui d’une autre classe.";return}
+ try{const l=new TextDecoder().decode(Uint8Array.from(atob(m[2].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))).split("\n").map(coupe);remplit({l:l.filter(x=>x[0][0]!=="@"),t:l.filter(x=>x[0][0]==="@").map(x=>[x[0].slice(1).trim(),x[1],x[2]])});$("ditr").textContent="Tes prénoms sont de retour."}catch(e){$("ditr").textContent="Ce lien ne va pas. Copie-le en entier."}};
+let lienC="";
+$("fairecode").onclick=()=>{const dire=x=>{$("ditc").textContent=x};
+ const propre=x=>x.replace(/[@\t\n]/g," ").replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,"").replace(/\s+/g," ").trim();
+ const l=[...$("eleves").children].map(d=>[propre(d.querySelector("input").value),d.querySelector("select").value]);while(l.length&&!l.at(-1)[0])l.pop();
+ if(!l.length)return dire("Écris d’abord les prénoms de tes élèves.");const pn=propre($("pnom").value),pc=$("pcode").value.trim();
+ if(!pn)return dire("Écris aussi ton prénom, pour ton propre profil.");if(pc?!/^\d{4}$/.test(pc):!hP)return dire("Choisis un code secret de 4 chiffres pour ton profil.");
+ if(pc)hP=empC(pc);const t=[[pn,$("panimal").value,hP],...(autreProf?[autreProf]:[])],nc=(L("lsc32_classes",[]).find(x=>x&&x.k===cleC)||{}).c||pn;
+ const txt=[...l.map(x=>x[0]?x[0]+" "+x[1]:""),...t.map(x=>"@"+x[0]+(x[1]?" "+x[1]:"")+(x[2]?"\t"+x[2]:""))].join("\n");
+ const u=new URL("./",location.href);u.search=new URLSearchParams({k:cleC,n:l.length,c:nc});u.hash="";lienC=u.toString()+"#e="+btoa(String.fromCharCode(...new TextEncoder().encode(txt))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ try{localStorage.setItem(MC(),JSON.stringify({l,t}));localStorage.setItem("lsc32_resultats_noms",JSON.stringify(l.map(x=>x[0])))}catch(e){}P=prenoms();montre();
+ const q=qrcode(0,"M");q.addData(lienC);q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true});$("qtitre").textContent="Klasse "+nc;$("vers").href=lienC;
+ $("pcode").value="";$("pcode").placeholder="déjà choisi";const vides=l.filter(x=>!x[0]).length;dire(vides?"Attention : "+(vides>1?vides+" lignes sont vides, ces élèves verront":"une ligne est vide, cet élève verra")+" un numéro.":"");$("carte").hidden=false;$("carte").scrollIntoView({block:"start"})};
+$("imprime").onclick=()=>window.print();
+$("copie").onclick=async()=>{try{await navigator.clipboard.writeText(lienC);$("ditq").textContent="Lien copié."}catch(e){$("ditq").textContent="Fais un clic droit sur « Ouvrir les jeux », puis copie le lien."}};
 
 </script></body></html>

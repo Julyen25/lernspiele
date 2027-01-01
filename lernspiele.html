@@ -1567,7 +1567,7 @@ function shRow(x){let jeu=x.g,st=x.k;try{const g=S.G&&S.G.key===x.g?S.G:null;if(
  return{id:x.id,tablette:String(DEV),eleve:x.s,date:new Date(x.t*60000).toISOString(),jeu,station:st,mode:x.m==="t"?"Test":"Exercice",points:x.sc,sur:x.n,boss:x.w===undefined?"":(x.w?"gagné":"perdu"),complet:x.p?"non":"oui",classe:CLASS?CLASS.c:""}}
 async function sheetSync(){if(shBusy)return;shBusy=true;try{
  for(const c of LSJ("lsc32_classes",[])){if(!c||!c.k)continue;const ns=clsNS(c.k);
-  const sent=LSJ(ns+"sheetseq",0);const list=LSJ(ns+"sessions",[]).filter(x=>x.q>sent&&x.s<=c.n+1).sort((a,b)=>a.q-b.q).slice(0,200);if(!list.length)continue;
+  const sent=LSJ(ns+"sheetseq",0);const list=LSJ(ns+"sessions",[]).filter(x=>x.q>sent&&x.s<=c.n).sort((a,b)=>a.q-b.q).slice(0,200);if(!list.length)continue;
   try{await __envoi(c.k,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows:list.map(x=>x.row||shRow(x))})});
    localStorage.setItem(ns+"sheetseq",JSON.stringify(Math.max(...list.map(x=>x.q))))}catch(e){}}
  }finally{shBusy=false}}

@@ -173,7 +173,7 @@ function chiffre(k){if(k==="x"){saisi=saisi.slice(0,-1);return points()}if(saisi
 function choix(g){ferme();moi=g;garde();$("#partie").hidden=g.id!=="p";$("#pmsg").textContent="";$("#salut").textContent="Hallo "+g.n+"! "+g.a;montre("choix");dit("");if(!encours[g.id+"/"+dernierJeu])demande(g.id)}
 /* les jeux arrivent déjà pendant que l'enfant choisit ; Tower Defense, le plus lourd à ouvrir, en premier */
 /* numéro de version de chaque jeu (versions.json, jamais gardé en mémoire) : une mise à jour arrive tout de suite sur les appareils */
-let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "a146c3c1", "lernspiele.html": "6095a3a5"};const adr=f=>V[f]?f+"?v="+V[f]:f;
+let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "a146c3c1", "lernspiele.html": "86665704"};const adr=f=>V[f]?f+"?v="+V[f]:f;
 const versions=()=>{const a=new AbortController();setTimeout(()=>a.abort(),4000);return fetch("versions.json?"+Date.now(),{cache:"no-store",signal:a.signal}).then(r=>r.ok?r.json():{}).then(v=>{V={...V,...v}}).catch(()=>{})};
 const pret=versions();addEventListener("pageshow",e=>{if(e.persisted)versions()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)versions()});
 const pris=new Set(),avance=n=>{const f=adr(n);if(!pris.has(f)){pris.add(f);return fetch(f).then(r=>r.blob()).catch(()=>pris.delete(f))}};
@@ -200,7 +200,7 @@ $("#pcopie").onclick=async()=>{const s=localStorage.getItem(TD);if(!s){$("#pmsg"
 window.__envoi=async(k,o)=>{if(k.slice(0,3)!=="sb-")return fetch(`https://script.google.com/macros/s/${k}/exec`,o);const r=await fetch("https://rhssvzhucatauxeezryz.supabase.co/rest/v1/rpc/recevoir",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB","Content-Type":"application/json"},body:JSON.stringify({classe:k,lignes:JSON.parse(o.body).rows})});if(!r.ok)throw Error("envoi "+r.status);return r};
 let part=false;async function vide(){if(!CL||cadre||part||!window.__envoi)return;part=true;const va=rows=>__envoi(CL.k,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows})});
  try{for(const f of["td_queue","gr_queue","dd_queue"])for(let q;(q=lis(NS+f,[]).slice(0,100)).length;){await va(q);const d=new Set(q.map(x=>x.id));ecris(NS+f,lis(NS+f,[]).filter(x=>!d.has(x.id)))}
-  for(let q;(q=lis(NS+"sessions",[]).filter(x=>x.q>lis(NS+"sheetseq",0)&&x.row&&x.s<=N+1).sort((a,b)=>a.q-b.q).slice(0,100)).length;){await va(q.map(x=>x.row));ecris(NS+"sheetseq",Math.max(...q.map(x=>x.q)))}}catch(e){}part=false}
+  for(let q;(q=lis(NS+"sessions",[]).filter(x=>x.q>lis(NS+"sheetseq",0)&&x.row&&x.s<=N).sort((a,b)=>a.q-b.q).slice(0,100)).length;){await va(q.map(x=>x.row));ecris(NS+"sheetseq",Math.max(...q.map(x=>x.q)))}}catch(e){}part=false}
 setTimeout(vide,1500);setInterval(vide,60000);addEventListener("online",vide);
 /* carte QR d'un élève : #s05 ouvre directement ses jeux */
 const carte=()=>{const m=/^#s(\d{2})$/.exec(location.hash);return m&&gens().find(g=>g.id===(+m[1]===N+1?"g":String(+m[1])))};
