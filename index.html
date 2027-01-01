@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Unsere Lernspiele</title>
+<meta name="claude:search" content="Startseite für die Lernspiele einer Klasse: Das Kind tippt auf seinen Namen und wählt dann eines von vier Spielen, Tower Defense für Mathematik, Le Grimoire magique für Französisch, Detektei Dachs für Deutsch oder die Lernspiele zum Üben. Bunte Hügellandschaft, große Knöpfe, für iPads gemacht.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lernspiele">
+<link rel="apple-touch-icon" href="img/icone.png">
+<style>
+:root{--ink:#17324a;--sky:#a9def2;--sun:#ffd447;--coral:#e8503a;--leaf:#5faa4b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);color-scheme:light;font:600 17px/1.4 ui-rounded,"SF Pro Rounded","Baloo 2",Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.ecran{position:relative;min-height:100%;padding:max(26px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 190px max(20px,env(safe-area-inset-left));overflow:hidden}
+.ecran>*:not(svg){position:relative;max-width:1040px;margin-inline:auto}
+.fond{position:absolute;left:0;bottom:0;width:100%;height:230px;pointer-events:none}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800}
+.sous{margin:6px 0 22px;font-size:19px}
+.avis{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:18px}
+#noms{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+#noms button{background:#fff;border-radius:20px;padding:12px 8px 11px;display:grid;justify-items:center;gap:2px;font-size:20px;font-weight:800;box-shadow:0 5px 0 #6fb3cc;overflow-wrap:anywhere}
+#noms button:active,.jeu:active{transform:translateY(4px);box-shadow:none}
+#noms i{font-style:normal;font-size:42px;line-height:1.15}
+#noms small{font-size:14px;font-weight:600}
+#noms .autre{background:var(--sun);box-shadow:0 5px 0 #c99f1c}
+#code{background:var(--sky)}#points{font-size:40px;letter-spacing:10px;text-align:center;margin-block:0}#cmsg{text-align:center;min-height:26px;margin-block:0 10px;color:#9c2413}
+#pave{display:grid;grid-template-columns:repeat(3,84px);gap:12px;justify-content:center}#pave button{height:74px;border-radius:20px;background:#fff;font-size:30px;font-weight:800;box-shadow:0 5px 0 #6fb3cc}
+#jeux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.jeu{background:#fff;border-radius:26px;padding:0 0 18px;text-align:start;overflow:hidden;box-shadow:0 7px 0 #6fb3cc;display:flex;flex-direction:column}
+.jeu img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.jeu b{font-size:22px;line-height:1.15;font-weight:800;padding:14px 16px 2px}
+.jeu span{padding:0 16px}
+.jeu small{padding:0 16px;font-size:15px;color:#456073}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px!important}
+.haut h1{font-size:clamp(30px,5vw,44px)}
+#partie{background:#fff;border-radius:20px;padding:14px 18px;margin-top:26px}#partie summary{cursor:pointer;font-weight:800;min-height:32px}#partie p{margin:10px 0 0}
+#partie textarea{width:100%;margin-top:8px;font:16px/1.3 ui-monospace,Menlo,monospace;border:2px solid #9cc4d6;border-radius:12px;padding:8px}
+.rond.clair{background:#d8eef7;color:var(--ink)}
+.rond{background:var(--ink);color:#fff;border-radius:99px;padding:11px 20px;min-height:46px}
+#jeu{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--ink)}
+#barre{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;padding:max(4px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left))}
+#barre button{background:var(--sun);color:var(--ink);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:800}
+#barre span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+iframe{flex:1;width:100%;border:0;position:relative}#attente{position:absolute;inset:45% 0 auto;text-align:center;color:#fff;font-size:22px;margin:0}
+@media(max-width:960px){#jeux{grid-template-columns:repeat(2,minmax(0,1fr))}.jeu b{font-size:25px}}
+@media(max-width:620px){#jeux{grid-template-columns:1fr}.jeu{display:grid;grid-template-columns:40% 1fr;padding:0;align-content:center}.jeu img{grid-row:1/5;height:100%;aspect-ratio:1/1}#noms{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#noms button{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="ecran" id="qui">
+ <svg class="fond" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 120Q200 40 460 110T900 90T1200 110V230H0z" fill="#8cc97a"/><g transform="translate(250 -6)"><path d="M180 90h16v-12h12v12h14v-12h12v12h16v66h-70z" fill="#b9a98f"/><path d="M215 156v-24a10 10 0 0120 0v24z" fill="#5b4a3a"/><path d="M215 78V48l26 9-26 9" fill="#e8503a"/></g><g transform="translate(660 76)"><path d="M0 8Q32-12 64 8Q96-12 128 8V66Q96 46 64 66Q32 46 0 66z" fill="#7a4fa3"/><path d="M6 6Q34-10 62 8V58Q34 42 6 56zM66 8Q94-10 122 6V56Q94 42 66 58z" fill="#fff6dc"/></g><path d="M0 175Q300 90 640 165T1200 150V230H0z" fill="#5faa4b"/><path d="M0 214Q420 160 1200 206V230H0z" fill="#3f8a3c"/></svg>
+ <h1>Wer spielt?</h1><p class="sous">Tippe auf deinen Namen. <span lang="fr">Touche ton prénom.</span></p>
+ <p class="avis" id="avis" hidden>Öffne den Link deiner Klasse, damit deine Ergebnisse gesendet werden. <span lang="fr">Ouvre le lien de ta classe pour envoyer tes résultats.</span></p>
+ <div id="noms"></div>
+</main>
+<main class="ecran" id="code" hidden>
+ <div class="haut"><h1 id="cqui"></h1><button class="rond" id="cretour">Anderer Name / Autre prénom</button></div>
+ <p class="sous">Geheimcode eingeben. <span lang="fr">Entre le code secret.</span></p>
+ <p id="points" aria-live="polite"></p><p id="cmsg" role="status"></p><div id="pave"></div>
+</main>
+<main class="ecran" id="choix" hidden>
+ <svg class="fond" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 120Q200 40 460 110T900 90T1200 110V230H0z" fill="#8cc97a"/><path d="M0 175Q300 90 640 165T1200 150V230H0z" fill="#5faa4b"/><path d="M0 214Q420 160 1200 206V230H0z" fill="#3f8a3c"/></svg>
+ <div class="haut"><h1 id="salut"></h1><button class="rond" id="changer">Anderer Name / Autre prénom</button></div>
+ <div id="jeux"></div>
+ <details id="partie" lang="fr" hidden><summary>Reprendre ma partie de Tower Defense</summary>
+  <p>Colle ici le code copié dans l’autre page de Tower Defense.</p>
+  <textarea id="pcode" rows="3" aria-label="Code de la partie" autocomplete="off" spellcheck="false"></textarea>
+  <p><button class="rond" id="preprend">Reprendre cette partie</button> <button class="rond clair" id="pcopie">Copier ma partie d’ici</button></p><p id="pmsg" role="status"></p></details>
+</main>
+<div id="jeu" hidden><div id="barre"><button id="retour">← Spiele</button><span id="qui2"></span></div><p id="attente">Das Spiel wird geladen …</p></div>
+<script>
+{
+/* NOMS : liste mise par build.py pour la version privée ; vide sur le site public */
+const NOMS=/*NOMS*/[]/*FIN*/,PUBLIC=/*PUBLIC*/true/*FIN*/;
+const $=s=>document.querySelector(s),lis=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},ecris=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const AV=["🦊","🐻","🐼","🐨","🐯","🦁","🐸","🐵","🐧","🐢","🦉","🐙","🦄","🐝","🐬","🦋","🐞","🐰","🐶","🐱","🐮","🐷","🐔","🦒","🐘","🦓","🦔","🐳","🦜","🦩","🐿️","🦦","🐌","🐠","🦀","🐊","🦘","🦥","🐲","🦭"];
+/* Classe : mêmes clés que dans les jeux. Prénoms : dans la partie #e= du lien, que le navigateur n'envoie jamais au serveur. */
+const ns=k=>{let h=5381;for(const c of k)h=((h*33)^c.charCodeAt(0))>>>0;return"lsc32_"+h.toString(36)+"_"};
+const CL=(()=>{try{const p=new URLSearchParams(location.search),k=(p.get("k")||"").trim();if(/^[A-Za-z0-9_-]{20,120}$/.test(k)){const c={k,n:Math.min(40,Math.max(1,parseInt(p.get("n"),10)||25)),c:String(p.get("c")||"").slice(0,40)};ecris("lsc32_class",c);ecris("lsc32_classes",[...lis("lsc32_classes",[]).filter(x=>x&&x.k!==k),c]);return c}}catch(e){}const c=lis("lsc32_class",null);return c&&c.k?c:null})();
+const NS=CL?ns(CL.k):"lsc32_",CN=NS+"names";
+/* une ligne = un élève, « @ » devant = enseignant ; un emoji à la fin de la ligne = son animal */
+const range=l=>{const d=l.map(y=>{const[x,h]=y.split("\t"),m=/^(.*?)\s*(\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u.exec(x);return m?[m[1].trim(),m[2],h]:[x.trim(),"",h]}),e=d.filter(x=>x[0][0]!=="@"),t=d.filter(x=>x[0][0]==="@").slice(0,2).map(x=>[x[0].slice(1).trim(),x[1],x[2]||""]);if(e.some(x=>x[0])){ecris(CN,e.map(x=>x[0]));ecris(CN+"_a",e.map(x=>x[1]))}if(t.length)ecris(CN+"_t",t)};
+const prenoms=()=>{const m=/^#e=([A-Za-z0-9_-]+)$/.exec(location.hash);if(m)try{const b=atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),l=new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))).split("\n").map(x=>x.trim().slice(0,48)).slice(0,42);range(l)}catch(e){}
+ if(NOMS.length&&!CL)range(NOMS);return lis(CN,[])};
+let P=prenoms();const N=CL?CL.n:P.length||17,nom=i=>P[i-1]||"Nr. "+i;
+/* un élève = son numéro ; g = invité ; p = enseignant (tout ouvert), q = 2e enseignant (joue comme un élève). Chaque jeu a ses propres numéros pour ces deux-là. */
+const gens=()=>[...Array.from({length:N},(_,i)=>({id:String(i+1),n:nom(i+1),a:lis(CN+"_a",[])[i]||AV[i]})),{id:"g",n:"Gast",a:"⭐",x:1},...(t=>t.length?t:[["",""]])(lis(CN+"_t",[])).map(([n,a,h],i)=>({h,id:"pq"[i],n:n||"Lehrperson",r:n?"Lehrperson":"",a:a||"🎓",x:1}))];
+const JEUX=[
+ {k:"tower",f:"tower.html",h:i=>"#p"+(i==="g"?99:i==="p"?0:i==="q"?98:i),t:"Tower Defense",d:"Mathematik",r:"Mathématiques"},
+ {k:"grimoire",f:"grimoire.html",h:i=>"#g"+i,t:"Le Grimoire magique",d:"Französisch",r:"Français"},
+ {k:"detektei",f:"detektei.html",h:i=>"#g"+i,t:"Detektei Dachs",d:"Deutsch",r:"Allemand"},
+ {k:"lernspiele",f:"lernspiele.html",h:i=>"#s"+String(i==="g"?N+1:i==="p"?99:i==="q"?N+2:i).padStart(2,"0"),t:"Lernspiele",d:"Üben mit Erklärungen",r:"S’entraîner avec des explications"}];
+let moi=null,jeu=null,cadre=null;
+const garde=()=>{try{sessionStorage.setItem("lsc32_ici",JSON.stringify({m:moi&&moi.id,j:jeu&&jeu.k}))}catch(e){}};
+const montre=v=>{for(const s of["qui","code","choix","jeu"])$("#"+s).hidden=s!==v;scrollTo(0,0)};
+function qui(){ferme();moi=null;garde();$("#avis").hidden=!PUBLIC||!!CL;const b=$("#noms");b.textContent="";for(const g of gens()){const e=document.createElement("button"),i=document.createElement("i");e.dataset.id=g.id;if(g.x)e.className="autre";i.textContent=g.a;i.setAttribute("aria-hidden","true");e.append(i,g.n);if(g.r){const r=document.createElement("small");r.textContent=g.r;e.append(r)}e.onclick=()=>g.h?code(g):choix(g);b.append(e)}montre("qui")}
+/* code d'un enseignant : petite barrière pour les enfants, pas une vraie sécurité ; seule son empreinte est dans la page */
+const empreinte=c=>{let h=5381;for(const x of"lernspiele:"+c)h=((h*33)^x.charCodeAt(0))>>>0;return h.toString(36)};
+let saisi="",pour=null;const points=()=>{$("#points").textContent="●".repeat(saisi.length)+"○".repeat(4-saisi.length)};
+function code(g){pour=g;saisi="";points();$("#cmsg").textContent="";$("#cqui").textContent=g.n+" "+g.a;montre("code")}
+function chiffre(k){if(k==="x"){saisi=saisi.slice(0,-1);return points()}if(saisi.length>3)return;$("#cmsg").textContent="";saisi+=k;points();if(saisi.length===4){if(empreinte(saisi)===pour.h)choix(pour);else{saisi="";$("#cmsg").textContent="Falscher Code. / Mauvais code.";points()}}}
+function choix(g){ferme();moi=g;garde();$("#partie").hidden=g.id!=="p";$("#pmsg").textContent="";$("#salut").textContent="Hallo "+g.n+"! "+g.a;montre("choix")}
+/* les jeux arrivent déjà pendant que l'enfant choisit ; Tower Defense, le plus lourd à ouvrir, en premier */
+const pris=new Set(),avance=f=>{if(!pris.has(f)){pris.add(f);return fetch(f).then(r=>r.blob()).catch(()=>pris.delete(f))}};
+setTimeout(async()=>{for(const j of JEUX)await avance(j.f)},600);
+function ouvre(j){ferme();jeu=j;garde();$("#qui2").textContent=moi.a+" "+moi.n;cadre=document.createElement("iframe");cadre.title=j.t;cadre.allow="autoplay; fullscreen";cadre.src=j.f+j.h(moi.id);$("#jeu").append(cadre);montre("jeu");cadre.focus()}
+/* avant de fermer un jeu, il enregistre la partie et prépare ses résultats */
+function ferme(){if(cadre){try{cadre.contentWindow.__bye&&cadre.contentWindow.__bye()}catch(e){}cadre.remove();cadre=null}jeu=null}
+$("#jeux").innerHTML=JEUX.map(j=>`<button class="jeu" data-j="${j.k}"><img src="img/${j.k}.jpg" alt=""><b>${j.t}</b><span>${j.d}</span><small lang="fr">${j.r}</small></button>`).join("");
+$("#jeux").onclick=e=>{const b=e.target.closest("[data-j]");if(b)ouvre(JEUX.find(j=>j.k===b.dataset.j))};
+$("#changer").onclick=$("#cretour").onclick=qui;$("#pave").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"x"].map(k=>k===""?"<span></span>":`<button data-k="${k}"${k==="x"?' aria-label="Löschen"':""}>${k==="x"?"⌫":k}</button>`).join("");$("#pave").onclick=e=>{const b=e.target.closest("[data-k]");if(b)chiffre(b.dataset.k)};addEventListener("keydown",e=>{if($("#code").hidden)return;if(/^\d$/.test(e.key))chiffre(e.key);else if(e.key==="Backspace")chiffre("x")});$("#retour").onclick=()=>choix(moi);
+addEventListener("message",e=>{if(cadre&&e.source===cadre.contentWindow&&e.data==="autre-eleve")qui()});
+/* partie de l'enseignant dans Tower Defense : un code à copier d'une adresse à l'autre ; on garde toujours le meilleur des deux */
+const TD=NS+"td_0",max=(a,b,n)=>Array.from({length:n},(_,i)=>Math.max(+(a||[])[i]||0,+(b||[])[i]||0));
+$("#preprend").onclick=()=>{try{const d=JSON.parse(atob($("#pcode").value.replace(/\s/g,"").replace(/^TD0\./,"")));if(!Array.isArray(d.pts)||!Array.isArray(d.stars))throw 0;const o=lis(TD,{});d.pts=max(d.pts,o.pts,11);d.stars=max(d.stars,o.stars,33);d.tally={};ecris(TD,d);$("#pcode").value="";$("#pmsg").textContent="C’est fait : ★ "+d.stars.reduce((a,b)=>a+b,0)+", "+d.stars.filter(Boolean).length+" cartes réussies. Ouvre Tower Defense."}catch(e){$("#pmsg").textContent="Ce code ne va pas. Copie-le encore une fois en entier."}};
+$("#pcopie").onclick=async()=>{const s=localStorage.getItem(TD);if(!s){$("#pmsg").textContent="Il n’y a pas encore de partie ici.";return}const c="TD0."+btoa(s);$("#pcode").value=c;try{await navigator.clipboard.writeText(c);$("#pmsg").textContent="Code copié."}catch(e){$("#pcode").select();$("#pmsg").textContent="Copie le code affiché ci-dessus."}};
+/* carte QR d'un élève : #s05 ouvre directement ses jeux */
+const carte=()=>{const m=/^#s(\d{2})$/.exec(location.hash);return m&&gens().find(g=>g.id===(+m[1]===N+1?"g":String(+m[1])))};
+addEventListener("hashchange",()=>{P=prenoms();const g=carte();g?choix(g):qui()});
+let la=null;try{la=JSON.parse(sessionStorage.getItem("lsc32_ici"))}catch(e){}
+const c=carte(),g=c||(la&&la.m&&gens().find(x=>x.id===la.m));
+if(g){const j=la&&la.m===g.id&&JEUX.find(x=>x.k===la.j);choix(g);if(j)ouvre(j)}else qui();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernspiele Cycle 3.2 – Page enseignant</title>
+<style>
+:root{--ink:#2b3a55;--muted:#5d6b82;--line:#dde3ee;--p:#3867d6;--bg:#f6f8fc;--ok:#1e8449;--err:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.7rem;margin:.2em 0}
+h2{font-size:1.2rem;margin:1.6em 0 .4em;display:flex;gap:.5em;align-items:center}
+h2 .n{background:var(--p);color:#fff;border-radius:50%;width:1.7em;height:1.7em;display:inline-grid;place-items:center;font-size:.9rem;flex:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}
+.muted{color:var(--muted)}
+ol,ul{padding-left:1.3em;margin:.3em 0}
+li{margin:.25em 0}
+code,kbd{background:#eef2f8;border-radius:5px;padding:.05em .35em;font-size:.92em}
+label{display:block;font-weight:600;margin:.8em 0 .2em}
+input{width:100%;font:inherit;padding:.6em .7em;border:1px solid #c5cedd;border-radius:9px;background:#fff;color:var(--ink)}
+input[type=number]{width:8em}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:9px;padding:.6em 1em;background:var(--p);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:#e6ecf7;color:var(--ink)}
+.row{display:flex;gap:.6em;flex-wrap:wrap;align-items:center;margin-top:.8em}
+textarea{width:100%;height:9em;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid #c5cedd;border-radius:9px;padding:.6em;color:var(--ink)}
+.msg{font-weight:600;margin-top:.6em}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.link{word-break:break-all;background:#eef2f8;border-radius:9px;padding:.6em .7em;font-size:.9rem}
+.bigqr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.bigqr svg{width:180px;height:180px;background:#fff}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kc{border:2px dashed #b9c4d8;border-radius:12px;padding:8px;text-align:center;background:#fff;break-inside:avoid}
+.kc svg{width:120px;height:120px}
+.kc .av{font-size:1.7rem;line-height:1}
+.kc b{display:block;font-size:1.1rem}
+.kc small{color:var(--muted)}
+.note{border-left:4px solid #f0b429;background:#fff8e6;padding:10px 14px;border-radius:8px;margin:10px 0}
+.hide{display:none}
+@media print{
+ body{background:#fff}
+ body.pc main>*:not(#out){display:none}
+ body.pc #out>*:not(#cardsWrap){display:none}
+ body.pc #cardsWrap h3, body.pc #cardsWrap .row{display:none}
+ #cards{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Lernspiele Cycle 3.2 – Page enseignant</h1>
+<p class="muted">Cette page sert à relier <b>ta classe</b> aux jeux. Les enfants jouent sur les iPads dans Safari, sans compte. Chaque résultat arrive tout seul dans <b>ton</b> tableau Google Sheets. Tu es le seul à voir ce tableau. Les autres enseignants ont chacun le leur.</p>
+
+<h2><span class="n">1</span>Créer ton tableau Google Sheets (5 min)</h2>
+<div class="card">
+<ol>
+<li>Il te faut un compte Google (Gmail gratuit, sur <b>accounts.google.com/signup</b>). Les comptes d'école bloquent souvent l'étape 3 : prends plutôt un Gmail.</li>
+<li>Ouvre <b>sheets.new</b>. Nomme le tableau, par exemple <i>Lernspiele – Résultats – ma classe</i>.</li>
+</ol>
+</div>
+
+<h2><span class="n">2</span>Coller le script</h2>
+<div class="card">
+<ol>
+<li>Dans le tableau : menu <b>Extensions → Apps Script</b>. Un nouvel onglet s'ouvre.</li>
+<li>Efface tout le texte (<kbd>⌘A</kbd> puis Supprimer).</li>
+<li>Clique ici sur <b>Copier le script</b>, puis colle-le dans Apps Script (<kbd>⌘V</kbd>).</li>
+<li>Clique sur 💾 <b>Enregistrer</b>.</li>
+</ol>
+<div class="row"><button id="cpCode">Copier le script</button><a class="btn sec" href="Code.gs" download>Télécharger Code.gs</a><span id="cpMsg" class="msg ok"></span></div>
+<textarea id="code" readonly aria-label="Code du script"></textarea>
+</div>
+
+<h2><span class="n">3</span>Déployer le script</h2>
+<div class="card">
+<ol>
+<li>En haut à droite : <b>Déployer → Nouveau déploiement</b>.</li>
+<li>Roue dentée ⚙ à côté de « Sélectionner le type » : choisis <b>Application Web</b>.</li>
+<li><b>Exécuter en tant que :</b> Moi. <b>Qui a accès :</b> Tout le monde.</li>
+<li>Clique sur <b>Déployer</b>, puis <b>Autoriser l'accès</b> et choisis ton compte.<br>
+<span class="muted">Si Google affiche « Google n'a pas validé cette application » : clique sur <b>Paramètres avancés</b>, puis <b>Accéder à … (non sécurisé)</b>, puis <b>Autoriser</b>. C'est normal : c'est ton propre script.</span></li>
+<li>Copie l'<b>URL de l'application Web</b>, qui finit par <code>/exec</code>.</li>
+</ol>
+</div>
+
+<h2><span class="n">4</span>Créer le lien et les codes QR de ta classe</h2>
+<div class="card">
+<label for="url">URL de l'application Web (finit par /exec)</label>
+<input id="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+<label for="cls">Nom de la classe (facultatif, sans prénom d'élève)</label>
+<input id="cls" placeholder="ex. C3.2 – École de Bonnevoie" maxlength="40">
+<label for="nb">Nombre d'élèves</label>
+<input id="nb" type="number" min="1" max="40" value="17">
+<label for="prof">Enseignants (facultatif), deux au plus, séparés par une virgule. Ajoute un code de 4 chiffres pour fermer un profil aux enfants, par exemple : Anna 🐲 1234</label>
+<input id="prof" maxlength="70" autocomplete="off">
+<label for="pre">Prénoms des élèves (facultatif), un par ligne, dans l'ordre des numéros. Ajoute un emoji à la fin pour choisir l'animal</label>
+<textarea id="pre" spellcheck="false" autocomplete="off" placeholder="Anna 🦊&#10;Tom 🐻&#10;…"></textarea>
+<p class="muted" style="margin:.4em 0 0">Les prénoms sont écrits dans le lien et le code QR de ta classe, puis gardés sur l'iPad. Ils ne vont ni sur le site ni dans les résultats envoyés. Montre donc ce code seulement à ta classe.</p>
+<div class="row"><button id="go">Créer le lien de la classe</button></div>
+<div id="err" class="msg err"></div>
+</div>
+
+<div id="out" class="hide">
+ <div class="card">
+  <b>Le lien de ta classe</b>
+  <p id="link" class="link"></p>
+  <div class="row">
+   <button id="cpLink">Copier le lien</button>
+   <a id="open" class="btn sec" target="_blank" rel="noopener">Ouvrir les jeux</a>
+   <button id="test" class="sec">Envoyer une ligne de test</button>
+  </div>
+  <div id="testMsg" class="msg"></div>
+  <div class="bigqr" style="margin-top:12px"><div id="bigqr"></div>
+   <p class="muted" style="flex:1;min-width:220px">Scanne ce code avec l'appareil photo de chaque iPad, puis dans Safari : bouton Partager → <b>Sur l'écran d'accueil</b>. Les enfants ont alors les jeux comme une app, déjà reliés à ta classe.</p></div>
+ </div>
+ <div class="card" id="cardsWrap">
+  <h3 style="margin:.2em 0">Cartes des élèves</h3>
+  <p class="muted row" style="margin:0">Facultatif : sur la page des jeux, l'enfant touche simplement son prénom. Les cartes ouvrent ses jeux dans Safari. Si les iPads utilisent l'icône de l'écran d'accueil, laisse les cartes de côté : Safari et l'icône gardent leurs progrès séparément.</p>
+  <div class="row"><button id="print">Imprimer les cartes</button></div>
+  <div id="cards"></div>
+ </div>
+</div>
+
+<h2><span class="n">5</span>Tous les jours</h2>
+<div class="card">
+<ul>
+<li>Chaque partie terminée part toute seule vers ton tableau, onglet <b>Résultats</b>. Sans Wi-Fi, elle attend sur l'iPad et part dès que le Wi-Fi revient.</li>
+<li>Dans l'onglet <b>Élèves</b>, écris le prénom à côté de chaque numéro. Il s'affiche alors à côté des résultats. S'il y a plus de 17 élèves, ajoute simplement les lignes 18, 19, …</li>
+<li>Pour Excel : dans Google Sheets, <b>Fichier → Télécharger → Microsoft Excel (.xlsx)</b>.</li>
+<li>Un iPad peut servir à plusieurs classes : chaque classe garde ses résultats à part et les envoie vers son propre tableau. Pour changer de classe, ouvre le lien ou le code QR de l'autre classe.</li>
+</ul>
+<div class="note"><b>Protection des données.</b> Les jeux n'envoient que le numéro de l'élève, le jeu, la date et les points, jamais de prénom. Les prénoms restent dans ton tableau, dans le code QR de ta classe et sur les iPads. Ne partage pas ton tableau, et garde le lien de ta classe pour ta classe. Demande l'accord de ta direction avant de commencer.</div>
+</div>
+</main>
+<script src="qrcode.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+fetch("Code.gs").then(r=>r.ok?r.text():Promise.reject()).then(t=>{$("code").value=t}).catch(()=>{$("code").value="(Le script n'a pas pu être chargé. Utilise « Télécharger Code.gs ».)"});
+async function copy(text,msgEl){try{await navigator.clipboard.writeText(text);msgEl.textContent="Copié ✓"}catch(e){msgEl.textContent="Sélectionne le texte et copie-le avec ⌘C."}setTimeout(()=>{msgEl.textContent=""},3000)}
+$("cpCode").addEventListener("click",()=>{$("code").select();copy($("code").value,$("cpMsg"))});
+function qrSvg(text){const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+const AV=["🦊","🐻","🐼","🐨","🐯","🦁","🐸","🐵","🐧","🐢","🦉","🐙","🦄","🐝","🐬","🦋","🐞","🐰","🐶","🐱","🐮","🐷","🐔","🦒","🐘","🦓","🦔","🐳","🦜","🦩","🐿️","🦦","🐌","🐠","🦀","🐊","🦘","🦥","🐲","🦭"];
+let KEY="",LINK="",SAVED=JSON.parse(localStorage.getItem("lsc32_teacher")||"null");
+if(SAVED){$("url").value=SAVED.url||"";$("cls").value=SAVED.c||"";$("nb").value=SAVED.n||17;$("pre").value=SAVED.p||"";$("prof").value=SAVED.t||""}
+function build(){
+ $("err").textContent="";
+ const m=/^https:\/\/script\.google\.com\/(?:a\/[^/]+\/)?macros\/s\/([A-Za-z0-9_-]{20,120})\/exec\/?$/.exec($("url").value.trim());
+ if(!m){$("err").textContent="Cette adresse ne va pas. Copie l'« URL de l'application Web » de l'étape 3 : elle commence par https://script.google.com/ et finit par /exec.";$("out").classList.add("hide");return}
+ const pr=$("pre").value.split("\n").map(x=>x.trim().slice(0,35)).filter(Boolean).slice(0,40);const tn=$("prof").value.trim(),el=[...pr,...tn.split(",").map(x=>x.trim().slice(0,35)).filter(Boolean).slice(0,2).map(x=>{const m=/^(.*?)\s*(\d{4})$/.exec(x);if(!m)return"@"+x;let h=5381;for(const z of"lernspiele:"+m[2])h=((h*33)^z.charCodeAt(0))>>>0;return"@"+m[1]+"\t"+h.toString(36)})];const n=pr.length||Math.min(40,Math.max(1,parseInt($("nb").value,10)||17));$("nb").value=n;
+ const c=$("cls").value.trim().slice(0,40);
+ KEY=m[1];
+ const u=new URL("index.html",location.href);u.search="";u.hash="";
+ u.searchParams.set("k",KEY);u.searchParams.set("n",String(n));if(c)u.searchParams.set("c",c);
+ const BASE=u.toString();LINK=BASE+(el.length?"#e="+btoa(String.fromCharCode(...new TextEncoder().encode(el.join("\n")))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""):"");
+ localStorage.setItem("lsc32_teacher",JSON.stringify({url:$("url").value.trim(),c,n,p:pr.join("\n"),t:tn}));
+ $("link").textContent=LINK;$("open").href=LINK;$("bigqr").innerHTML=qrSvg(LINK);
+ const cards=$("cards");cards.textContent="";
+ for(let i=1;i<=n+1;i++){const g=i===n+1;const d=document.createElement("div");d.className="kc";
+  d.innerHTML=qrSvg(BASE+"#s"+String(i).padStart(2,"0"));
+  const a=document.createElement("div");a.className="av";a.textContent=g?"⭐":AV[i-1];
+  const b=document.createElement("b");b.textContent=g?"Invité":pr[i-1]||"Nr. "+i;
+  const s=document.createElement("small");s.textContent=c;
+  d.append(a,b,s);cards.append(d)}
+ $("out").classList.remove("hide");$("testMsg").textContent="";
+}
+$("go").addEventListener("click",build);
+$("cpLink").addEventListener("click",()=>copy(LINK,$("testMsg")));
+$("print").addEventListener("click",()=>{document.body.classList.add("pc");window.print();setTimeout(()=>document.body.classList.remove("pc"),500)});
+$("test").addEventListener("click",async()=>{
+ const el=$("testMsg");el.className="msg";el.textContent="Envoi…";
+ const row={id:"TEST-"+Date.now(),tablette:"PROF",eleve:0,date:new Date().toISOString(),jeu:"Test de connexion",station:"",mode:"Test",points:0,sur:0,boss:"",complet:"oui"};
+ try{await fetch("https://script.google.com/macros/s/"+KEY+"/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows:[row]})});
+  el.className="msg ok";el.textContent="Envoyé. Regarde ton tableau, onglet « Résultats » : une ligne « Test de connexion » doit apparaître (tu peux l'effacer). Si rien n'arrive, vérifie « Qui a accès : Tout le monde » à l'étape 3."}
+ catch(e){el.className="msg err";el.textContent="L'envoi n'a pas marché. Vérifie la connexion Internet et l'adresse /exec."}
+});
+})();
+</script>
+</body>
+</html>

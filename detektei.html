@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><script>if(parent===self)location.replace("index.html"+location.search);else try{if(!window.claude&&parent.claude&&parent.claude.use)window.claude={use:(...a)=>parent.claude.use(...a)}}catch(e){}</script>
+<title>Detektei Dachs</title>
+<meta name="claude:search" content="Detektivspiel zum Deutschlernen für die Grundschule. In acht Kapiteln lösen Kinder 24 Fälle: Gegenstände am Tatort suchen, Zeugen befragen, Texte lesen, Telefonate hören und Verdächtige ausschließen. Geübt werden Wortschatz, Grammatik, Verben und Rechtschreibung, mit Erklärungen auf Deutsch und Französisch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Andika:wght@400;700&display=swap">
+<style>
+:root{--petrol:#1f5560;--nacht:#102f38;--papier:#fff7e3;--akte:#e3c58a;--akte2:#cda765;--rot:#c9382a;--gelb:#f5c33b;--tinte:#1d2b30;--gruen:#2f7a45;--ti:'Alfa Slab One',Rockwell,Georgia,serif;--tx:Andika,'Trebuchet MS',Verdana,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--petrol);color:var(--tinte);font:18px/1.5 var(--tx);color-scheme:light;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+h1,h2{font-family:var(--ti);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}h3,h4{margin:0 0 6px;line-height:1.25}p{margin:.5em 0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none}button:disabled{cursor:default}
+:focus-visible{outline:4px solid var(--gelb);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:var(--nacht);color:var(--papier)}
+header h1{font-size:clamp(18px,2.6vw,26px);min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.platz{flex:1}
+.geld{display:flex;gap:6px;align-items:center;color:var(--gelb)}.geld b{font-variant-numeric:tabular-nums}
+.rund{width:46px;height:46px;border-radius:50%;background:var(--petrol);color:var(--papier);display:inline-grid;place-items:center;flex:none;padding:0}.rund.an{background:var(--gelb);color:var(--nacht)}
+main{flex:1;display:flex;flex-direction:column;padding:14px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));position:relative}
+.knopf{background:var(--petrol);color:var(--papier);font-weight:700;padding:11px 22px;border-radius:6px;min-height:48px;box-shadow:0 4px 0 var(--nacht)}.knopf:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nacht)}.knopf.rot{background:var(--rot);box-shadow:0 4px 0 #7d1f16}.knopf.hell{background:var(--papier);color:var(--nacht);box-shadow:0 4px 0 var(--akte2)}.knopf:disabled{opacity:.45}[hidden]{display:none!important}
+.blatt{background:var(--papier);border-radius:4px;padding:22px;box-shadow:0 8px 0 rgba(10,30,36,.28);width:100%;max-width:720px;margin:auto}.blatt.breit{max-width:1080px;margin:0 auto}.blatt h2{font-size:clamp(23px,3.4vw,32px);margin-bottom:8px}
+.mitte{text-align:center}.reihe{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.reihe.mitte{justify-content:center}.reihe.ende{justify-content:flex-end}.gross{font-size:22px;font-weight:700}.link{color:var(--rot);font-weight:700;text-decoration:underline;min-height:44px;padding:0 4px}
+/* Start */
+.start header{position:absolute;right:0;background:none;z-index:3}.start main{padding:0}
+.plakat{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;min-height:100dvh;overflow:hidden;background:#173b45}.himmel{position:absolute;inset:0;width:100%;height:100%}
+.titel{position:relative;grid-column:2;align-self:end;color:var(--papier);padding:20px}.titel p{margin:0;font:400 clamp(24px,4vw,44px)/1 var(--ti);color:var(--gelb)}.titel h2{font-size:clamp(70px,13vw,160px);line-height:.95;text-shadow:5px 5px 0 var(--rot)}.titel .unter{font:700 clamp(17px,2vw,22px)/1.3 var(--tx);color:var(--papier);margin-top:16px}
+.ausw{position:relative;grid-column:2;align-self:start;padding:10px 20px 30px;color:var(--papier)}.ausweise{display:flex;gap:12px}.ausweise button{background:var(--akte);color:var(--tinte);border-radius:6px;padding:10px 8px;flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;border-bottom:7px solid var(--akte2)}.ausweise small{font-size:15px}
+/* Ausweis */
+.ausweisbau{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:24px;max-width:1000px;margin:auto;width:100%;align-items:center}.pass{background:var(--akte);border-radius:12px;padding:16px;text-align:center;border:8px solid var(--papier)}.pass p{font-family:var(--ti);margin:0}.fig{width:100%;max-height:46vh}.stempel{display:inline-block;color:var(--rot);border:4px solid var(--rot);border-radius:6px;padding:2px 14px;transform:rotate(-7deg);font-family:var(--ti)}.stempel.gr{font-size:clamp(28px,5vw,44px);padding:6px 24px;animation:stemp .35s ease-out}@keyframes stemp{from{transform:rotate(-7deg) scale(2.4);opacity:0}}
+fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:700;padding:0 0 6px}.farbe{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--akte2)}
+.kapw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}.kapw button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--akte);border-radius:5px;padding:12px;min-height:64px;font-weight:700}.kapw b{font:400 32px/1 var(--ti);color:var(--rot)}
+/* Dialog */
+.szene2,.verhoer{flex:1;position:relative;margin:-14px;padding:20px;display:grid;overflow:hidden}.hg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}.szene2{grid-template-columns:minmax(180px,2fr) 3fr;align-items:end;gap:20px}.redner{position:relative;display:grid;place-items:end center}.redner svg{width:100%;height:auto;max-height:66vh}
+.blase{position:relative;align-self:center;background:var(--papier);border-radius:22px;padding:22px 26px;max-width:640px}.blase:before{content:"";position:absolute;left:-22px;bottom:50px;border:14px solid transparent;border-right-color:var(--papier);border-left:0;border-right-width:24px}.blase h3{color:var(--rot);font:400 21px var(--ti)}.blase p{font-size:clamp(20px,2.4vw,25px);min-height:4.5em;margin:.3em 0}
+/* Büro */
+.buero{max-width:1180px;margin:0 auto;width:100%}.raum{width:min(100%,calc(62dvh*1.6 + 20px));margin:0 auto;border-radius:6px;overflow:hidden;border:10px solid var(--nacht);background:var(--nacht)}.raum svg{display:block;width:100%;}.stufe{color:var(--papier);text-align:center}.stufe b{color:var(--gelb);margin-right:12px}.buero nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.buero nav .knopf:not(.hell):not(.rot){background:var(--gelb);color:var(--nacht)}.tipp{display:flex;align-items:center;gap:12px;background:var(--papier);border-radius:6px;padding:8px 16px;max-width:620px;margin:18px auto 0}.regen{animation:regen .9s linear infinite}@keyframes regen{from{transform:translate(4px,-14px)}to{transform:translate(-4px,14px)}}
+.ladenl,.woerter{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}.ladenl button,.woerter button{display:flex;flex-direction:column;align-items:center;background:#f3e4bf;border-radius:5px;padding:10px 6px}.ladenl button:disabled{background:#d6e3cf}.ladenl small,.woerter small{font-size:15px}.woerter button{border-bottom:5px solid}.ader,.woerter .ader{border-color:#2f78b7!important}.adie{border-color:#d8402f!important}.adas{border-color:#4c9a52!important}
+.reiter{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}.reiter button{width:48px;height:48px;border-radius:5px;background:var(--akte);font:400 20px var(--ti)}.reiter .an{background:var(--rot);color:var(--papier)}.reiter :disabled{opacity:.4}
+.breit h4{font:400 20px var(--ti);color:var(--rot);margin:20px 0 8px}.merke{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}.merk{background:#fdeeb9;border-radius:4px;padding:12px 16px}.merk p{margin:.35em 0}.merk .frz{color:#1d4a86}
+.trainl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:20px}.trainl section{display:flex;flex-direction:column;gap:9px}.regel{background:#f3e4bf;border-radius:5px;text-align:left;padding:9px 12px;min-height:52px}.balken{display:block;height:7px;background:#d9c48f;border-radius:4px;margin-top:5px}.balken i{display:block;height:100%;background:var(--gruen);border-radius:4px}
+/* Pinnwand */
+.kork main{background:#b98a50 radial-gradient(#a87a41 1.5px,transparent 2px) 0 0/17px 19px}.pinn{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px;max-width:1240px;width:100%;margin:auto;padding:16px 8px 26px}.faden{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.foto:before{content:'';position:absolute;top:-4px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f5a69b 0 22%,var(--rot) 26%)}.foto{position:relative;background:var(--papier);padding:16px 10px 8px;transform:rotate(var(--d));box-shadow:0 5px 0 rgba(70,40,10,.35);display:flex;flex-direction:column;gap:5px;text-align:left}.foto svg{width:100%;display:block;aspect-ratio:1.6}.foto b{line-height:1.25}.foto small{display:flex;gap:6px;align-items:center;min-height:28px;font-size:15px}.foto small i{width:16px;height:16px;border-radius:50%;border:3px solid var(--akte2)}.foto small i.an{background:var(--gruen);border-color:var(--gruen)}.foto em{font:400 24px/1 var(--ti);color:var(--rot);margin-left:auto}.foto.zu{background:#dccfae}
+.akte{max-width:980px;width:100%;margin:auto;background:var(--akte);border-radius:0 14px 14px 14px;padding:22px;position:relative;box-shadow:0 10px 0 rgba(10,30,36,.3)}.deckel p{display:inline-block;background:var(--papier);padding:2px 14px;font-weight:700;margin:0 0 8px}.deckel h2{font-size:clamp(26px,5vw,44px);margin-bottom:18px}.faelle{display:grid;gap:14px}.faelle button{background:var(--papier);display:flex;gap:18px;align-items:center;text-align:left;padding:12px 18px;border-radius:4px;min-height:112px}.faelle button>span:last-child{display:flex;flex-direction:column;align-items:flex-start}.faelle b{font:400 clamp(20px,2.6vw,26px)/1.2 var(--ti)}.faelle small{font-size:16px}.faelle .zu{background:#eddcb2;color:#6b5a36}.obj2{width:92px;display:grid;place-items:center;flex:none}.gold{border-left:10px solid var(--gelb)}.offen{color:var(--gruen);font-weight:700}
+.st{display:inline-flex}.st i{color:#cdbb8c}.st i.an{color:#dd9a10}
+/* Tatort */
+.dunkel main{background:var(--nacht)}.tatort{flex:1;display:flex;flex-direction:column;gap:10px;max-width:1280px;margin:0 auto;width:100%}.such{display:flex;align-items:center;gap:12px;background:var(--papier);border-radius:6px;padding:8px 14px}.frage{flex:1;margin:0;font-size:clamp(19px,2.6vw,26px)}.hund{width:58px;height:58px;background:var(--gelb);overflow:hidden}.rahmen{overflow-x:auto;border-radius:4px;display:grid;justify-content:center}.sz{display:block;width:min(100%,calc((100dvh - 262px)*1.6));min-width:min(100%,700px);margin:auto;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}.rahmen .sz{width:min(calc(100vw - 28px),1280px,calc((100dvh - 262px)*1.6));min-width:330px}.sz.nacht{touch-action:none;cursor:crosshair}.beutel{display:flex;gap:8px;align-items:center;color:var(--papier);flex-wrap:wrap}.beutel span{background:var(--papier);color:var(--tinte);border-radius:5px;min-width:84px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:5px solid;padding:0 6px}.beutel small{font-size:14px;line-height:1.1}.beutel .leer{background:none;border:2px dashed #4f7a84}.puls{fill:none;stroke:var(--gelb);stroke-width:10;animation:puls .7s infinite alternate}@keyframes puls{to{stroke-width:22;opacity:.5}}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,30px);background:var(--nacht);color:var(--papier);border:3px solid var(--papier);border-radius:8px;padding:10px 22px;font-size:20px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:92vw;text-align:center}#toast.zeig{opacity:1;transform:translate(-50%,0)}#toast.gut{background:var(--gruen)}#toast.schlecht{background:var(--rot)}#toast.hund{background:#8a4b1e}
+/* Verhör und Aufgaben */
+.verhoer{grid-template-columns:minmax(230px,1fr) minmax(0,2fr);gap:22px;align-items:center}.zlinks{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center}.zfig svg{height:min(34dvh,300px);width:auto;display:block}.bl2{background:var(--papier);border-radius:14px;padding:10px 16px}.bl2 b{display:block;color:var(--rot)}.verhoer .blatt{position:relative}
+.notiz{background:#fff repeating-linear-gradient(transparent 0 30px,#cfe0ea 30px 31px);border-left:10px solid var(--rot);padding:8px 14px 8px 12px;width:100%;border-radius:2px}.notiz h3{font:400 18px var(--ti)}.notiz ol{margin:0;padding-left:24px}.notiz li{line-height:31px}.leer{color:#8a9aa2}
+.aufg{min-height:420px}.fort{display:flex;gap:8px;margin:0 0 12px}.fort i{width:34px;height:9px;border-radius:5px;background:#dccb9c}.fort .an{background:var(--gruen)}.fort .jetzt{background:var(--rot)}.nurvor{position:absolute;clip-path:inset(50%)}.erinn{display:inline-block;background:#d8e8ec;border-radius:4px;padding:2px 12px;margin:0 0 6px;font-weight:700;font-size:16px}.auf{font-size:20px;font-weight:700;margin:.2em 0 .6em}.satz{font-size:clamp(22px,2.7vw,28px);line-height:1.45;margin:.4em 0 .7em}.satz.gross{font-size:38px;letter-spacing:.03em}.luecke{display:inline-block;min-width:2.2em;text-align:center;border-bottom:4px solid var(--rot);color:var(--rot);line-height:1.15}.bild{display:grid;place-items:center;background:#d8e8ec;border-radius:5px;padding:6px;margin-bottom:12px}
+.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.wahl.lang{grid-template-columns:1fr}.wahl button,.teile button,.zeile button,.paare button,.kasten button{background:var(--akte);border-radius:5px;min-height:54px;padding:8px 14px;font-size:21px;border-bottom:5px solid var(--akte2)}.wahl .ja,.zeile .ja{background:#bfe0bd;border-color:var(--gruen)}.nein{background:#f2b9ae!important;border-color:var(--rot)!important}
+.teile{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.teile button:disabled{opacity:.25}.teile .an{background:var(--petrol);color:var(--papier);border-color:var(--nacht)}.ausweisbau .teile{justify-content:flex-start}.ausweisbau .teile button{font-size:18px;min-height:48px}.zeile{min-height:76px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:4px dashed var(--akte2);margin-bottom:16px;padding-bottom:10px;font-size:24px}.zeile button{background:#fff;border-color:#c8d5d9}.tippw{border:0}.tippw .an{background:#cfe3f3;border-color:#2f78b7}
+.schlange{display:flex;flex-wrap:wrap;row-gap:12px;background:#4c9a52;border-radius:30px;padding:14px 22px}.schlange button{min-width:30px;height:46px;padding:0 2px;font-size:28px;color:#fff;font-weight:700}.schlange .neu{margin-left:12px;border-left:5px solid var(--gelb);padding-left:5px;color:#ffeaa8}
+.karte{display:flex;flex-direction:column;align-items:center;background:#fff;border:3px solid var(--akte2);border-radius:6px;width:min(100%,300px);margin:0 auto 16px;padding:12px}.karte b{font-size:28px}.karte small{font-size:15px;color:#5f6d72}.kasten{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kasten.k2{grid-template-columns:1fr 1fr}.kasten button{min-height:110px;display:flex;flex-direction:column;align-items:center;gap:4px}.kasten span{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.paare{display:grid;grid-template-columns:1fr 1fr;gap:30px}.paare>div{display:grid;gap:10px}.paare .an{background:var(--gelb)}.paare .p1{background:#bfe0bd}.paare .p2{background:#bcd8ee}.paare .p3{background:#f4cba8}.paare .p4{background:#dcc7ec}.paare .p5{background:#f5e08c}
+.felder{display:flex;gap:6px;justify-content:center;margin:14px 0;flex-wrap:wrap}.felder button{width:clamp(36px,6vw,50px);height:56px;background:#fff;border-bottom:5px solid var(--petrol);font-size:28px;font-weight:700;padding:0}.bu button{min-width:52px;font-size:25px;font-weight:700}
+.tast{display:flex;gap:10px;flex-wrap:wrap}.tast input{flex:1;min-width:180px;font:700 26px var(--tx);padding:8px 14px;border:3px solid var(--petrol);border-radius:5px;background:#fff;color:var(--tinte)}.um{margin-top:12px}.um button{min-width:48px;min-height:46px;padding:4px}
+.rueck{margin-top:16px}.rueck.gut,.rueck.schlecht{border-radius:5px;padding:14px 18px}.rueck.gut{background:#d5ead0}.rueck.schlecht{background:#f9ddd5}.rueck>b{font-size:21px}.rueck .weiter{display:block;margin:10px 0 4px auto}.rueck .merk{margin-top:10px}.loes{font-size:22px;font-weight:700}
+.lesen{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;max-width:1240px;width:100%;margin:auto;align-items:start}.lt{background:#fff;padding:24px 28px;border-top:12px solid var(--rot)}.lt h2{font-size:25px}.lt p{font-size:21px;line-height:1.75}.lt span{transition:background .3s}.lt .mark{background:#ffe27a}.tele{color:var(--papier);text-align:center}.tele h2{font-size:28px}.ltx{background:var(--papier);color:var(--tinte);text-align:left;padding:16px;border-radius:5px;font-size:20px}.klingelt svg{animation:kl .22s infinite alternate}@keyframes kl{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.tres{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:24px;align-items:center;max-width:1100px;margin:auto;width:100%}.codeb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.codeb button{display:flex;flex-direction:column;align-items:center;background:#d8e8ec;border-radius:5px;padding:4px;min-width:84px}.codeb small{font-size:15px;min-height:22px}.codeb span{width:44px;text-align:center;color:var(--rot);font:400 20px var(--ti)}
+.decke{position:fixed;inset:0;background:rgba(8,24,30,.74);display:flex;padding:16px;z-index:40;overflow:auto}.decke .blatt{max-width:600px}.neuh{text-align:center}.neuh h2{margin:10px 0 14px}.phbrief{background:#22282f;color:var(--papier);padding:20px 74px;text-align:center;position:relative;font-size:20px}.feder{position:absolute;right:-14px;top:0}.bst{font:400 110px/1 var(--ti);color:var(--gelb)}.klein{font-size:16px}.unt{font-family:var(--ti)}
+/* Gegenüberstellung */
+.reihe2{max-width:1280px;margin:0 auto;width:100%}.reihe2 .rahmen .sz{width:min(calc(100vw - 28px),1280px,calc((100dvh - 300px)*var(--v)))}.unten{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:14px}.vd .x{display:none}.vd.weg .x{display:block}.vd.weg .innen{opacity:.3}.vd.an rect:first-child{fill:rgba(245,195,59,.45)}.vd:focus{outline:none}.vd:focus-visible rect:first-child{stroke:var(--rot);stroke-width:8}.ent{margin:0}
+.geloest h2{margin:18px 0 8px}.bu2{font:400 34px var(--ti);color:var(--rot)}.urk{background:var(--papier);border:14px double var(--akte2);max-width:760px;width:100%;margin:auto;text-align:center;padding:26px}.urk h2{font-size:54px}
+@media(max-width:900px){.pinn{grid-template-columns:repeat(2,1fr)}.verhoer,.lesen,.tres{grid-template-columns:1fr;align-content:start}.zlinks{display:grid;grid-template-columns:auto 1fr;width:100%}.zlinks .notiz{grid-column:1/-1}.zfig svg{height:170px}.verhoer .blatt,.lesen .blatt{max-width:none}.safe svg{height:190px;display:block;margin:auto}.aufg{min-height:0}.sz{min-width:0}}
+@media(max-width:900px) and (orientation:portrait){.plakat{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}.titel,.ausw{grid-column:1;text-align:center}.titel{padding-top:80px}.ausweise{justify-content:center}}
+@media(max-width:620px){.mond{display:none}body{font-size:17px}.szene2{grid-template-columns:1fr;align-content:end}.redner svg{max-height:34vh}.blase:before{display:none}.ausweisbau,.unten{grid-template-columns:1fr}.fig{max-height:200px}.pinn{gap:22px 14px}.foto b{font-size:16px}.blatt{padding:16px}.beutel span{min-width:0;width:46px;height:52px}.beutel small{display:none}.beutel b{width:100%}.beutel svg{width:38px;height:38px}.obj2{width:64px}.paare{gap:12px}.kasten button{padding:8px 4px;font-size:18px}.ausweise button{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+// ---------- Zeichnungen: flache Formen ohne Kontur, Objekte in einem Feld von -50 bis 50 ----------
+const R=(x,y,w,h,r,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const E=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const L=(d,c,w=4,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const T=(x,y,s,t,f,e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="'Alfa Slab One',Georgia,serif" ${e}>${t}</text>`;
+const G=(s,t)=>`<g transform="${t}">${s}</g>`;
+const ROT='#d8402f',GELB='#f5c33b',BLAU='#2f78b7',GRUEN='#4c9a52',HOLZ='#b9783f',HOLZ2='#8f5729',NACHT='#173b45',PAPIER='#fff7e3';
+const buch=(a,b)=>P('M-34-40h58a10 10 0 0 1 10 10v62a8 8 0 0 1-8 8h-60z',a)+R(-34,28,62,12,2,'#fff8e6')+R(-34,-40,12,80,2,b);
+const kleid=(a,b)=>P('M-18-40L-46-26-38-2-26-8V42H26V-8L38-2 46-26 18-40Q0-28-18-40z',a)+P('M6 42h20V-8L16-14z',b);
+const glasf=(c,d)=>R(-24,-26,48,68,10,c)+R(-26,-42,52,18,6,d)+R(-18,-20,8,50,4,'#fff','opacity=".35"');
+const ball=(c,d)=>E(0,0,42,42,c)+P('M-30 30A42 42 0 0 0 42 0 42 42 0 0 1-30 30z',d);
+const flasche=(c,d)=>P('M-10-46h20v18q14 8 14 24v42q0 8-8 8h-32q-8 0-8-8v-42q0-16 14-24z',c)+R(-12,-50,24,12,4,d);
+const rad=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#2b2f33" stroke-width="6"/>`+E(x,y,4,4,'#2b2f33');
+const geige=(c,d)=>G(P('M0-8C-20-12-24 4-16 12-30 18-28 46 0 46 28 46 30 18 16 12 24 4 20-12 0-8z',c)+R(-4,-50,8,62,2,d)+R(-9,-54,18,12,3,d)+E(0,22,7,7,d)+R(-10,34,20,5,2,d),'rotate(28)');
+const O={
+// 1 Schule
+Schulranzen:()=>R(-38,-32,76,70,14,ROT)+P('M-38-14a18 18 0 0 1 18-18h40a18 18 0 0 1 18 18v14h-76z','#ef6a52')+R(-18,6,36,24,5,'#a92a1f')+R(-6,-6,12,16,3,GELB)+L('M-14-32q14-18 28 0','#a92a1f',6),
+Buch:()=>buch('#2f78b7','#1d5688')+R(-12,-22,34,8,3,GELB),
+Heft:()=>R(-34,-42,68,84,5,'#57b0a0')+R(-22,-28,44,22,3,PAPIER)+L('M-16-20h32M-16-13h20','#57b0a0',3)+R(-34,-42,8,84,3,'#3c8a7c'),
+Bleistift:()=>G(R(-9,-44,18,66,0,GELB)+R(2,-44,7,66,0,'#dba421')+R(-9,-52,18,12,4,'#e88a8a')+P('M-9 22h18L0 48z','#f2d9ae')+P('M-4 38h8L0 48z','#333'),'rotate(40)'),
+Schere:()=>G(L('M-16 16L18-44M16 16L-18-44','#b9c4c9',9)+`<circle cx="-18" cy="28" r="13" fill="none" stroke="${ROT}" stroke-width="9"/><circle cx="18" cy="28" r="13" fill="none" stroke="${ROT}" stroke-width="9"/>`+E(0,-10,5,5,'#77858b'),'rotate(20)'),
+Kleber:()=>R(-16,-20,32,64,5,'#f4f4ee')+R(-16,-8,32,34,0,BLAU)+T(0,15,16,'K','#fff')+R(-18,-46,36,30,6,ROT),
+Spitzer:()=>P('M-38-18h60l16 18-16 20h-60z','#8fa3ab')+P('M-38 6h67l-7 14h-60z','#6f848c')+E(-14,1,10,11,'#2c3a40')+R(4,-14,20,28,3,'#dfe8eb'),
+Radiergummi:()=>G(R(-38,-18,76,36,8,'#f0f0ea')+R(-38,-18,42,36,8,'#e9727f')+R(-6,-18,10,36,0,BLAU)+P('M-38 6h76v4a8 8 0 0 1-8 8h-60a8 8 0 0 1-8-8z','#000','opacity=".14"'),'rotate(-14)'),
+Kreide:()=>G(R(-36,-12,54,15,6,'#fff')+R(-20,8,54,15,6,'#f7d55e')+R(-36,-3,54,6,3,'#d5dbe0'),'rotate(-12)'),
+Schwamm:()=>R(-40,-22,80,44,12,GELB)+R(-40,4,80,18,9,'#58a25d')+E(-20,-8,5,4,'#d39c1f')+E(4,-12,6,4,'#d39c1f')+E(22,-4,4,4,'#d39c1f'),
+Ordner:()=>R(-28,-46,56,92,4,'#7b4ea3')+R(-28,-46,14,92,3,'#5f3a82')+R(-6,-34,26,30,2,PAPIER)+E(7,26,8,8,'#d8d0e4')+E(7,26,4,4,'#5f3a82'),
+Füllfeder:()=>G(R(-8,-50,16,52,7,'#22486b')+R(-8,0,16,26,2,'#3f76a6')+P('M-7 26h14L0 50z','#d9dfe2')+L('M10-46v32','#d9b64c',4),'rotate(-38)'),
+Filzstift:()=>G(R(-10,-48,20,38,5,'#d23a86')+R(-9,-10,18,42,2,'#f3edf0')+P('M-7 32h14l-4 14h-6z','#d23a86'),'rotate(32)'),
+Schachtel:()=>R(-44,-18,88,44,16,'#3c8f6c')+R(-44,-2,88,6,0,'#245c45')+R(26,-6,16,14,3,GELB)+P('M-34-18l8-24 8 2-4 22zM-12-18l2-28h9l2 28z',ROT),
+Blatt:()=>P('M-32-44h48l18 18v70h-66z','#fff')+P('M16-44l18 18H16z','#cfd8dc')+L('M-20-12h40M-20 4h40M-20 20h26','#9fb4be',4),
+// 2 Feiern
+Torte:()=>R(-44,8,88,28,8,'#f5ddb0')+R(-44,2,88,14,7,'#d7506b')+R(-32,-18,64,24,8,'#fbeaca')+R(-32,-22,64,12,6,'#d7506b')+[-18,0,18].map(x=>R(x-3,-44,6,22,2,'#68b7d8')+E(x,-48,4,6,GELB)).join('')+R(-50,34,100,8,4,'#cfd8dc'),
+Kuchen:()=>P('M-44 30l6-38h76l6 38z','#b9783f')+P('M-42-6q2-28 42-28t42 28q-12 14-20 2-10 14-22 0-12 14-22 0-10 12-20-2z','#6d3f22')+E(-14,-22,4,3,'#fff')+E(10,-26,4,3,GELB)+E(24,-14,4,3,'#e88'),
+Apfel:()=>P('M0-20C-14-34-42-26-40 4-38 34-16 46 0 38 16 46 38 34 40 4 42-26 14-34 0-20z',ROT)+P('M14 42C34 34 42 10 38-8 34 20 20 34 0 38q8 5 14 4z','#a92a1f')+L('M0-20q0-16 8-24','#6d3f22',6)+P('M8-34q16-16 28-6-12 14-28 6z',GRUEN),
+Birne:()=>P('M0-40C-16-40-14-18-22-4-42 20-26 46 0 46s42-26 22-50C14-18 16-40 0-40z','#b9c93f')+P('M10 44C36 38 38 14 22-4 24 20 10 36-10 44q10 3 20 0z','#8fa12b')+L('M0-38q0-8 6-12','#6d3f22',6),
+Erdbeere:()=>P('M0 46C-36 20-44-8-28-22q28-12 56 0C44-8 36 20 0 46z',ROT)+P('M-28-24l16-16 12 10 12-10 16 16-16 8-12-6-12 6z',GRUEN)+[[-16,-4],[4,-6],[20,0],[-8,14],[10,14],[0,30]].map(a=>E(a[0],a[1],2.5,4,'#ffe7a0')).join(''),
+Tomate:()=>E(0,6,42,36,'#e0452f')+P('M-20 36q34 8 58-20 2 30-38 26-12 0-20-6z','#b32f1e')+P('M0-22l-20-8 14-4 6-12 6 12 14 4z',GRUEN),
+Karotte:()=>G(P('M-16-20q16-12 32 0L2 50z','#ef7f2d')+L('M-10 0h10M0 16h8','#c75e14',4)+L('M0-24V-50M-4-24l-14-20M4-24l14-20',GRUEN,7),'rotate(35)'),
+Paprika:()=>P('M-4-22C-46-36-46 10-30 38-20 48-10 40 0 44 10 40 20 48 30 38 46 10 46-36 4-22z',GRUEN)+L('M-12-14q-10 24-2 50M14-14q10 24 0 48','#357a3b',4)+L('M0-22q0-14 10-22','#2e6633',9),
+Melone:()=>P('M-48-16H48A48 48 0 0 1-48-16z','#3d8b47')+P('M-40-16H40A40 40 0 0 1-40-16z','#dff0c0')+P('M-34-16H34A34 34 0 0 1-34-16z','#e8505b')+[-18,0,18].map(x=>E(x,-4,3,5,'#3a1d1d')).join(''),
+Zitrone:()=>G(P('M-46 0q12-4 16-14 30-30 60 0 4 10 16 14-12 4-16 14-30 30-60 0-4-10-16-14z','#f6d534')+P('M-30 14q30 14 60 0-30 30-60 0z','#d8b013'),'rotate(-18)'),
+Orange:()=>ball('#f2952f','#cf7414')+E(-4,-32,5,4,'#6d3f22')+P('M0-34q16-16 30-4-14 12-30 4z',GRUEN),
+Limonade:()=>P('M-26-28h52l-8 74h-36z','#dff3f5')+P('M-24-10h48l-6 52h-36z','#f8e36a')+L('M6-20l12-30',ROT,6)+E(-22,-24,14,14,'#f6d534')+E(-22,-24,8,8,'#fff3a8'),
+Wurst:()=>L('M-34 18Q0 40 34-16','#a9482c',26)+L('M-30 12Q0 30 28-16','#c9684a',8)+E(-38,22,4,4,'#6d2f1c')+E(38,-22,4,4,'#6d2f1c'),
+Brot:()=>P('M-44 32v-30q-10-30 20-32h48q30 2 20 32v30z','#c98a45')+P('M-34 24v-24q-8-20 14-20h40q22 0 14 20v24z','#f5dcae')+L('M-16-8l6 10M2-10l6 10M18-8l6 10','#dcb478',4),
+Baguette:()=>G(R(-50,-14,100,28,14,'#d59a4e')+R(-46,2,92,11,6,'#b0752f')+L('M-30-8l10 12M-8-8l10 12M14-8l10 12','#f6dca8',5),'rotate(-32)'),
+Salat:()=>E(0,8,44,34,'#5faf4e')+P('M-44 8q-6-30 20-26 4-24 24-20 22-2 24 20 26-4 20 26-12-10-20 0-12-16-24-2-14-14-24 2-10-12-20 0z','#8cd069')+L('M0 36V0M0 20L-18 6M0 20L18 6','#d7f0b4',4),
+Bonbon:()=>P('M-24 0l-24-18v36zM24 0l24-18v36z','#58b5c9')+E(0,0,27,22,'#e65f8e')+L('M-12-14q12 14 0 28M8-16q12 16 0 32','#fff',5),
+Luftballon:()=>P('M0 20C-34 10-34-46 0-46S34 10 0 20z',ROT)+E(-12,-26,6,10,'#fff','opacity=".45"')+P('M-5 20h10l3 8H-8z','#a92a1f')+L('M0 28q-10 10 0 22','#555',3),
+Wasser:()=>P('M-26-36h52l-7 80h-38z','#e6f5fa')+P('M-24-12h48l-5 52h-38z','#7cc4e4')+R(-14,-4,6,34,3,'#fff','opacity=".6"'),
+// 3 Zuhause
+Würfel:()=>R(-34,-34,68,68,12,'#fff')+P('M-34 14v8a12 12 0 0 0 12 12h44a12 12 0 0 0 12-12v-44a12 12 0 0 0-6-10v34a14 14 0 0 1-14 14z','#d9dfe2')+[[-16,-16],[12,-16],[-2,0],[-16,16],[12,16]].map(a=>E(a[0],a[1],6,6,ROT)).join(''),
+Lampe:()=>P('M-22-44h44l18 44h-80z',GELB)+P('M8-44h14l18 44H20z','#d9a21c')+R(-4,0,8,36,0,'#7d5a33')+E(0,40,26,8,'#7d5a33'),
+Gitarre:()=>geige('#e0913f','#6b3a1c'),
+Auto:()=>P('M-46 20v-16q2-8 14-10l12-18q2-4 8-4h26q6 0 10 6l10 16q12 2 12 12v14z',ROT)+P('M-14-8l8-14h10v14zM10-22h10l10 14H10z','#cfeaf3')+E(-24,22,11,11,'#2b2f33')+E(24,22,11,11,'#2b2f33')+E(-24,22,4,4,'#ccc')+E(24,22,4,4,'#ccc'),
+Ball:()=>ball('#fff','#d9dfe2')+P('M0-42A42 42 0 0 1 36-20L0 0z',ROT)+P('M-36-20A42 42 0 0 0-36 22L0 0z',BLAU)+P('M0 42A42 42 0 0 0 36 20L0 0z',GELB)+E(0,0,7,7,'#fff'),
+Zelt:()=>P('M-48 38L0-40 48 38z','#ef8b3a')+P('M0-40L48 38H18z','#cf6a1c')+P('M-14 38L0-8l14 46z','#5a2d12')+L('M0-40v-8','#5a2d12',4),
+König:()=>P('M-30 44q-4-40 30-40t30 40z','#8a2f8f')+E(0,-8,20,20,'#f2c9a0')+P('M-24-22l-4-26 14 12L0-50l14 14 14-12-4 26z',GELB)+P('M-16-4q16 30 32 0 2 24-16 26-18-2-16-26z','#7a4a22')+E(-7,-12,3,3,'#222')+E(7,-12,3,3,'#222'),
+Puppe:()=>E(0,-20,24,24,'#8a4a1e')+E(0,-16,18,18,'#f4d0ac')+P('M-12 0h24l20 38h-64z','#e65f8e')+L('M-10 6l-16 14M10 6l16 14','#f4d0ac',7)+L('M-8 38v10M8 38v10','#f4d0ac',7)+E(-6,-16,2.5,3,'#222')+E(6,-16,2.5,3,'#222')+L('M-5-7q5 5 10 0',ROT,2.5),
+Fisch:()=>P('M-46-20l22 20-22 20z','#e9842e')+E(4,0,38,24,'#f5a53f')+P('M-4-24q12-18 24-4z','#e9842e')+L('M0-14q10 14 0 28','#d06c17',4)+E(26,-6,5,5,'#fff')+E(27,-6,2.5,2.5,'#222'),
+Teddy:()=>E(-24,-34,12,12,'#9a632f')+E(24,-34,12,12,'#9a632f')+E(0,24,28,24,'#b57a42')+E(-28,18,9,15,'#9a632f')+E(28,18,9,15,'#9a632f')+E(0,-16,30,26,'#b57a42')+E(0,-8,13,10,'#ecd0a4')+E(0,-13,5,4,'#33241a')+E(-12,-20,3.5,3.5,'#33241a')+E(12,-20,3.5,3.5,'#33241a')+E(0,28,15,14,'#ecd0a4'),
+Kartenspiel:()=>G(R(-22,-34,44,68,5,'#fff')+T(0,8,28,'♠','#222'),'rotate(-16) translate(-12 0)')+G(R(-22,-34,44,68,5,'#fff','stroke="#c9d2d6" stroke-width="2"')+T(0,8,28,'♥',ROT),'rotate(12) translate(12 0)'),
+Kiste:()=>R(-44,-20,88,58,4,HOLZ)+R(-44,-4,88,5,0,HOLZ2)+R(-44,16,88,5,0,HOLZ2)+R(-48,-30,96,14,4,'#cf8f52')+R(-10,-24,20,16,3,GELB),
+Roboter:()=>R(-24,-38,48,34,8,'#9fb3bb')+R(-30,0,60,38,8,'#7f959e')+E(-10,-22,6,6,GELB)+E(10,-22,6,6,GELB)+L('M0-38v-12',ROT,4)+E(0,-50,4,4,ROT)+R(-12,10,24,14,3,BLAU)+R(-22,38,14,10,2,'#57696f')+R(8,38,14,10,2,'#57696f'),
+Krone:()=>P('M-42 30l-6-54 24 22L0-38l24 36 24-22-6 54z',GELB)+R(-42,24,84,14,4,'#d39c1f')+E(0,10,7,8,ROT)+E(-26,14,5,6,BLAU)+E(26,14,5,6,BLAU),
+// 4 Stadt
+Fahrrad:()=>rad(-28,18,20)+rad(28,18,20)+L('M-28 18L-10-18H18L28 18M-10-18L2 18H-28M2 18L18-18M18-18l-2-12h12',ROT,6)+L('M-18-24h16','#2b2f33',7),
+Motorrad:()=>rad(-28,20,19)+rad(30,20,19)+P('M-40-8h30l6 10h20l6-18h12l-4 20-12 16h-34l-6-14z',BLAU)+L('M20-16l-4-16h-12','#2b2f33',6)+R(-38,-16,32,9,4,'#2b2f33')+R(-12,14,26,12,4,'#8b989d'),
+Roller:()=>rad(-32,34,11)+rad(32,34,11)+L('M-32 24H14L28 30M22 24L10-38','#3aa38f',8)+L('M-4-40h26','#2b2f33',7),
+Katze:()=>P('M-26 44q-8-46 20-50 34 0 30 50z','#5b5f66')+P('M-32-10l-2-34 16 12h18l16-12-2 34q-6 18-23 18t-23-18z','#6f747c')+L('M24 38q26-4 18-34','#5b5f66',9)+E(-18,-16,4,5,GELB)+E(2,-16,4,5,GELB)+P('M-12-6h8l-4 5z','#e88'),
+Hund:()=>P('M-34 44V4q0-14 14-14h34q18 0 18 18v36H20V26H-20v18z','#c98a45')+P('M-38-8q0-30 26-30t24 28q0 16-24 16t-26-14z','#dda060')+P('M-36-32q-16 4-10 30 14-4 14-28zM10-32q16 4 10 30-14-4-14-28z','#8f5729')+E(-18,-18,3.5,4,'#222')+E(-4,-18,3.5,4,'#222')+E(-11,-8,6,4.5,'#222')+L('M30 6q16-4 14-22','#c98a45',8),
+Zeitung:()=>R(-38,-34,76,68,3,'#f4f1e8')+R(-30,-26,60,10,0,'#333')+R(-30,-10,28,24,0,'#b7c0c4')+L('M6-6h24M6 4h24M6 14h24M-30 24h60','#8b979c',3),
+Regenschirm:()=>P('M-48 0Q-40-44 0-44T48 0q-12-10-24 0-12-10-24 0-12-10-24 0-12-10-24 0z','#7b4ea3')+P('M0-44q40 0 48 44-12-10-24 0Q20-30 0-44z','#5f3a82')+L('M0-4V36q0 10 10 10t10-8','#333',5),
+Brief:()=>R(-44,-28,88,58,5,'#fff')+L('M-40-24L0 8 40-24','#b7c0c4',5)+E(0,12,9,9,ROT),
+Blume:()=>L('M0 46V4',GRUEN,6)+P('M0 30q20-18 30-4-14 14-30 4z',GRUEN)+[0,72,144,216,288].map(a=>G(E(0,-26,12,16,'#e65f8e'),`translate(0 -8) rotate(${a})`)).join('')+E(0,-8,11,11,GELB),
+Schlüssel:()=>G(`<circle cx="0" cy="-26" r="17" fill="none" stroke="#d9a21c" stroke-width="10"/>`+R(-5,-10,10,56,2,'#d9a21c')+R(4,20,16,9,2,'#d9a21c')+R(4,35,12,9,2,'#d9a21c'),'rotate(38)'),
+Handschuh:()=>P('M-26 30V-16q0-8 7-8t7 8v-16q0-8 7-8t7 8v-4q0-8 7-8t7 8v10q0-6 7-6t7 8v34q0 10-8 18z',ROT)+P('M-26 8q-18-16-20-4 2 18 20 26z',ROT)+R(-28,28,56,16,5,'#a92a1f'),
+// 5 Tisch
+Teller:()=>E(0,4,48,34,'#e9eef0')+E(0,1,48,34,'#fff')+E(0,1,32,21,'#dbe5e9')+E(0,-1,32,20,'#f3f7f8'),
+Schüssel:()=>E(0,-12,46,12,'#7bb6b0')+P('M-46-12H46Q42 36 0 36T-46-12z','#57a098')+R(-18,32,36,8,3,'#3f7d77')+E(0,-12,38,8,'#dff0ee'),
+Tasse:()=>P('M-34-26h56v44q0 18-18 18h-20q-18 0-18-18z',BLAU)+`<path d="M22-14q22-2 20 14t-22 16" fill="none" stroke="${BLAU}" stroke-width="9"/>`+E(-6,-26,28,7,'#5b3520')+R(-26,-10,8,28,4,'#fff','opacity=".3"'),
+Glas:()=>P('M-24-42h48l-6 84h-36z','#d8eef5')+P('M-22-14h44l-4 52h-36z','#a9d9ea')+R(-14,-32,6,58,3,'#fff','opacity=".8"'),
+Löffel:()=>G(E(0,-28,15,21,'#c3ced3')+E(-2,-28,9,15,'#a5b3b9')+R(-4,-10,8,58,4,'#c3ced3'),'rotate(30)'),
+Gabel:()=>G(R(-4,-6,8,54,4,'#b8c5ca')+P('M-16-46h6v24h7v-24h6v24h7v-24h6v30q0 12-10 12H-6q-10 0-10-12z','#b8c5ca'),'rotate(-28)'),
+Messer:()=>G(P('M-7-50q16 8 16 34V6H-7z','#cbd6da')+R(-8,4,17,44,6,'#7a3b20'),'rotate(24)'),
+Flasche:()=>flasche('#4f9f6a','#2e6b44')+R(-22,2,44,22,2,PAPIER),
+Butterbrot:()=>P('M-42 28v-26q-10-28 18-30h48q28 2 18 30v26z','#b9783f')+P('M-34 20v-20q-8-20 12-20h44q20 0 12 20v20z','#f8e28c')+L('M-20-4q10 10 20 0t20 2','#e9c646',5),
+Butter:()=>P('M-42 8l16-22h66v24l-14 20h-68z','#f8dd6a')+P('M-42 8h68l14-20v24l-14 20h-68z','#e5bf3c')+R(-50,28,100,8,4,'#cfd8dc'),
+Marmelade:()=>glasf('#c22d4c','#f0e2c4')+R(-20,-8,40,26,3,PAPIER)+E(0,5,8,8,'#c22d4c'),
+Honig:()=>glasf('#eaa42a','#8a5a22')+R(-20,-8,40,26,3,PAPIER)+E(0,5,11,6,GELB)+L('M-3 0v10M4 0v10','#333',3),
+Käse:()=>P('M-46 6L30-32l16 20v8z','#fae08a')+P('M-46 4h92v30h-92z','#f4c63a')+E(-22,20,8,7,'#d9a21c')+E(8,14,6,5,'#d9a21c')+E(28,24,7,6,'#d9a21c'),
+Schinken:()=>E(0,2,42,30,'#f6ded6')+E(2,2,35,24,'#e88591')+E(8,0,8,6,'#f9f0e6')+E(8,0,4,3,'#d9c7b2')+E(-36,-20,12,9,'#f9f0e6'),
+Milch:()=>P('M-26-20l10-24h32l10 24v62h-52z','#f6fafb')+R(-26,-4,52,28,0,BLAU)+T(0,16,18,'MILCH','#fff','textLength="44" lengthAdjust="spacingAndGlyphs"')+P('M-26-20h52l-10-24h-32z','#d3e2e8'),
+Joghurt:()=>P('M-28-22h56l-8 64h-40z','#fff')+R(-32,-32,64,12,4,'#9ab8c6')+P('M-26-8h52l-3 26h-46z','#e88aa7')+E(0,5,8,8,ROT),
+Salz:()=>P('M-18-14h36l6 54h-48z','#eef4f6')+P('M-18-14q0-26 18-26t18 26z','#aab9c0')+T(0,26,26,'S','#56707c')+E(-6,-28,2,2,'#333')+E(6,-28,2,2,'#333')+E(0,-32,2,2,'#333'),
+Pfeffer:()=>P('M-16 42q-4-24 4-38-8-6-4-18h32q4 12-4 18 8 14 4 38z','#6d3f22')+E(0,-24,17,15,'#8f5729')+E(0,-40,6,6,'#d9a21c')+R(-18,36,36,8,3,'#4c2a14'),
+Ei:()=>P('M0-42C26-42 36-4 34 12 32 34 16 42 0 42S-32 34-34 12C-36-4-26-42 0-42z','#f7e3c8')+P('M10 41C32 38 36 20 34 4 28 28 10 38-12 38q10 5 22 3z','#dfc19c'),
+Ananas:()=>P('M0-14C30-14 32 46 0 46S-30-14 0-14z','#e5a52c')+L('M-20 0L16 38M-22 18L2 42M20 0L-16 38M22 18L-2 42','#b87a14',3)+P('M0-12L-24-34l14 4L-8-50 0-34 8-50l2 20 14-4z',GRUEN),
+Nuss:()=>E(0,2,36,32,'#a86b35')+L('M0-30q-10 30 0 64M-20-22q-14 24 0 46M20-22q14 24 0 46','#7a4a1f',4)+E(-12,-10,6,5,'#cf9556'),
+Rettich:()=>P('M-26-8q26-22 52 0 6 30-20 38L0 50l-6-20q-26-8-20-38z','#d83a6e')+P('M-4 40l4 10 4-10z','#fff')+L('M0-16q-6-18-20-28M0-16q0-20 2-32M0-16q8-18 22-24',GRUEN,8),
+Serviette:()=>P('M-40 30L0-38 40 30z','#e9747f')+P('M0-38L40 30H10z','#c9505c')+[[-10,8],[-20,22],[0,20],[2,-8]].map(a=>E(a[0],a[1],4,4,'#fff')).join(''),
+// 6 Klassenfahrt
+Rucksack:()=>P('M-34 40V-8q0-34 34-34t34 34v48z','#2f8f7c')+R(-24,4,48,34,8,'#236b5d')+R(-24,-16,48,8,4,GELB)+L('M-10-42q10-14 20 0','#236b5d',6)+R(-42,4,12,30,6,'#236b5d')+R(30,4,12,30,6,'#236b5d'),
+Koffer:()=>R(-44,-20,88,60,8,'#c4572f')+R(-30,-20,8,60,0,'#8f3a1c')+R(22,-20,8,60,0,'#8f3a1c')+L('M-14-20v-14h28v14','#8f3a1c',7)+E(2,8,9,9,GELB),
+Taschenlampe:()=>G(R(-44,-11,56,22,5,'#39444a')+P('M12-12l20-10v44L12 12z','#57656c')+P('M32-22q12 22 0 44z',GELB)+R(-20,-15,14,7,3,ROT),'rotate(-22)'),
+Trinkflasche:()=>R(-19,-24,38,68,10,'#3bb1b5')+R(-13,-42,26,20,5,'#1f6f78')+R(-19,4,38,10,0,'#dff6f6')+L('M13-36q14 0 14 14','#1f6f78',5),
+Helm:()=>P('M-44 16Q-44-36 0-36T44 16z','#e9662d')+R(-50,12,100,11,5,'#b64513')+L('M-22-8q4-16 14-18M4-28q14 2 22 16','#ffb08a',6)+L('M-28 24q28 30 56 0','#444',4),
+Fotoapparat:()=>R(-44,-22,88,56,9,'#3c4a52')+R(-22,-34,32,16,5,'#3c4a52')+E(0,6,21,21,'#9fb0b8')+E(0,6,14,14,'#16252c')+E(-5,1,4,4,'#fff')+R(24,-14,13,8,2,GELB),
+Badetuch:()=>R(-44,-26,88,52,8,'#3f9bd0')+R(-44,-10,88,8,0,'#fff')+R(-44,8,88,8,0,GELB)+P('M-44 10v8a8 8 0 0 0 8 8h72a8 8 0 0 0 8-8v-8q-44 14-88 0z','#000','opacity=".12"'),
+Sonnencreme:()=>P('M-22-34h44l-4 64h-36z','#f59d2c')+R(-18,30,36,14,4,'#fff')+E(0,-6,12,12,GELB)+L('M0-26v4M0 10v4M-20-6h4M16-6h4',GELB,4),
+Sonnenbrille:()=>P('M-46-10h40l-4 22q-16 12-32 0zM6-10h40l-4 22q-16 12-32 0z','#26343b')+L('M-6-8h12','#26343b',6)+L('M-38-2l10 0','#fff',4,'opacity=".6"')+L('M14-2l10 0','#fff',4,'opacity=".6"'),
+Zahnbürste:()=>G(R(-5,-20,10,70,5,BLAU)+R(-6,-48,12,30,4,BLAU)+R(5,-46,13,26,2,'#fff'),'rotate(34)'),
+Haarbürste:()=>G(E(0,-20,20,28,'#a9482c')+R(-6,4,12,46,6,'#a9482c')+[-10,0,10].map(x=>L(`M${x}-32v24`,'#f5dcae',4)).join(''),'rotate(-30)'),
+Stiefel:()=>P('M-24-42h34V10q28 2 28 22v8h-62z',GELB)+R(-26,34,66,10,3,'#8f5d10')+R(-26,-42,38,10,3,'#d39c1f'),
+Socken:()=>G(P('M-12-40h24V8L-10 36q-16 8-20-6 0-8 14-18z','#4673b5')+R(-12,-40,24,10,2,'#fff')+R(-12,-20,24,7,0,ROT),'translate(-10 0)')+G(P('M-12-40h24V8L-10 36q-16 8-20-6 0-8 14-18z','#5a8ad0')+R(-12,-40,24,10,2,'#fff')+R(-12,-20,24,7,0,ROT),'translate(22 6)'),
+Kappe:()=>P('M-36 12Q-36-32 2-32T36 12z',ROT)+P('M-36 12h72q20 2 12 12-40 2-84-4z','#a92a1f')+E(2,-32,5,4,'#a92a1f'),
+Jacke:()=>kleid('#4f8f5a','#3a6f44')+R(-2,-34,4,76,0,PAPIER)+R(-20,16,14,12,2,'#3a6f44')+R(8,16,14,12,2,'#2c5835'),
+Pullover:()=>kleid(ROT,'#b02f20')+L('M-26 4l9 8 9-8 9 8 9-8 9 8 7-8','#fff',5)+R(-26,36,52,7,2,'#8f2317'),
+Hose:()=>P('M-26-44h52l6 88H8L0-8-8 44h-24z','#3d6ea5')+R(-26,-44,52,10,2,'#2a5180')+P('M0-8L8 44h24l-3-44z','#2a5180','opacity=".5"'),
+'T-Shirt':()=>kleid('#f4f4ee','#d9dfe2')+E(0,8,13,13,BLAU),
+Badeanzug:()=>P('M-20-44h7q0 16 13 16t13-16h7q0 22 6 34-10 12 0 28Q16 24 8 42H-8Q-16 24-26 18-16 2-26-10-20-22-20-44z','#e65f8e')+L('M-20-2h40M-20 10h40','#fff',5),
+Sandalen:()=>G(E(0,0,16,42,'#a8703a')+L('M-14-14L0 2 14-14M-15 14h30','#5b3520',7),'translate(-20 0) rotate(-6)')+G(E(0,0,16,42,'#a8703a')+L('M-14-14L0 2 14-14M-15 14h30','#5b3520',7),'translate(20 2) rotate(8)'),
+Pyjama:()=>kleid('#8e7cc3','#7462aa')+[[-14,-10],[10,-16],[0,8],[-14,26],[16,24]].map(a=>T(a[0],a[1]+5,15,'★',GELB)).join(''),
+// 7 Nachmittag
+Fußball:()=>ball('#fff','#d3dadd')+P('M0-16l15 11-6 18H-9l-6-18z','#222')+P('M-10-41h20L0-28zM-40-10l8-14 6 16zM40-10l-8-14-6 16zM-26 32l6-14 12 10zM26 32l-6-14-12 10z','#222'),
+Basketball:()=>ball('#e27b30','#bf5f18')+L('M0-42V42M-42 0H42M-30-30q24 30 0 60M30-30q-24 30 0 60','#3a2414',4),
+Schläger:()=>G(`<ellipse cx="0" cy="-22" rx="22" ry="27" fill="#eef4f6" stroke="${ROT}" stroke-width="7"/>`+L('M-10-44v44M0-48v50M10-44v44M-20-32h40M-22-20h44M-18-8h36','#aab9c0',2)+R(-5,6,10,44,4,'#333'),'rotate(30)'),
+Trikot:()=>kleid(BLAU,'#215d92')+T(0,22,38,'10','#fff'),
+Flöte:()=>G(R(-7,-50,14,100,6,'#c98a45')+R(-9,-26,18,6,2,'#8f5729')+R(-9,26,18,6,2,'#8f5729')+[-12,-2,8,18].map(y=>E(0,y,3,3,'#3a2414')).join(''),'rotate(42)'),
+Violine:()=>geige('#b4532a','#2f1a10')+L('M-34 40L40-30','#e9d8b0',4),
+Pokal:()=>P('M-28-42h56v20q0 26-28 30-28-4-28-30z',GELB)+`<path d="M-28-34q-20-2-16 16 4 12 20 14M28-34q20-2 16 16-4 12-20 14" fill="none" stroke="#d39c1f" stroke-width="7"/>`+R(-5,6,10,20,0,'#d39c1f')+R(-22,26,44,16,4,'#7a4a22')+T(0,-12,24,'1','#9a6a0c'),
+Pfeife:()=>E(-10,8,26,24,'#d9a21c')+R(-10,-16,54,20,4,GELB)+E(-10,8,9,9,'#7a5208')+L('M-34 0q-14-20 0-38',ROT,5),
+Medaille:()=>P('M-26-48h18L4-4l-10 8zM26-48H8L-4-4 6 4z',BLAU)+E(0,20,24,24,GELB)+E(0,20,17,17,'#d39c1f')+T(0,29,24,'1','#fff'),
+Tennisball:()=>ball('#d3e04a','#aebb2b')+L('M-32-28q24 28 0 56M32-28q-24 28 0 56','#fff',5),
+Kochmütze:()=>P('M-28 8q-24-4-18-26 8-18 24-12 6-16 22-16t22 16q16-6 24 12 6 22-18 26z','#fff')+R(-28,6,56,30,4,'#dfe7ea')+L('M-14 10v20M0 10v20M14 10v20','#c1cdd2',3),
+Trommel:()=>R(-38,-14,76,50,6,ROT)+E(0,-14,38,13,'#fff7e3')+L('M-36-6l18 38 18-36 18 36 18-38',GELB,4)+L('M-18-22l34-22M20-20L-8-46','#8f5729',6),
+Pinsel:()=>G(R(-6,-20,12,66,5,'#c98a45')+R(-8,-28,16,12,2,'#9fb0b8')+P('M-9-28q-2-14 9-24 11 10 9 24z',ROT),'rotate(-36)'),
+Farbkasten:()=>R(-46,-26,92,54,8,'#33444c')+[[-30,ROT],[-10,GELB],[10,BLAU],[30,GRUEN]].map(a=>E(a[0],-8,8,8,a[1])).join('')+R(-36,8,72,12,5,'#fff'),
+// 8 Gesund
+Brille:()=>`<circle cx="-22" cy="0" r="18" fill="#dff1f6" stroke="#8a2f1f" stroke-width="7"/><circle cx="22" cy="0" r="18" fill="#dff1f6" stroke="#8a2f1f" stroke-width="7"/>`+L('M-5-4q5-5 10 0','#8a2f1f',6),
+Krücken:()=>[-14,16].map((x,i)=>G(L('M0-30L-4 44M0-30L8-30','#8fa3ab',7)+R(-16,-48,32,11,5,ROT)+R(-10,-12,20,7,3,'#39444a')+R(-10,42,12,7,3,'#39444a'),`translate(${x} 0) rotate(${i?8:-8})`)).join(''),
+Gips:()=>P('M-22-44h30V10q30 4 32 22 0 12-12 12h-50z','#f7f5ee')+P('M-22 30h62q0 14-12 14h-50z','#d9d5c7')+T(-7,-8,20,'♥',ROT)+T(2,32,15,'Leo',BLAU),
+Verband:()=>E(8,0,32,32,'#f6efe2')+E(8,0,20,20,'#e0d4bd')+E(8,0,9,9,'#f6efe2')+R(-46,16,54,16,3,'#f6efe2')+L('M-38 24h40','#d8402f',3),
+Thermometer:()=>G(R(-9,-48,18,78,9,'#fff')+R(-4,-20,8,48,3,ROT)+E(0,34,14,14,ROT)+L('M-9-34h6M-9-22h6M-9-10h6','#8fa3ab',3),'rotate(28)'),
+Pflaster:()=>G(R(-46,-15,92,30,15,'#e9b98a')+R(-16,-15,32,30,0,'#f8dfc3')+[[-6,-5],[6,-5],[-6,6],[6,6],[-32,0],[32,0]].map(a=>E(a[0],a[1],2.5,2.5,'#c08b58')).join(''),'rotate(-24)'),
+Spritze:()=>G(R(-11,-22,22,48,3,'#dff1f6')+R(-11,0,22,26,2,'#7cc4e4')+R(-16,-26,32,6,2,'#8fa3ab')+R(-3,-44,6,20,0,'#8fa3ab')+R(-11,-48,22,6,2,'#8fa3ab')+L('M0 26v22','#8fa3ab',3),'rotate(40)'),
+Telefon:()=>R(-38,-8,76,46,10,ROT)+P('M-46-10q-4-26 20-28h52q24 2 20 28h-22v-10h-48v10z','#a92a1f')+E(0,16,16,16,'#fff7e3')+E(0,16,6,6,ROT),
+Tabletten:()=>R(-40,-24,80,50,6,'#cdd9de')+[[-24,-8],[0,-8],[24,-8],[-24,12],[0,12],[24,12]].map((a,i)=>E(a[0],a[1],8,7,i%2?'#fff':ROT)).join(''),
+Kiwi:()=>E(0,0,42,38,'#7a5a2c')+E(0,0,36,32,'#93c13f')+E(0,0,11,9,'#f1f3cf')+Array.from({length:12},(_,i)=>G(E(0,-19,2.2,4,'#26300f'),`rotate(${i*30})`)).join(''),
+Springseil:()=>L('M-30 30Q-60-40 0-40T30 30',BLAU,6)+R(-37,22,14,26,6,ROT)+R(23,22,14,26,6,ROT),
+Handtuch:()=>R(-28,-44,56,88,5,'#58b5c9')+R(-28,18,56,8,0,'#fff')+R(-28,30,56,5,0,'#fff')+P('M6-44h22v88H6z','#000','opacity=".1"'),
+Seife:()=>R(-38,-4,76,36,16,'#9fd08a')+T(0,22,18,'SOFT','#5b8f47')+E(-20,-20,9,9,'#dff1f6')+E(0,-32,12,12,'#dff1f6')+E(20,-18,7,7,'#dff1f6'),
+Herz:()=>P('M0 40C-60-4-34-44 0-20 34-44 60-4 0 40z',ROT)+P('M8 33C52-6 44-30 28-32 42-10 16 16-6 35L0 40z','#a92a1f')
+};
+const bild=(w,s=64)=>O[w]?`<svg class="obj" viewBox="-56 -56 112 112" width="${s}" height="${s}" aria-hidden="true">${O[w]()}</svg>`:'';
+
+// ---------- Personen: ganze Figur, 120 x 240, Füsse bei (0,0) ----------
+const FARBE={rot:'#d8402f',blau:'#2f78b7',grün:'#4c9a52',gelb:'#f0bd2f',lila:'#7b4ea3',orange:'#ea8432',weiß:'#f6f3ea',schwarz:'#2b3137',braun:'#85532c',grau:'#8d979c'};
+const HAAR={blond:'#edc35c',braun:'#70401f',schwarz:'#23232b',rot:'#c9501f',grau:'#b9bfc2'};
+const HAUT=['#f6d3b0','#e8b88b','#c98d5e','#8f5b38'];
+const dunkel='rgba(20,20,40,.16)';
+function kopf(p,mund){const h=HAAR[p.hf],s=p.haut||HAUT[0];let o='';
+ if(p.lo&&p.hl==='lang')o+=[[-30,-6],[-34,14],[-30,34],[30,-6],[34,14],[30,34],[-20,44],[20,44]].map(a=>E(a[0],a[1],13,13,h)).join('');
+ else if(p.hl==='lang')o+=P('M-32-8Q-34-38 0-38T32-8V46Q20 52 14 44H-14Q-20 52-32 46z',h);
+ o+=E(-27,4,6,8,s)+E(27,4,6,8,s)+P('M-27-6q0-26 27-26t27 26v14q0 24-27 24T-27 8z',s);
+ if(p.lo)o+=[[-24,-18],[-12,-29],[3,-32],[17,-27],[26,-16]].map(a=>E(a[0],a[1],11,11,h)).join('');
+ else o+=P(p.hl==='lang'?'M-31 2Q-34-38 0-38T31 2Q24-16 4-18-14-16-31 2z':'M-29 0Q-36-38 0-39 36-38 29 0 27-14 16-20-2-10-22-18-28-12-29 0z',h);
+ o+=E(-10,2,3.2,4.2,'#26262c')+E(10,2,3.2,4.2,'#26262c')+L('M-15-7h9M6-7h9',p.hf==='grau'?'#8d979c':h,2.6);
+ o+=E(0,10,3.5,3,'rgba(120,50,20,.35)');
+ if(p.bart)o+=P('M-26 8Q-22 16-8 14 0 11 8 14 22 16 26 8 28 40 0 42-28 40-26 8z',h)+L('M-6 20q6 4 12 0','#8c2f24',3);
+ else o+=mund==='o'?E(0,20,5,6,'#8c2f24'):L(mund==='-'?'M-6 20h12':'M-8 17q8 9 16 0','#8c2f24',3);
+ if(p.br)o+=`<g fill="rgba(255,255,255,.28)" stroke="#23333b" stroke-width="3.4"><circle cx="-11" cy="2" r="10.500"/><circle cx="11" cy="2" r="10.500"/></g>`+L('M-27 0h6M21 0h6','#23333b',3);
+ if(p.hut==='Mütze')o+=P('M-32-12Q-32-46 0-46T32-12z','#3a8f86')+R(-34,-18,68,13,6,'#d9ece8')+E(0,-47,8,8,'#d9ece8');
+ if(p.hut==='Hut')o+=R(-44,-20,88,9,4,'#4b3527')+P('M-25-18l4-30q21-8 42 0l4 30z','#60442f')+R(-25,-26,50,7,0,ROT);
+ return o}
+function figur(p,mund){const c=FARBE[p.top[1]],ho=FARBE[p.hose],s=p.haut||HAUT[0],k=p.g||1;
+ let o=E(0,0,40,7,'rgba(10,20,30,.25)');
+ o+=R(-20,-78,17,72,5,ho)+R(3,-78,17,72,5,ho)+R(3,-78,6,72,0,dunkel)+P('M-26 0q0-12 14-12h10v12zM2 0v-12h10q14 0 14 12z','#3a2a22');
+ const t=p.top[0];
+ o+=L('M-24-136L-34-92',t==='T-Shirt'?s:c,14)+L('M24-136L34-92',t==='T-Shirt'?s:c,14)+E(-35,-86,8,8,s)+E(35,-86,8,8,s);
+ if(t==='T-Shirt')o+=L('M-24-136l-4 16M24-136l4 16',c,18);
+ o+=P('M-26-140q26-12 52 0l2 70h-56z',c)+P('M8-145q10 1 18 5l2 70H12z',dunkel);
+ if(t==='Jacke')o+=R(-2,-146,4,76,0,PAPIER)+R(-20,-98,13,11,2,dunkel)+R(8,-98,13,11,2,dunkel)+P('M-14-146l14 16 14-16-6-4H-8z',PAPIER);
+ if(t==='Pullover')o+=R(-28,-78,56,9,3,dunkel)+R(-13,-150,26,10,5,c)+R(-13,-150,26,10,5,dunkel);
+ if(p.schal)o+=R(-18,-152,36,13,6,GELB)+R(4,-146,13,38,4,'#d9a21c');
+ if(p.ding&&O[p.ding])o+=G(O[p.ding](),'translate(40 -84) scale(.5)');
+ return `<g transform="scale(${k})">${o}<g transform="translate(0 -176)">${kopf(p,mund)}</g></g>`}
+const portrait=(p,s=96,m)=>`<svg viewBox="-50 -56 100 112" width="${s}" height="${s*1.12}" aria-hidden="true">${P('M-34 60q0-22 34-22t34 22z',FARBE[p.top[1]])}${kopf(p,m)}</svg>`;
+// Chefin Dachs und Spürhund Krümel
+const DACHS=()=>P('M-46 70q-4-50 46-50t46 50z','#7a3f2a')+P('M-14 22L0 48 14 22z',PAPIER)+P('M-5 34h10l4 26-9 8-9-8z',ROT)+E(-30,-34,13,13,'#4a5157')+E(30,-34,13,13,'#4a5157')+E(-30,-34,6,6,'#d9b7a8')+E(30,-34,6,6,'#d9b7a8')+P('M-40-8Q-40-46 0-46T40-8Q36 30 0 34-36 30-40-8z','#f5f2ea')+P('M-32-28q8-14 20-15-4 36-16 54Q-40 6-32-28zM32-28q-8-14-20-15 4 36 16 54Q40 6 32-28z','#3b4248')+E(-17,-8,4.5,5.5,'#fff')+E(17,-8,4.5,5.5,'#fff')+E(-16,-7,3,4,'#111')+E(16,-7,3,4,'#111')+`<g fill="none" stroke="${GELB}" stroke-width="3.500"><circle cx="-17" cy="-7" r="12"/><circle cx="17" cy="-7" r="12"/><path d="M-5-7h10"/></g>`+E(0,14,9,7,'#26262c')+L('M0 20v5M-8 26q8 6 16 0','#26262c',3);
+const DACKEL=()=>P('M-30 66q-6-36 30-36t30 36z','#a55c28')+L('M-22 38q22 12 44 0',ROT,9)+E(0,46,6,6,GELB)+P('M-34-20Q-30-44 0-44T34-20Q34 10 0 12-34 10-34-20z','#b96a30')+P('M-20 2Q-22-16 0-16T20 2Q20 28 0 28T-20 2z','#e2a464')+P('M-30-34q-26 4-20 52 6 12 16 2 10-22 6-50zM30-34q26 4 20 52-6 12-16 2-10-22-6-50z','#74390f')+E(0,-4,9,7,'#26180f')+E(-3,-6,2.5,2,'#fff')+E(-13,-20,4,5,'#111')+E(13,-20,4,5,'#111')+E(-12,-22,1.5,1.5,'#fff')+E(14,-22,1.5,1.5,'#fff')+L('M0 4v6M-8 14q8 6 16 0','#26180f',3)+P('M-30-38Q-26-60 0-60T30-38Q0-48-30-38z','#8a7a4a')+P('M0-60Q26-60 30-38 18-44 6-45z','#6e6038')+E(0,-60,5,4,'#6e6038');
+const ELSTER=()=>P('M14 30L58 72 46 76 2 52z','#1d5a8a')+P('M18 24L64 58 58 68 10 46z','#20262e')+P('M-34-6Q-30 46 8 48 40 42 34 10 22-14-4-22z','#20262e')+P('M-30 6Q-26 46 2 48 20 44 12 20-6 4-30 6z','#f6f5ef')+P('M0 0Q34-2 48 30 20 40 4 22z','#1d5a8a')+P('M4 4Q26 4 36 20 16 24 8 16z','#f6f5ef')+L('M-4 46v20M10 46v20M-12 68h12M2 68h12','#4b3527',4)+E(-14,-22,25,23,'#20262e')+P('M-34-28L-60-14-34-10z',GELB)+P('M-36-18L-60-14-34-10z','#c98a12')+E(-20,-26,7,8,'#fff')+E(-22,-25,3.5,4.5,'#111')+P('M-38-38q4-28 26-28t24 24z','#4b3527')+G(R(-32,-4,64,8,4,'#37261b')+R(-22,-12,44,8,0,ROT),'translate(-14 -38) rotate(-4)');
+const tier=(f,s=100)=>`<svg viewBox="-60 -74 120 146" width="${s}" height="${s*1.2}" aria-hidden="true">${f()}</svg>`;
+
+// ---------- Tatorte: 1600 x 1000. fix = Möbel zum Antippen, pl = Plätze für kleine Dinge ----------
+const H=(w,s)=>`<g class="ding" data-w="${w}" tabindex="-1">${s}</g>`;
+const baum=(x,y,s,c='#4c8f4b')=>G(R(-14,-110,28,120,8,'#7d5130')+E(0,-180,92,86,c)+E(-52,-138,58,50,c)+E(56,-138,58,50,c)+E(-26,-206,40,34,'#fff','opacity=".14"'),`translate(${x} ${y}) scale(${s})`);
+const fenster=(x,y,w,h,a,b)=>R(x-12,y-12,w+24,h+24,6,PAPIER)+R(x,y,w,h,0,a)+P(`M${x} ${y+h}v${-h*.3}q${w*.3} ${-h*.3} ${w*.6} 0q${w*.2} ${-h*.14} ${w*.4} 0v${h*.3}z`,b)+R(x+w/2-6,y,12,h,0,PAPIER)+R(x,y+h/2-6,w,12,0,PAPIER);
+const clipS=(id,s)=>`<clipPath id="${id}"><rect width="1600" height="1000"/></clipPath><g clip-path="url(#${id})">${s}</g>`;
+const tisch=(x,y,w,h,c,d)=>R(x,y,w,26,8,c)+R(x,y+18,w,12,3,d)+R(x+20,y+30,24,h,4,d)+R(x+w-44,y+30,24,h,4,d);
+const stuhl=(x,y,c,d)=>R(x-46,y-130,16,250,5,d)+R(x-46,y-130,92,70,10,c)+R(x+30,y-130,16,120,5,d)+R(x-54,y-14,112,22,8,c)+R(x+34,y+6,16,114,4,d);
+const wolke=(x,y,s)=>G(E(0,0,70,30,'#fff')+E(-40,8,44,22,'#fff')+E(44,8,48,24,'#fff')+E(10,-20,40,30,'#fff'),`translate(${x} ${y}) scale(${s})`);
+const SZ={
+1:{n:'Klassenzimmer',bg:()=>R(0,0,1600,660,0,'#f0d9a2')+R(0,560,1600,100,0,'#dfc07c')+R(0,655,1600,345,0,'#a9663a')+[0,1,2,3,4,5,6,7].map(i=>L(`M${i*230-60} 1000L${i*200+80} 660`,'#955530',5)).join('')+E(820,930,480,60,'#2f6f6b')+E(820,926,450,50,'#3d8a84')
+ +H('Tafel',R(330,90,600,300,10,HOLZ)+R(348,108,564,264,4,'#215248')+T(630,210,48,'Detektive der','#e8f3ee','opacity=".9"')+T(630,280,48,'Klasse 3','#f7d55e','opacity=".9"')+R(340,388,580,16,4,HOLZ2))
+ +H('Fenster',fenster(1030,110,230,260,'#a7dcec','#67a86a'))
+ +H('Tür',R(1370,190,200,490,6,HOLZ2)+R(1384,204,172,476,4,'#3f8f9c')+R(1406,230,128,170,4,'#5aaab6')+R(1406,430,128,200,4,'#5aaab6')+E(1408,420,11,11,GELB))
+ +H('Regal',R(30,210,250,470,6,HOLZ2)+R(44,224,222,440,0,'#6d3f1c')+[368,516,660].map(y=>R(44,y,222,14,0,HOLZ)).join('')+[0,1,2,3].map(i=>R(56+i*24,410,20,106,2,[ROT,BLAU,GELB,GRUEN][i])).join('')+[0,1,2].map(i=>R(190+i*24,560,20,100,2,['#7b4ea3','#57b0a0','#ea8432'][i])).join(''))
+ +H('Pult',tisch(380,560,400,190,'#d39a55',HOLZ2)+R(430,590,120,110,4,HOLZ)+R(470,620,40,10,4,GELB))
+ +H('Computer',R(400,440,150,104,8,'#39444a')+R(410,450,130,80,3,'#8fd0e0')+R(462,540,26,16,0,'#39444a')+R(430,552,92,10,4,'#39444a'))
+ +H('Tisch',tisch(880,680,380,180,'#e3b06d',HOLZ))+H('Stuhl',stuhl(1380,850,'#d8402f','#8a2f1f')),
+ pl:[[155,172,1,'auf dem Regal'],[200,445,.9,'im Regal'],[230,830,1.1,'vor dem Regal'],[690,515,1,'auf dem Pult'],[640,800,1.1,'unter dem Pult'],[990,636,1,'auf dem Tisch'],[1150,636,1,'auf dem Tisch',1],[1070,850,1.1,'unter dem Tisch'],[1386,790,.9,'auf dem Stuhl'],[1140,455,1,'unter dem Fenster'],[1500,850,1.1,'vor der Tür'],[830,770,1,'zwischen dem Pult und dem Tisch'],[1400,940,.8,'unter dem Stuhl']],
+ kl:['Schulranzen','Buch','Heft','Bleistift','Schere','Kleber','Spitzer','Radiergummi','Kreide','Schwamm','Ordner','Füllfeder','Filzstift','Schachtel','Blatt']},
+2:{n:'Garten',bg:()=>R(0,0,1600,560,0,'#9fd6ea')+wolke(300,110,1)+wolke(1180,80,1.2)+E(300,620,620,200,'#7dbb62')+E(1250,620,720,220,'#8cc76e')+R(0,540,1600,460,0,'#68ab55')+[120,420,760,1180,1480].map((x,i)=>L(`M${x} ${900+i%2*50}l-8-22M${x+10} ${900+i%2*50}l0-28M${x+20} ${900+i%2*50}l8-22`,'#4f8f41',6)).join('')
+ +R(0,440,1600,16,0,'#e6c48a')+R(0,520,1600,16,0,'#e6c48a')+Array.from({length:27},(_,i)=>P(`M${i*62} 560v-140l20-22 20 22v140z`,'#f3dcae')).join('')
+ +H('Baum',baum(190,720,1.75))+H('Haus',R(1210,210,350,370,0,'#e98d5b')+P('M1180 220L1385 70 1590 220z','#9b3d2c')+R(1260,290,90,90,4,'#ffe9a8')+R(1420,290,90,90,4,'#ffe9a8')+R(1340,430,96,150,4,'#6d3f22')+E(1420,508,6,6,GELB))
+ +L('M190 240Q600 400 1250 190','#7a5a3c',5)+Array.from({length:10},(_,i)=>{const t=(i+.7)/10.6,x=190*(1-t)**2+2*600*t*(1-t)+1250*t*t,y=240*(1-t)**2+2*400*t*(1-t)+190*t*t;return P(`M${x-26} ${y-2}h52l-26 52z`,[ROT,GELB,BLAU,'#fff'][i%4])}).join('')
+ +H('Tisch',R(520,700,30,200,4,'#b9c7cc')+R(1010,700,30,200,4,'#b9c7cc')+R(470,650,620,40,6,'#fff')+P('M470 680h620v60q-31 30-62 0-31 30-62 0-31 30-62 0-31 30-62 0-31 30-62 0-31 30-62 0-31 30-62 0-31 30-62 0-31 30-62 0-31 30-62 0z',ROT))
+ +H('Stuhl',stuhl(1190,800,'#f0bd2f','#b07d12'))+H('Grill',R(1380,650,170,70,30,'#39444a')+R(1370,640,190,16,6,'#59666c')+L('M1410 720l-20 130M1520 720l20 130','#39444a',10)+E(1440,620,14,24,'#ef7f2d','opacity=".9"')+E(1480,612,16,30,GELB,'opacity=".9"')),
+ pl:[[540,606,1,'auf dem Tisch'],[660,606,1,'auf dem Tisch',1],[780,606,1,'auf dem Tisch',1],[900,606,1,'auf dem Tisch',1],[1020,606,1,'auf dem Tisch',1],[780,850,1.1,'unter dem Tisch'],[1196,740,.9,'auf dem Stuhl'],[1200,900,.85,'unter dem Stuhl'],[190,370,1.1,'im Baum'],[80,790,1.1,'unter dem Baum'],[330,790,1.1,'neben dem Baum'],[1388,390,.9,'vor dem Haus'],[1462,880,1,'unter dem Grill'],[470,930,1,'auf der Wiese']],
+ kl:['Torte','Kuchen','Apfel','Birne','Erdbeere','Tomate','Karotte','Paprika','Melone','Zitrone','Orange','Limonade','Wurst','Brot','Baguette','Salat','Bonbon','Luftballon','Wasser']},
+3:{n:'Kinderzimmer',bg:()=>R(0,0,1600,680,0,'#9bcbbd')+Array.from({length:60},(_,i)=>T(60+(i%12)*136+(i/12|0)%2*68,90+(i/12|0)*130,30,'★','#b4dccf')).join('')+R(0,660,1600,26,0,PAPIER)+R(0,684,1600,316,0,'#c98c52')+[720,790,870,960].map(y=>L(`M0 ${y}H1600`,'#b5773e',4)).join('')
+ +H('Teppich',E(800,880,400,92,'#b23a5e')+E(800,876,330,70,'#e06b8b')+E(800,874,200,40,'#f5c33b'))
+ +H('Fenster',fenster(640,110,300,230,'#22405f','#173049')+E(880,160,24,24,'#ffe9a8')+T(700,170,18,'★','#ffe9a8'))
+ +H('Bett',R(40,470,30,330,8,HOLZ2)+R(440,590,26,210,8,HOLZ2)+R(56,640,400,110,10,HOLZ)+R(60,590,390,80,18,'#fff')+P('M190 590h240q22 0 22 20v90H190z',BLAU)+P('M190 640h262v60H190z','#215d92')+R(74,560,110,56,22,'#fdf3da'))
+ +H('Schrank',R(1310,140,260,560,8,'#8f5729')+R(1326,158,110,500,4,HOLZ)+R(1444,158,110,500,4,HOLZ)+E(1424,410,8,8,GELB)+E(1456,410,8,8,GELB)+R(1326,664,228,24,3,'#6d3f1c'))
+ +H('Schreibtisch',tisch(960,540,300,170,'#e3b06d',HOLZ2)+R(1130,570,110,90,4,HOLZ)+R(1170,600,30,9,4,GELB))
+ +H('Spiegel',E(1085,250,70,96,GELB)+E(1085,250,57,82,'#d5eef3')+L('M1055 250l40-50M1070 280l44-54','#fff',8))
+ +H('Bild',R(250,180,220,160,6,GELB)+R(266,196,188,128,0,'#bfe3ee')+P('M266 324l60-70 44 40 40-50 44 80z','#5faa4b')+E(300,226,14,14,'#ffe9a8'))
+ +H('Regal',R(240,420,260,16,3,HOLZ2)),
+ pl:[[250,545,1,'auf dem Bett'],[250,830,1.1,'unter dem Bett'],[300,376,.9,'auf dem Regal'],[430,376,.9,'auf dem Regal',1],[1440,92,1,'auf dem Schrank'],[1230,830,1.1,'vor dem Schrank'],[1020,496,1,'auf dem Schreibtisch'],[1170,496,.95,'auf dem Schreibtisch',1],[1050,660,1,'unter dem Schreibtisch'],[680,860,1.1,'auf dem Teppich'],[900,870,1.1,'auf dem Teppich',1],[560,660,1.1,'neben dem Bett'],[790,440,1,'unter dem Fenster'],[1460,880,1.1,'neben dem Teppich']],
+ kl:['Würfel','Lampe','Gitarre','Auto','Ball','Zelt','König','Puppe','Fisch','Teddy','Kartenspiel','Kiste','Roboter','Krone','Motorrad','Fahrrad']},
+4:{n:'Marktplatz',bg:()=>{const haus=(w,x,y,b,h,c,d,t,sch)=>H(w,R(x,y,b,h,0,c)+(d?P(`M${x-16} ${y}L${x+b/2} ${y-100}L${x+b+16} ${y}z`,d):R(x-8,y-16,b+16,20,3,'#5a4636'))+[0,1].map(i=>R(x+24+i*(b/2-4),y+34,b/2-44,70,3,'#ffe9a8')).join('')+R(x+10,y+128,b-20,50,5,sch)+T(x+b/2,y+163,Math.min(32,b/t.length*1.45),t,'#fff')+R(x+22,y+200,b*.45,h-240,3,'#cfeaf3')+R(x+b*.62,y+200,b*.28,h-200,3,'#6d3f22'));
+  return R(0,0,1600,620,0,'#f6c98d')+E(1290,150,80,80,'#fbe3ae')+wolke(200,90,.8)+wolke(900,60,.9)+R(0,600,1600,150,0,'#cdb895')+Array.from({length:17},(_,i)=>L(`M${i*100} 600l-20 150`,'#b9a27d',4)).join('')+R(0,742,1600,20,0,'#9c8a6b')+R(0,760,1600,240,0,'#57616a')+Array.from({length:8},(_,i)=>R(40+i*210,872,110,12,3,'#f4ecd8')).join('')
+  +haus('Bäckerei',30,200,260,410,'#e8a05c','#9b3d2c','Bäckerei','#7a3f2a')+haus('Kino',310,150,250,460,'#a3485c','','KINO','#2b2340')+haus('Bücherei',580,220,260,390,'#7fae9c','#3b6a68','Bücherei','#2c5654')+haus('Apotheke',860,170,240,440,'#f3e6c8','','Apotheke','#3d8b47')
+  +H('Brunnen',E(1250,690,120,34,'#8fa3ab')+E(1250,680,100,24,'#8fd0e0')+R(1238,560,24,110,4,'#8fa3ab')+E(1250,560,50,14,'#a9bcc3')+L('M1250 540q-50-30-60 60M1250 540q50-30 60 60','#c8ecf5',7))
+  +H('Baum',baum(1490,640,1.35))
+  +H('Ampel',R(1146,420,12,330,2,'#39444a')+R(1126,360,52,140,10,'#26343b')+E(1152,386,16,16,ROT)+E(1152,430,16,16,'#6b5a1c')+E(1152,474,16,16,'#27502b'))
+  +H('Bus',R(960,720,480,190,24,'#2f78b7')+R(960,850,480,60,14,'#215d92')+[0,1,2,3].map(i=>R(984+i*92,746,78,70,6,'#d6f0f7')).join('')+R(1358,746,64,120,6,'#d6f0f7')+E(1060,910,38,38,'#22282c')+E(1340,910,38,38,'#22282c')+E(1060,910,14,14,'#aab4b8')+E(1340,910,14,14,'#aab4b8'))
+  +H('Bank',R(590,660,230,14,4,HOLZ)+R(590,620,230,12,4,HOLZ)+R(590,640,230,12,4,HOLZ)+R(610,620,12,110,2,'#39444a')+R(790,620,12,110,2,'#39444a'))},
+ pl:[[155,690,1,'vor der Bäckerei'],[430,690,1,'vor dem Kino'],[700,612,.8,'auf der Bank'],[700,710,.75,'unter der Bank'],[1490,390,1.1,'im Baum'],[1560,690,1,'neben dem Baum'],[1200,670,1,'auf dem Bus'],[1200,950,.8,'unter dem Bus'],[150,880,1.2,'auf der Straße'],[500,900,1.2,'auf der Straße',1],[960,660,.9,'vor der Apotheke'],[1262,505,.9,'auf dem Brunnen'],[435,100,.9,'auf dem Kino'],[790,830,1.1,'auf der Straße',1]],
+ kl:['Fahrrad','Motorrad','Roller','Katze','Hund','Zeitung','Regenschirm','Brief','Blume','Schlüssel','Handschuh','Auto','Ball','Brille','Koffer']},
+5:{n:'Küche',bg:()=>R(0,0,1600,640,0,'#f2e3c4')+Array.from({length:32},(_,i)=>R((i%16)*100+4,300+(i/16|0)*100+4,92,92,4,(i+(i/16|0))%2?'#8fc4c0':'#a9d5d0')).join('')+R(0,620,1600,380,0,'#d9744b')+Array.from({length:30},(_,i)=>(i+(i/10|0))%2?P(`M${(i%10)*190-150} ${640+(i/10|0)*125}h190l-10 125h-190z`,'#e58a60'):'').join('')
+ +H('Fenster',fenster(640,70,280,190,'#bfe6ef','#7dbb62'))
+ +H('Kühlschrank',R(60,170,250,540,18,'#e8eff1')+R(60,400,250,10,0,'#b5c3c9')+R(270,290,16,90,6,'#8fa3ab')+R(270,430,16,120,6,'#8fa3ab')+R(90,210,50,40,3,GELB)+T(190,300,40,'♥',ROT))
+ +H('Herd',R(380,470,240,240,6,'#e8eff1')+R(370,456,260,18,4,'#39444a')+R(406,540,188,130,8,'#26343b')+R(420,556,160,96,5,'#ef8f3a','opacity=".7"')+[0,1,2,3].map(i=>E(420+i*52,506,11,11,'#8fa3ab')).join(''))
+ +H('Topf',R(430,390,130,66,8,'#c4432f')+R(420,380,150,14,6,'#8f2b1b')+E(495,374,12,8,'#39444a')+L('M470 350q-14-20 0-40M510 350q14-20 0-40','#fff',7,'opacity=".7"'))
+ +H('Spüle',R(620,470,420,240,4,'#c08a52')+R(610,456,440,20,4,'#efe9dc')+R(700,458,180,14,4,'#aab9c0')+L('M790 458v-60q0-20 24-20t24 20v14','#8fa3ab',12)+R(640,500,110,190,4,HOLZ)+R(770,500,110,190,4,HOLZ)+R(900,500,110,190,4,HOLZ))
+ +H('Regal',R(1120,200,420,18,3,HOLZ2)+R(1120,380,420,18,3,HOLZ2)+R(1120,200,14,198,0,HOLZ2)+R(1526,200,14,198,0,HOLZ2))
+ +H('Tisch',E(1100,735,400,52,'#b9783f')+E(1100,722,400,52,'#e3b06d')+R(1070,770,60,160,6,HOLZ2)+E(1100,934,150,24,HOLZ2))
+ +H('Stuhl',stuhl(560,860,'#3a8f86','#22605a')),
+ pl:[[850,690,1,'auf dem Tisch'],[970,700,1,'auf dem Tisch',1],[1090,690,1,'auf dem Tisch',1],[1210,700,1,'auf dem Tisch',1],[1330,690,1,'auf dem Tisch',1],[1220,150,1,'auf dem Regal'],[1420,150,1,'auf dem Regal',1],[1240,330,1,'im Regal'],[1420,330,1,'im Regal',1],[185,118,1,'auf dem Kühlschrank'],[300,860,1.1,'vor dem Kühlschrank'],[562,800,.9,'auf dem Stuhl'],[950,415,.9,'neben der Spüle'],[890,900,1.1,'unter dem Tisch']],
+ kl:['Teller','Schüssel','Tasse','Glas','Löffel','Gabel','Messer','Flasche','Butterbrot','Butter','Marmelade','Honig','Käse','Schinken','Milch','Joghurt','Salz','Pfeffer','Ei','Ananas','Nuss','Rettich','Serviette']},
+6:{n:'See',bg:()=>R(0,0,1600,500,0,'#8ecbe0')+wolke(480,90,1)+wolke(1130,130,.8)+P('M0 430L240 170 430 350 640 130 900 420 1130 230 1400 420 1600 300V560H0z','#6c9aa6')+P('M640 130l-60 62 40 20 30-18 40 26z','#eef6f7')+P('M0 470Q300 360 620 460T1200 430 1600 470V600H0z','#4f8f5a')
+ +H('Schloss',R(930,230,190,170,0,'#d9c7ae')+R(900,190,54,210,0,'#c9b499')+R(1096,190,54,210,0,'#c9b499')+P('M892 192l35-80 35 80zM1088 192l35-80 35 80z',ROT)+R(990,180,70,220,0,'#e6d6bf')+P('M980 182l45-96 45 96z',ROT)+P('M1004 400v-50q21-30 42 0v50z','#5a3a22')+[960,1080].map(x=>R(x,290,16,30,8,'#5a4636')).join(''))
+ +R(0,500,1600,200,0,'#4f8f5a')+H('See',E(880,600,760,110,'#3d93b8')+E(880,606,720,92,'#54abcb')+L('M500 590h80M760 640h100M1120 590h90M980 560h60','#a5dcec',6))
+ +R(0,680,1600,320,0,'#85bb5e')+P('M0 690Q400 640 900 700T1600 680V760H0z','#96c86c')
+ +H('Höhle',P('M1310 690Q1300 430 1470 420T1620 690z','#7d8a86')+P('M1390 690q0-150 80-150t80 150z','#25302f')+E(1350,600,24,16,'#96a39f'))
+ +H('Zelt',P('M60 830L270 520 480 830z','#ef8b3a')+P('M270 520L480 830H340z','#cf6a1c')+P('M200 830l70-170 70 170z','#5a2d12'))
+ +H('Baum',baum(590,720,1.3,'#35764a'))
+ +H('Steg',P('M740 700l50-110h110l30 110z','#b9783f')+L('M752 674h168M766 644h146M780 614h124','#8f5729',5))
+ +H('Boot',P('M960 590h200l-30 46H990z',ROT)+R(1010,560,60,34,8,'#fff')+R(1090,560,40,34,8,GELB))
+ +H('Tisch',tisch(930,770,360,140,'#c98c52',HOLZ2)+R(900,880,420,16,4,HOLZ)),
+ pl:[[1020,726,1,'auf dem Tisch'],[1170,726,1,'auf dem Tisch',1],[1110,850,.9,'unter dem Tisch'],[270,770,1,'im Zelt'],[130,900,1.1,'vor dem Zelt'],[440,880,1.1,'neben dem Zelt'],[590,480,1,'im Baum'],[640,770,1.1,'unter dem Baum'],[1470,640,1,'in der Höhle'],[1440,780,1.1,'vor der Höhle'],[840,640,.9,'auf dem Steg'],[1050,540,.8,'auf dem Boot'],[780,900,1.1,'auf der Wiese'],[1480,920,1.1,'auf der Wiese',1]],
+ kl:['Rucksack','Koffer','Taschenlampe','Trinkflasche','Helm','Fotoapparat','Badetuch','Sonnencreme','Sonnenbrille','Zahnbürste','Haarbürste','Stiefel','Socken','Kappe','Jacke','Pullover','Hose','T-Shirt','Badeanzug','Sandalen','Pyjama']},
+7:{n:'Sporthalle',bg:()=>R(0,0,1600,640,0,'#3c6f86')+R(0,0,1600,110,0,'#2c5569')+Array.from({length:8},(_,i)=>R(30+i*200,24,150,64,4,'#bfe3ee')).join('')+R(0,560,1600,80,0,'#2c5569')+R(0,636,1600,364,0,'#dca763')+L('M0 740H1600M0 900H1600','#c98c45',5)+`<ellipse cx="800" cy="840" rx="300" ry="90" fill="none" stroke="#fff" stroke-width="9"/>`+L('M800 640V1000','#fff',9)
+ +H('Tor',R(60,350,330,14,3,'#fff')+R(60,350,14,310,3,'#fff')+R(376,350,14,310,3,'#fff')+Array.from({length:9},(_,i)=>L(`M${100+i*33} 364V650`,'#cfe0e6',2)).join('')+Array.from({length:8},(_,i)=>L(`M74 ${396+i*34}H376`,'#cfe0e6',2)).join(''))
+ +H('Korb',R(690,160,200,140,6,'#fff')+R(750,210,80,60,0,'none','stroke="#d8402f" stroke-width="8"')+R(742,272,96,10,4,'#ef7f2d')+L('M750 284l14 64M774 284l6 64M800 284l0 64M830 284l-14 64M752 310h74M758 334h62','#fff',4))
+ +H('Klavier',R(1210,430,340,240,8,'#2b2128')+R(1196,520,370,30,4,'#3d3038')+R(1206,548,350,24,0,'#fff')+Array.from({length:17},(_,i)=>R(1222+i*20,548,9,14,0,'#222')).join('')+R(1300,450,160,60,3,PAPIER)+T(1380,494,40,'♪ ♫','#333'))
+ +H('Schlagzeug',E(1030,610,66,66,'#c4432f')+E(1030,610,50,50,'#fff7e3')+R(930,560,70,50,6,'#e9662d')+R(1064,556,70,50,6,'#e9662d')+E(924,500,54,9,GELB)+E(1140,490,54,9,GELB)+L('M924 500v170M1140 490v180','#8fa3ab',6))
+ +H('Bank',R(440,590,220,18,4,HOLZ)+R(462,608,18,70,2,HOLZ2)+R(620,608,18,70,2,HOLZ2))
+ +H('Matte',P('M1000 850h420l60 110H960z','#2f78b7')+P('M960 960h520v16H960z','#215d92'))
+ +H('Uhr',E(560,210,58,58,PAPIER)+E(560,210,48,48,'#fff')+L('M560 210v-32M560 210l24 12','#222',7)),
+ pl:[[140,720,1.1,'vor dem Tor'],[250,590,1,'im Tor'],[480,545,.9,'auf der Bank'],[620,545,.9,'auf der Bank',1],[550,650,.85,'unter der Bank'],[1290,385,.9,'auf dem Klavier'],[1470,385,.9,'auf dem Klavier',1],[1380,620,.9,'unter dem Klavier'],[790,400,1,'unter dem Korb'],[1120,895,1,'auf der Matte'],[1330,900,1,'auf der Matte',1],[1030,760,1,'vor dem Schlagzeug'],[500,900,1.1,'neben der Mittellinie'],[225,300,.9,'auf dem Tor']],
+ kl:['Fußball','Basketball','Schläger','Trikot','Gitarre','Flöte','Violine','Pokal','Pfeife','Medaille','Tennisball','Kochmütze','Trommel','Pinsel','Farbkasten','Fotoapparat','Buch']},
+8:{n:'Krankenhaus',bg:()=>R(0,0,1600,650,0,'#d7ebe3')+R(0,470,1600,180,0,'#b9dace')+R(0,640,1600,20,0,PAPIER)+R(0,658,1600,342,0,'#8fb3b0')+Array.from({length:9},(_,i)=>L(`M${i*200} 660l-60 340`,'#7fa4a1',5)).join('')
+ +H('Fenster',fenster(560,90,300,230,'#a7dcec','#67a86a'))
+ +H('Bett',R(60,470,18,330,6,'#8fa3ab')+R(560,560,18,240,6,'#8fa3ab')+R(70,660,500,40,8,'#aebec4')+R(74,600,490,70,20,'#fff')+P('M240 600h310q16 0 16 18v60H240z','#6bb0c9')+R(90,566,130,56,24,'#f7fbfc')+E(110,808,16,16,'#39444a')+E(530,808,16,16,'#39444a'))
+ +H('Schrank',R(1300,180,260,500,8,'#f6faf9')+R(1316,196,110,300,4,'#cfe7ee')+R(1434,196,110,300,4,'#cfe7ee')+R(1316,340,228,8,0,'#f6faf9')+R(1316,510,228,70,4,'#e1ecea')+R(1316,594,228,70,4,'#e1ecea')+R(1416,540,30,8,4,'#8fa3ab')+R(1416,624,30,8,4,'#8fa3ab'))
+ +H('Poster',R(960,90,250,430,6,'#fffaf0')+R(960,90,250,40,6,ROT)+T(1085,120,24,'Mein Körper','#fff'))
+ +H('Kopf',E(1085,178,30,34,'#e8b88b')+P('M1055 172q0-32 30-32t30 32q-30-16-60 0z','#70401f')+E(1075,180,3,4,'#222')+E(1095,180,3,4,'#222')+L('M1077 194q8 6 16 0','#8c2f24',3))
+ +H('Hals',R(1074,210,22,20,4,'#d9a473'))+H('Bauch',R(1050,270,70,70,10,'#e8b88b')+E(1085,312,3,3,'#a86c40'))+H('Brust',P('M1042 240q0-12 20-12h46q20 0 20 12v34h-86z','#edc297'))
+ +H('Arm',L('M1040 244L1010 300M1130 244L1160 300','#e8b88b',20))+H('Hand',E(1003,316,14,16,'#edc297')+E(1167,316,14,16,'#edc297'))
+ +R(1046,338,78,32,6,BLAU)+H('Bein',R(1050,368,28,110,8,'#e8b88b')+R(1092,368,28,110,8,'#e8b88b'))+H('Knie',E(1064,422,15,14,'#d08f5c')+E(1106,422,15,14,'#d08f5c'))+H('Fuß',E(1058,488,24,12,'#edc297')+E(1112,488,24,12,'#edc297'))
+ +H('Tisch',tisch(660,590,300,150,'#f6faf9','#aebec4'))+H('Stuhl',stuhl(1130,800,'#ef8b3a','#a35213'))
+ +H('Waage',R(1330,780,190,40,10,'#39444a')+E(1425,780,70,16,'#59666c')+R(1390,690,70,50,8,'#39444a')+R(1400,700,50,24,3,'#a6e3b0')+R(1418,740,14,40,0,'#39444a')),
+ pl:[[330,560,1,'auf dem Bett'],[460,560,1,'auf dem Bett',1],[320,780,1.1,'unter dem Bett'],[720,546,.95,'auf dem Tisch'],[880,546,.95,'auf dem Tisch',1],[810,690,1,'unter dem Tisch'],[1372,290,.85,'im Schrank'],[1490,290,.85,'im Schrank',1],[1430,136,.9,'auf dem Schrank'],[1136,738,.9,'auf dem Stuhl'],[1136,910,.8,'unter dem Stuhl'],[1270,930,1.1,'vor der Waage'],[710,400,.95,'unter dem Fenster'],[640,870,1.1,'neben dem Bett']],
+ kl:['Brille','Krücken','Gips','Verband','Thermometer','Pflaster','Spritze','Telefon','Tabletten','Kiwi','Springseil','Handtuch','Seife','Herz','Zahnbürste','Apfel']}
+};
+// Büro der Detektei (Startbild)
+const BUERO=extra=>R(0,0,1600,700,0,'#1f5560')+Array.from({length:17},(_,i)=>R(i*100,0,46,700,0,'#245f6b')).join('')+R(0,500,1600,200,0,'#5b3320')+Array.from({length:11},(_,i)=>R(14+i*148,520,126,150,4,'#6d3f28')).join('')+R(0,490,1600,16,0,'#84502f')+R(0,690,1600,310,0,'#3a2318')+E(800,880,720,110,'#8c2f2a')+E(800,876,660,92,'#b6403a')
+ +R(560,70,480,330,8,'#84502f')+R(580,90,440,290,0,'#122c46')+E(930,160,40,40,'#fdf0bf')+E(912,152,38,38,'#122c46')+P('M580 380V290h50v-40h46v60h40v-90l30-34 30 34v70h56v-40h60v50h40v-60h48v130z','#0b1b2e')+[[640,300],[660,330],[740,250],[768,290],[860,330],[905,320],[990,300]].map(a=>R(a[0],a[1],10,14,1,GELB)).join('')+Array.from({length:26},(_,i)=>L(`M${600+(i*97)%410} ${100+(i*61)%250}l-8 26`,'#5d86a6',3,'class="regen" opacity=".7"')).join('')+R(794,90,12,290,0,'#84502f')+R(580,228,440,12,0,'#84502f')
+ +P('M540 50h520v20H540z','#6d3f28')+P('M540 70q70 180-10 360h60Q650 250 620 70zM1060 70q-70 180 10 360h-60Q950 250 980 70z','#b6403a')+(extra||'');
+
+// ---------- Wortschatz nach Kapiteln ----------
+const KAP=[null,'In der Schule','Lass uns feiern','Mein Zuhause','In der Stadt','Zu Tisch','Auf Klassenfahrt','Nach der Schule','Fit wie ein Turnschuh'];
+const NOM={};
+[`Schulranzen r Schulranzen|Buch s Bücher|Heft s Hefte|Bleistift r Bleistifte|Schere e Scheren|Kleber r Kleber|Spitzer r Spitzer|Radiergummi r Radiergummis|Kreide e Kreiden|Schwamm r Schwämme|Ordner r Ordner|Füllfeder e Füllfedern|Filzstift r Filzstifte|Schachtel e Schachteln|Blatt s Blätter|Tafel e Tafeln|Tür e Türen|Regal s Regale|Pult s Pulte|Computer r Computer|Tisch r Tische|Stuhl r Stühle|Fenster s Fenster|Bild s Bilder|Lehrerin e Lehrerinnen|Klasse e Klassen`,
+`Torte e Torten|Kuchen r Kuchen|Apfel r Äpfel|Birne e Birnen|Erdbeere e Erdbeeren|Tomate e Tomaten|Karotte e Karotten|Paprika e Paprika|Melone e Melonen|Zitrone e Zitronen|Orange e Orangen|Limonade e Limonaden|Wurst e Würste|Brot s Brote|Baguette s Baguettes|Salat r Salate|Bonbon s Bonbons|Luftballon r Luftballons|Wasser s -|Baum r Bäume|Haus s Häuser|Grill r Grills|Garten r Gärten|Schwester e Schwestern|Bruder r Brüder`,
+`Würfel r Würfel|Lampe e Lampen|Gitarre e Gitarren|Auto s Autos|Ball r Bälle|Zelt s Zelte|König r Könige|Puppe e Puppen|Fisch r Fische|Teddy r Teddys|Kartenspiel s Kartenspiele|Kiste e Kisten|Roboter r Roboter|Krone e Kronen|Motorrad s Motorräder|Fahrrad s Fahrräder|Bett s Betten|Schrank r Schränke|Teppich r Teppiche|Schreibtisch r Schreibtische|Spiegel r Spiegel|Schublade e Schubladen|Zimmer s Zimmer`,
+`Roller r Roller|Katze e Katzen|Hund r Hunde|Zeitung e Zeitungen|Regenschirm r Regenschirme|Brief r Briefe|Blume e Blumen|Schlüssel r Schlüssel|Handschuh r Handschuhe|Bäckerei e Bäckereien|Kino s Kinos|Bücherei e Büchereien|Apotheke e Apotheken|Brunnen r Brunnen|Ampel e Ampeln|Bus r Busse|Bank e Bänke|Straße e Straßen|Bahnhof r Bahnhöfe|Supermarkt r Supermärkte|Park r Parks|Spielplatz r Spielplätze`,
+`Teller r Teller|Schüssel e Schüsseln|Tasse e Tassen|Glas s Gläser|Löffel r Löffel|Gabel e Gabeln|Messer s Messer|Flasche e Flaschen|Butterbrot s Butterbrote|Butter e -|Marmelade e Marmeladen|Honig r -|Käse r -|Schinken r Schinken|Milch e -|Joghurt r Joghurts|Salz s -|Pfeffer r -|Ei s Eier|Ananas e Ananas|Nuss e Nüsse|Rettich r Rettiche|Serviette e Servietten|Kühlschrank r Kühlschränke|Herd r Herde|Topf r Töpfe|Spüle e Spülen`,
+`Rucksack r Rucksäcke|Koffer r Koffer|Taschenlampe e Taschenlampen|Trinkflasche e Trinkflaschen|Helm r Helme|Fotoapparat r Fotoapparate|Badetuch s Badetücher|Sonnencreme e Sonnencremes|Sonnenbrille e Sonnenbrillen|Zahnbürste e Zahnbürsten|Haarbürste e Haarbürsten|Stiefel r Stiefel|Socken x Socken|Kappe e Kappen|Jacke e Jacken|Pullover r Pullover|Hose e Hosen|T-Shirt s T-Shirts|Badeanzug r Badeanzüge|Sandalen x Sandalen|Pyjama r Pyjamas|Schloss s Schlösser|See r Seen|Höhle e Höhlen|Steg r Stege|Boot s Boote|Wald r Wälder`,
+`Fußball r Fußbälle|Basketball r Basketbälle|Schläger r Schläger|Trikot s Trikots|Flöte e Flöten|Violine e Violinen|Pokal r Pokale|Pfeife e Pfeifen|Medaille e Medaillen|Tennisball r Tennisbälle|Kochmütze e Kochmützen|Trommel e Trommeln|Pinsel r Pinsel|Farbkasten r Farbkästen|Tor s Tore|Korb r Körbe|Klavier s Klaviere|Schlagzeug s Schlagzeuge|Matte e Matten|Uhr e Uhren|Mannschaft e Mannschaften|Trainer r Trainer`,
+`Brille e Brillen|Krücken x Krücken|Gips r Gipse|Verband r Verbände|Thermometer s Thermometer|Pflaster s Pflaster|Spritze e Spritzen|Telefon s Telefone|Tabletten x Tabletten|Kiwi e Kiwis|Springseil s Springseile|Handtuch s Handtücher|Seife e Seifen|Herz s Herzen|Waage e Waagen|Poster s Poster|Kopf r Köpfe|Hals r Hälse|Brust e -|Bauch r Bäuche|Arm r Arme|Hand e Hände|Bein s Beine|Knie s Knie|Fuß r Füße|Zahn r Zähne|Zunge e Zungen|Arzt r Ärzte|Krankenhaus s Krankenhäuser|Nase e Nasen|Ohr s Ohren|Auge s Augen|Schulter e Schultern`
+].forEach((z,i)=>z.split('|').forEach(n=>{const[w,a,p]=n.split(' ');NOM[w]={w,a:{r:'der',e:'die',s:'das',x:'die'}[a],mz:a==='x',pl:p==='-'?'':p,k:i+1}}));
+const NK=k=>Object.values(NOM).filter(n=>n.k===k);
+const akk=w=>{const n=NOM[w];return(n.a==='der'?'den':n.a)+' '+w},nom=w=>NOM[w].a+' '+w;
+// ---------- Verben: Grundform|du|er|Präteritum (er)|Partizip|h oder s|Ergänzung|ab Kapitel ----------
+const VB=`gehen|gehst|geht|ging|gegangen|s|in den Park|1
+malen|malst|malt|malte|gemalt|h|ein Bild|1
+spielen|spielst|spielt|spielte|gespielt|h|im Garten|1
+suchen|suchst|sucht|suchte|gesucht|h|den Schlüssel|1
+schreiben|schreibst|schreibt|schrieb|geschrieben|h|ins Heft|1
+singen|singst|singt|sang|gesungen|h|ein Lied|1
+bauen|baust|baut|baute|gebaut|h|einen Turm|1
+zeigen|zeigst|zeigt|zeigte|gezeigt|h|das Foto|1
+fragen|fragst|fragt|fragte|gefragt|h|den Zeugen|1
+lernen|lernst|lernt|lernte|gelernt|h|neue Wörter|1
+hören|hörst|hört|hörte|gehört|h|ein Geräusch|1
+finden|findest|findet|fand|gefunden|h|eine Spur|1
+lachen|lachst|lacht|lachte|gelacht|h|sehr laut|1
+schauen|schaust|schaut|schaute|geschaut|h|aus dem Fenster|1
+sehen|siehst|sieht|sah|gesehen|h|eine Spur|2
+essen|isst|isst|aß|gegessen|h|ein Stück Kuchen|2
+lesen|liest|liest|las|gelesen|h|einen Brief|2
+fahren|fährst|fährt|fuhr|gefahren|s|nach Hause|2
+laufen|läufst|läuft|lief|gelaufen|s|in den Garten|2
+helfen|hilfst|hilft|half|geholfen|h|der Oma|2
+sprechen|sprichst|spricht|sprach|gesprochen|h|mit dem Gast|2
+nehmen|nimmst|nimmt|nahm|genommen|h|die Lupe|2
+geben|gibst|gibt|gab|gegeben|h|dem Hund Wasser|2
+schlafen|schläfst|schläft|schlief|geschlafen|h|im Zelt|2
+fallen|fällst|fällt|fiel|gefallen|s|auf den Boden|2
+fangen|fängst|fängt|fing|gefangen|h|den Ball|2
+werfen|wirfst|wirft|warf|geworfen|h|den Ball|2
+tragen|trägst|trägt|trug|getragen|h|eine Kiste|2
+kommen|kommst|kommt|kam|gekommen|s|zu spät|3
+bleiben|bleibst|bleibt|blieb|geblieben|s|zu Hause|3
+bringen|bringst|bringt|brachte|gebracht|h|einen Stuhl|3
+kaufen|kaufst|kauft|kaufte|gekauft|h|ein Brot|3
+trinken|trinkst|trinkt|trank|getrunken|h|ein Glas Milch|4
+schwimmen|schwimmst|schwimmt|schwamm|geschwommen|s|im See|4
+kochen|kochst|kocht|kochte|gekocht|h|eine Suppe|4
+machen|machst|macht|machte|gemacht|h|einen Plan|4
+schneiden|schneidest|schneidet|schnitt|geschnitten|h|das Brot|5
+vergessen|vergisst|vergisst|vergaß|vergessen|h|den Schirm|5
+denken|denkst|denkt|dachte|gedacht|h|an die Ferien|5
+klettern|kletterst|klettert|kletterte|geklettert|s|auf den Baum|6
+gewinnen|gewinnst|gewinnt|gewann|gewonnen|h|das Spiel|6
+tanzen|tanzt|tanzt|tanzte|getanzt|h|im Saal|7
+turnen|turnst|turnt|turnte|geturnt|h|auf der Matte|7
+warten|wartest|wartet|wartete|gewartet|h|auf den Bus|7
+basteln|bastelst|bastelt|bastelte|gebastelt|h|eine Maske|7
+üben|übst|übt|übte|geübt|h|jeden Tag|7
+springen|springst|springt|sprang|gesprungen|s|über das Seil|8
+untersuchen|untersuchst|untersucht|untersuchte|untersucht|h|das Bein|8
+atmen|atmest|atmet|atmete|geatmet|h|tief ein|8
+putzen|putzt|putzt|putzte|geputzt|h|die Zähne|8
+waschen|wäschst|wäscht|wusch|gewaschen|h|die Hände|8`.split('\n').map(z=>{const[i,d,e,p,z2,h,o,k]=z.split('|');return{i,d,e,p,z:z2,h,o,k:+k}});
+const stamm=i=>i.replace(/e(?=[lr]n$)/,m=>m).replace(/en$|n$/,'');
+function praes(v,p){const s=stamm(v.i);if(p==='ich')return v.i==='basteln'?'bastle':s+'e';if(p==='du')return v.d;if(p==='er')return v.e;if(p==='ihr')return s+(/[td]$|tm$/.test(s)?'et':'t');return v.i}
+function praet(v,p){const s=v.p;if(/te$/.test(s))return s+({ich:'',du:'st',er:'',wir:'n',ihr:'t',sie:'n'})[p];return s+({ich:'',du:/[sßtd]$/.test(s)?'est':'st',er:'',wir:'en',ihr:/[td]$/.test(s)?'et':'t',sie:'en'})[p]}
+const HB={h:{ich:'habe',du:'hast',er:'hat',wir:'haben',ihr:'habt',sie:'haben'},s:{ich:'bin',du:'bist',er:'ist',wir:'sind',ihr:'seid',sie:'sind'}};
+const SUBJ={ich:['Ich'],du:['Du'],er:['Der Detektiv','Die Zeugin','Oskar','Frau Dachs'],wir:['Wir'],ihr:['Ihr'],sie:['Die Kinder','Die Nachbarn']};
+const PER=['ich','du','er','wir','ihr','sie'];
+// ---------- Merkkisten ----------
+const RG={
+wort:['Wortschatz','Lerne jedes Nomen immer mit seinem Artikel: <b>der</b> Apfel, <b>die</b> Birne, <b>das</b> Brot.','Apprends chaque nom avec son article : der, die, das.'],
+artikel:['Artikel','<b>der, die, das</b> sind bestimmte Artikel. <b>ein</b> gehört zu der und das, <b>eine</b> gehört zu die.','Articles définis : der, die, das. « ein » va avec der et das, « eine » va avec die.'],
+wortart:['Wortarten','<b>Nomen</b> nennen Dinge, Menschen, Tiere und Gefühle. Man schreibt sie groß. <b>Verben</b> sagen, was jemand tut. <b>Adjektive</b> sagen, wie etwas ist.','Le nom nomme (majuscule), le verbe dit ce qu’on fait, l’adjectif dit comment c’est.'],
+mehrzahl:['Mehrzahl','Die Mehrzahl hat viele Formen: der Löffel, die <b>Löffel</b> · die Lampe, die Lampe<b>n</b> · der Tisch, die Tisch<b>e</b> · das Bild, die Bild<b>er</b> · das Auto, die Auto<b>s</b>. Oft kommt ein Umlaut dazu: der Ball, die B<b>ä</b>lle.','Le pluriel : rien, -(e)n, -e, -er ou -s. Souvent a, o, u deviennent ä, ö, ü.'],
+praesens:['Präsens','ich mal<b>e</b> · du mal<b>st</b> · er mal<b>t</b> · wir mal<b>en</b> · ihr mal<b>t</b> · sie mal<b>en</b>','Le présent : radical + e, st, t, en, t, en.'],
+praesens2:['Präsens: unregelmäßige Verben','Bei <b>du</b> und <b>er</b> ändert sich oft der Vokal: ich fahre, du f<b>ä</b>hrst · ich gebe, du g<b>i</b>bst · ich sehe, du s<b>ie</b>hst.','Avec du et er, la voyelle change souvent : a → ä, e → i ou ie.'],
+satzbau:['Satzbau','Im Aussagesatz steht das <b>Verb an zweiter Stelle</b>: Der Hund <b>schläft</b> im Korb.','Dans une phrase simple, le verbe est toujours en 2e position.'],
+gegenteil:['Adjektive','Frage: <b>Wie</b> ist das? Das Haus ist <b>groß</b>. Adjektive schreibt man klein. Viele haben ein Gegenteil: groß, klein.','L’adjectif répond à « Wie ist… ? ». Il s’écrit avec une minuscule.'],
+praepo:['Präpositionen','<b>auf</b> = oben drauf · <b>unter</b> = tiefer · <b>in</b> = drinnen · <b>vor</b>, <b>hinter</b>, <b>neben</b> · <b>zwischen</b> = in der Mitte von zwei Dingen · <b>über</b> = höher, ohne Berührung','auf = sur, unter = sous, in = dans, vor = devant, hinter = derrière, neben = à côté de, zwischen = entre, über = au-dessus.'],
+gross:['Groß oder klein?','Groß schreibt man <b>Nomen</b> und das <b>erste Wort im Satz</b>. Mach die Artikelprobe: Passt der, die oder das davor?','Majuscule : les noms et le premier mot de la phrase. Essaie de mettre der, die ou das devant.'],
+poss:['Wem gehört es?','ich: <b>mein</b> · du: <b>dein</b> · er: <b>sein</b> · sie: <b>ihr</b> · wir: <b>unser</b> · ihr: <b>euer</b> · sie (alle): <b>ihr</b>. Bei <b>die</b>-Wörtern kommt ein -e dazu: mein<b>e</b> Lupe.','mein (mon), dein (ton), sein (son, à lui), ihr (son, à elle ; leur), unser (notre), euer (votre). Avec un nom en « die » : + e.'],
+iie:['i oder ie?','Schwinge die Silben. Endet die Silbe mit dem langen i, schreibst du <b>ie</b>: Bie-ne. Kommt danach noch ein Buchstabe, schreibst du <b>i</b>: Pin-sel.','Syllabe ouverte, i long : ie (Bie-ne). Syllabe fermée, i court : i (Pin-sel).'],
+aeau:['Ableiten: ä und äu','Suche ein verwandtes Wort mit <b>a</b> oder <b>au</b>: die B<b>äu</b>me, der B<b>au</b>m. Findest du keines, schreibe <b>e</b> oder <b>eu</b>.','Cherche un mot de la même famille avec a ou au : alors ä ou äu. Sinon e ou eu.'],
+zeichen:['Satzzeichen','Aussage: Punkt <b>.</b> Frage: Fragezeichen <b>?</b> Befehl oder Ausruf: Ausrufezeichen <b>!</b>','Phrase : point. Question : ? Ordre ou exclamation : !'],
+wfrage:['W-Fragen','<b>Wer?</b> Person · <b>Was?</b> Ding · <b>Wo?</b> Ort · <b>Wann?</b> Zeit · <b>Warum?</b> Grund · <b>Womit?</b> Werkzeug','Wer = qui, Was = quoi, Wo = où, Wann = quand, Warum = pourquoi, Womit = avec quoi.'],
+kateg:['Nomen ordnen','Nomen sind Namen für Personen, Dinge, Tiere, Gefühle und Orte.','Les noms désignent des personnes, des objets, des animaux, des sentiments et des lieux.'],
+vorsilbe:['Verben mit Vorsilben','Die Vorsilbe wandert an das <b>Satzende</b>: aufräumen: Ich <b>räume</b> mein Zimmer <b>auf</b>.','La particule se sépare et va à la fin de la phrase.'],
+verl:['Wort verlängern','b oder p, d oder t, g oder k? Mach das Wort länger: der Hun?, die Hun<b>d</b>e, also Hun<b>d</b>.','Allonge le mot pour entendre la lettre : die Hunde, donc Hund.'],
+adjend:['Adjektive vor dem Nomen','<b>der</b> klein<b>e</b> Hund, <b>ein</b> klein<b>er</b> Hund · <b>die</b> klein<b>e</b> Katze, <b>eine</b> klein<b>e</b> Katze · <b>das</b> klein<b>e</b> Haus, <b>ein</b> klein<b>es</b> Haus','Après der, die, das : -e. Après ein : -er (masculin) ou -es (neutre). Après eine : -e.'],
+perfekt:['Perfekt','<b>haben</b> oder <b>sein</b> + Partizip am Satzende: Ich <b>habe</b> gespielt. Bei Bewegung von einem Ort zum anderen nimmst du <b>sein</b>: Ich <b>bin</b> gelaufen.','haben ou sein + participe à la fin. Déplacement : sein.'],
+doppel:['Doppellaute','<b>äu</b> kommt von au: Haus, H<b>äu</b>ser. Sonst schreibst du <b>eu</b>: Freund. Fast immer schreibt man <b>ei</b>. <b>ai</b> musst du dir merken: Mai, Mais, Hai, Kaiser.','äu vient d’un mot avec au, sinon eu. Presque toujours ei ; ai : Mai, Mais, Hai, Kaiser.'],
+rede:['Wörtliche Rede','Begleitsatz, Doppelpunkt, Redezeichen unten und oben: Tom sagt: „Ich komme.“','Il dit, deux-points, guillemets allemands : Tom sagt: „Ich komme.“'],
+sagen:['Wortfeld „sagen“','leise: <b>flüstern, murmeln</b> · laut: <b>rufen, schreien</b> · böse: <b>schimpfen, meckern</b> · genau: <b>erklären</b> · Geschichte: <b>erzählen</b>','flüstern = chuchoter, rufen = appeler, schreien = crier, schimpfen = gronder, erklären = expliquer, erzählen = raconter.'],
+subj:['Subjekt und Prädikat','Das <b>Subjekt</b>: Wer oder was tut etwas? Das <b>Prädikat</b> ist das Verb: Was tut das Subjekt?','Le sujet : qui fait l’action ? Le prédicat : c’est le verbe.'],
+zusam:['Zusammengesetzte Nomen','Der Artikel kommt vom <b>letzten</b> Wort: der Tee + <b>die</b> Tasse = <b>die</b> Teetasse.','L’article est celui du dernier mot.'],
+imper:['Imperativ','du: <b>Mach!</b> Nimm! Lies! · ihr: <b>Macht!</b> · Sie: <b>Machen Sie!</b>','L’impératif : Mach! (tu), Macht! (vous, plusieurs), Machen Sie! (politesse).'],
+dehnh:['Dehnungs-h','Das stumme <b>h</b> macht den Vokal lang. Es steht oft vor <b>l, m, n, r</b>: Zahl, nehmen, Bühne, Ohr.','Le h muet allonge la voyelle, souvent devant l, m, n, r.'],
+weil:['Warum? – weil','Nach <b>weil</b> steht das Verb am <b>Ende</b>. Vor weil steht ein Komma: Ich trinke, weil ich Durst <b>habe</b>.','Après weil, le verbe va à la fin. Il y a une virgule avant weil.'],
+nicht:['kein oder nicht?','<b>kein</b> steht vor einem Nomen: Ich habe <b>kein</b> Zelt. <b>nicht</b> gehört zum Verb oder Adjektiv: Ich schlafe <b>nicht</b>.','kein devant un nom, nicht avec un verbe ou un adjectif.'],
+habsein:['haben und sein','ich <b>habe</b>, du <b>hast</b>, er <b>hat</b>, wir <b>haben</b>, ihr <b>habt</b>, sie <b>haben</b> · ich <b>bin</b>, du <b>bist</b>, er <b>ist</b>, wir <b>sind</b>, ihr <b>seid</b>, sie <b>sind</b>','haben = avoir, sein = être. À savoir par cœur.'],
+pron:['Pronomen','Ein Pronomen ersetzt ein Nomen: der Hund: <b>er</b> · die Katze: <b>sie</b> · das Zelt: <b>es</b> · die Kinder: <b>sie</b>','der → er, die → sie, das → es, pluriel → sie.'],
+gefuehl:['Gefühle mit weil','Lea ist froh, <b>weil</b> sie gewonnen <b>hat</b>. Gefühle: froh, stolz, traurig, wütend, genervt, erschrocken, neidisch','froh = content, stolz = fier, traurig = triste, wütend = en colère, genervt = énervé, erschrocken = effrayé, neidisch = jaloux.'],
+glied:['Satzglieder','<b>Wer?</b> Subjekt · <b>Was tut?</b> Prädikat · <b>Wann?</b> Zeit · <b>Wo?</b> Ort · <b>Was?</b> Objekt. Du kannst sie umstellen. Das Verb bleibt an zweiter Stelle.','Qui ? Que fait ? Quand ? Où ? Quoi ? On peut déplacer les groupes, le verbe reste 2e.'],
+modal:['Modalverben','ich <b>kann</b>, <b>will</b>, <b>muss</b>, <b>darf</b>, <b>soll</b>, <b>möchte</b>. Das zweite Verb steht am <b>Ende</b> in der Grundform: Ich <b>kann</b> gut <b>klettern</b>.','können = pouvoir, wollen = vouloir, müssen = devoir, dürfen = avoir le droit. Le 2e verbe va à la fin, à l’infinitif.'],
+praet:['Präteritum: regelmäßige Verben','Stamm + te: ich spiel<b>te</b> · du spiel<b>test</b> · er spiel<b>te</b> · wir spiel<b>ten</b> · ihr spiel<b>tet</b> · sie spiel<b>ten</b>','Prétérit régulier : radical + te, test, te, ten, tet, ten.'],
+silben:['Silben schwingen','Sprich langsam und klatsche: Gi-tar-re hat 3 Silben. In jeder Silbe ist ein Königsbuchstabe (a, e, i, o, u, ä, ö, ü, au, ei, eu).','Frappe les syllabes dans tes mains. Dans chaque syllabe, il y a une voyelle.'],
+merk:['Merkwörter mit V','<b>V</b> klingt oft wie f: Vater, Vogel, viel, vier. Manchmal klingt es wie w: Violine, Klavier. Diese Wörter musst du dir merken.','V se prononce souvent f (Vater), parfois v (Violine). À retenir.'],
+baust:['Wortbausteine','Der Wortstamm bleibt gleich: <b>spiel</b>en, <b>Spiel</b>er, <b>Spiel</b>platz, mit<b>spiel</b>en.','Le radical reste le même dans toute la famille de mots.'],
+steig:['Steigerung','klein, klein<b>er</b>, am klein<b>sten</b>. Mit <b>als</b> vergleichst du: Tom ist größer <b>als</b> Mia. Achtung: gut, besser, am besten · viel, mehr, am meisten · gern, lieber, am liebsten','Comparaison : -er + als, puis am -sten. Exceptions : gut, besser ; viel, mehr ; gern, lieber.'],
+praet2:['Präteritum: unregelmäßige Verben','Der Stamm ändert sich, und es gibt kein -te: gehen: er <b>ging</b> · sehen: er <b>sah</b> · laufen: er <b>lief</b>','Verbes irréguliers : le radical change, sans -te. À apprendre par cœur.'],
+cktz:['ck und tz','Nach einem <b>kurzen</b> Vokal: <b>ck</b> und <b>tz</b> (Rücken, Katze). Nach <b>l, n, r</b> oder langem Vokal: <b>k</b> und <b>z</b> (Herz, Wolke, Haken).','Voyelle courte : ck, tz. Après l, n, r ou voyelle longue : k, z.'],
+koerp:['Mein Körper','Mit den Augen sehe ich. Mit den Ohren höre ich. Mit der Nase rieche ich. Mit der Lunge atme ich.','Augen = yeux, Ohren = oreilles, Nase = nez, Lunge = poumons.'],
+lesen:['Lesen wie ein Detektiv','Lies erst die Frage. Suche dann die Stelle im Text. Der Beweis steht immer im Text!','Lis la question, puis cherche la preuve dans le texte.'],
+hoeren:['Gut zuhören','Achte auf: Wer? Was? Wo? Wann? Du darfst das Gespräch noch einmal hören.','Écoute : qui, quoi, où, quand. Tu peux réécouter.']
+};
+// Welche Regeln gehören zu welchem Kapitel (für Fälle und Training)
+const KR=[null,
+{Wortschatz:['wort','artikel'],Grammatik:['wortart','satzbau','gegenteil','mehrzahl','praepo'],Verben:['praesens'],Rechtschreibung:['gross']},
+{Wortschatz:['wort','artikel'],Grammatik:['mehrzahl','poss'],Verben:['praesens','praesens2'],Rechtschreibung:['iie','aeau','gross']},
+{Wortschatz:['wort','artikel'],Grammatik:['mehrzahl','poss','zeichen','wfrage','kateg'],Verben:['praesens2','vorsilbe'],Rechtschreibung:['verl','gross']},
+{Wortschatz:['wort','artikel'],Grammatik:['mehrzahl','adjend','gegenteil'],Verben:['praesens2','perfekt'],Rechtschreibung:['verl','aeau','doppel','iie','gross']},
+{Wortschatz:['wort','artikel'],Grammatik:['mehrzahl','rede','sagen','subj','zusam'],Verben:['perfekt','imper'],Rechtschreibung:['dehnh','gross']},
+{Wortschatz:['wort','artikel'],Grammatik:['mehrzahl','weil','nicht','pron'],Verben:['habsein','perfekt','imper'],Rechtschreibung:['dehnh','gross']},
+{Wortschatz:['wort','artikel'],Grammatik:['mehrzahl','gefuehl','glied'],Verben:['perfekt','modal','praet'],Rechtschreibung:['silben','verl','aeau','merk','gross','baust']},
+{Wortschatz:['wort','artikel','koerp'],Grammatik:['mehrzahl','poss','steig','zusam'],Verben:['perfekt','praet','praet2'],Rechtschreibung:['cktz','verl','aeau','gross']}];
+
+// ---------- Aufgaben: feste Sammlungen und Generatoren. Alle Sätze sind neu geschrieben ----------
+const zuf=n=>Math.floor(Math.random()*n),rnd=a=>a[zuf(a.length)],misch=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=zuf(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},uniq=a=>[...new Set(a)];
+const gr=s=>s[0].toUpperCase()+s.slice(1);
+const W=(r,f,a,x,m)=>({t:'wahl',r,f,a,x:uniq(x).filter(y=>y!==a),...m});
+// Zeilen: Satz|richtig|falsch|falsch
+const Z=(r,s,m)=>s.trim().split('\n').map(z=>{const[f,a,...x]=z.split('|');return W(r,f,a,x,m)});
+const SA=(r,s)=>s.trim().split('\n').map(z=>{const[s,...alt]=z.split('|');return{t:'satz',r,s,alt}});
+const F=(r,f,s)=>s.trim().split('\n').map(z=>({t:'finde',r,f,s:z}));   // *…* = richtig, | trennt
+const SAMMLUNG={
+satzbau:{1:SA('satzbau',`Der Hund schläft unter dem Tisch.
+Die Lehrerin sucht die Kreide.
+Das Heft liegt auf dem Pult.
+Oskar schreibt einen Brief.
+Die Kinder spielen mit dem Ball.
+Das Mädchen malt ein buntes Bild.
+Der Detektiv findet eine Spur.
+Mein Bleistift ist sehr spitz.
+Die Tür ist heute offen.
+Der Junge öffnet das Fenster.`)},
+wortart:{1:[{t:'sort',r:'wortart',f:'Sortiere die Beweise.',k:['Nomen','Verben'],d:[['Lupe','Schule','Lehrer','Bild','Hund','Junge','Tafel'],['suchen','malen','finden','lachen','rufen','singen','bauen']],klein:1},{t:'sort',r:'wortart',f:'Sortiere die Beweise.',k:['Adjektive','Verben'],d:[['klein','bunt','dunkel','spitz','alt','neu','leise'],['zeigen','hören','kleben','schauen','lernen','fragen','gehen']]},{t:'sort',r:'wortart',f:'Sortiere die Beweise.',k:['Nomen','Adjektive'],d:[['Kreide','Heft','Freund','Katze','Angst','Ordner'],['hell','dick','lustig','schwer','rund','gelb']],klein:1},...F('wortart','Tippe auf das Verb.',`Der Junge|*sucht*|seinen|Ball.
+Die Kinder|*singen*|ein|Lied.
+Wir|*kleben*|das|Foto|ins|Heft.
+Die Lehrerin|*schließt*|die|Tür.`),...F('wortart','Tippe auf das Adjektiv.',`Der|Schulranzen|ist|*schwer*.
+Das|Klassenzimmer|ist|*hell*.
+Die|Spur|ist|*alt*.
+Der|Hund|ist|*klein*.`)]},
+gegenteil:{1:[...Z('gegenteil',`Das Gegenteil von <b>groß</b> ist ___.|klein|dick|hell
+Das Gegenteil von <b>hell</b> ist ___.|dunkel|laut|kurz
+Das Gegenteil von <b>lang</b> ist ___.|kurz|alt|leicht
+Das Gegenteil von <b>schwer</b> ist ___.|leicht|neu|warm
+Das Gegenteil von <b>schnell</b> ist ___.|langsam|dünn|kalt
+Das Gegenteil von <b>neu</b> ist ___.|alt|klein|rund`),{t:'paar',r:'gegenteil',f:'Verbinde die Gegenteile.',p:[['dick','dünn'],['warm','kalt'],['laut','leise'],['voll','leer'],['hell','dunkel'],['alt','neu']]}],4:[...Z('gegenteil',`Die Straße ist nicht breit. Sie ist ___.|schmal|sauer|froh
+Der Park ist nicht laut. Er ist ___.|ruhig|riesig|süß
+Die Zitrone ist nicht süß. Sie ist ___.|sauer|traurig|kalt
+Der Nachbar ist nicht froh. Er ist ___.|traurig|arm|schnell`),{t:'paar',r:'gegenteil',f:'Verbinde die Gegenteile.',p:[['arm','reich'],['süß','sauer'],['froh','traurig'],['riesig','winzig'],['schön','hässlich'],['müde','wach']]}]},
+praepo:{1:Z('praepo',`Der Vogel sitzt ___ dem Dach. (oben drauf)|auf|unter|in
+Die Maus schläft ___ dem Bett. (tiefer)|unter|über|auf
+Der Schlüssel ist ___ der Schachtel. (drinnen)|in|auf|über
+Das Auto steht ___ zwei Bäumen. (in der Mitte)|zwischen|unter|über
+Die Lampe hängt ___ dem Tisch. (höher)|über|unter|in
+Ich stehe ___ der Tafel und schaue sie an.|vor|hinter|unter
+Man sieht den Dieb nicht. Er steht ___ der Tür.|hinter|vor|auf
+Tom sitzt rechts ___ Mia.|neben|über|unter`)},
+poss:{2:Z('poss',`Das ist die Lupe von Oskar. Das ist ___ Lupe.|seine|ihre|sein|ihr
+Das ist der Hut von Frieda. Das ist ___ Hut.|ihr|sein|ihre|seine
+Ich habe einen Kuchen. Das ist ___ Kuchen.|mein|dein|meine|sein
+Du hast eine Torte. Das ist ___ Torte.|deine|meine|dein|ihre
+Oma hat ein Geschenk. Das ist ___ Geschenk.|ihr|sein|ihre|mein
+Opa hat eine Brille. Das ist ___ Brille.|seine|sein|ihre|ihr
+Du hast ein Glas. Das ist ___ Glas.|dein|deine|mein|sein
+Ich habe eine Idee. Das ist ___ Idee.|meine|mein|deine|ihre`),3:Z('poss',`Wir haben einen Hund. Das ist ___ Hund.|unser|unsere|euer|ihr
+Ihr habt eine Katze. Das ist ___ Katze.|eure|euer|unsere|ihre
+Die Kinder haben ein Zelt. Das ist ___ Zelt.|ihr|ihre|sein|euer
+Wir haben eine Garage. Das ist ___ Garage.|unsere|unser|eure|seine
+Ihr habt ein Auto. Das ist ___ Auto.|euer|eure|unser|ihr
+Die Nachbarn haben eine Lampe. Das ist ___ Lampe.|ihre|ihr|seine|eure
+Der König hat eine Krone. Das ist ___ Krone.|seine|ihre|sein|unsere`),8:Z('poss',`Wir waschen ___ Hände.|unsere|unser|eure|ihr
+Somia hat Schmerzen. ___ Bein tut weh.|Ihr|Sein|Ihre|Seine
+Du putzt ___ Zähne.|deine|dein|ihre|meinen
+Opa trägt ___ Brille auf der Nase.|seine|sein|ihre|ihr
+Hebt ___ Arme in die Luft!|eure|euer|unser|ihr
+Die Kinder ziehen ___ Schuhe an.|ihre|ihr|seine|euer
+Das Baby zeigt ___ Zunge.|seine|sein|ihr|unser`)},
+zeichen:{3:Z('zeichen',`Wo ist der Teddy|?|.|!
+Räum sofort dein Zimmer auf|!|.|?
+Die Lampe steht auf dem Tisch|.|?|!
+Hast du die Kiste geöffnet|?|.|!
+Im Schrank hängt eine Jacke|.|?|!
+Halt, bleib stehen|!|?|.
+Wem gehört dieser Schlüssel|?|!|.
+Der Spiegel ist sehr alt|.|?|!`,{ganz:1}).map(a=>({...a,v:'Welches Satzzeichen fehlt?'}))},
+wfrage:{3:Z('wfrage',`___ liegt unter dem Bett? Ein Ball.|Was|Wo|Wann|Wer
+___ hat die Tür geöffnet? Der Nachbar.|Wer|Was|Wo|Womit
+___ steht das Fahrrad? Vor dem Haus.|Wo|Wann|Wer|Warum
+___ hast du das Geräusch gehört? Am Abend.|Wann|Wo|Was|Wer
+___ bist du wach geworden? Weil es laut war.|Warum|Wann|Wer|Wo
+___ hat er das Schloss geöffnet? Mit einem Schlüssel.|Womit|Warum|Wo|Wer
+___ sitzt auf dem Thron? Der König.|Wer|Was|Wann|Womit`)},
+kateg:{3:[{t:'sort',r:'kateg',f:'Ordne die Nomen.',k:['Personen','Tiere','Orte'],d:[['Bäcker','Mutter','König','Lehrerin'],['Hund','Ziege','Vogel','Maus'],['Küche','Garten','Keller','Schule']]},{t:'sort',r:'kateg',f:'Ordne die Nomen.',k:['Dinge','Gefühle'],d:[['Lampe','Ball','Kiste','Spiegel','Schrank'],['Freude','Angst','Mut','Wut','Glück']]},...Z('kateg',`Mutter, Vater, Schwester, Apfel|Apfel|Mutter|Vater|Schwester
+Hund, Katze, Lampe, Maus|Lampe|Hund|Katze|Maus
+Küche, Keller, Freude, Garten|Freude|Küche|Keller|Garten
+Angst, Mut, Wut, Teppich|Teppich|Angst|Mut|Wut`).map(a=>({...a,v:'Welches Wort passt nicht?',f:''}))]},
+vorsilbe:{3:[...Z('vorsilbe',`Ich räume mein Zimmer ___. (aufräumen)|auf|mit|ein
+Der Dieb macht das Licht ___. (ausmachen)|aus|auf|an
+Oma kauft im Laden ___. (einkaufen)|ein|ab|mit
+Krümel kommt heute ___. (mitkommen)|mit|vor|aus
+Papa liest eine Geschichte ___. (vorlesen)|vor|an|zu
+Wir ziehen die Schuhe ___. (anziehen)|an|ein|vor`),...SA('vorsilbe',`Ich nehme die Lupe mit.
+Oskar macht das Fenster auf.
+Wir räumen den Keller auf.
+Sie hört dem Zeugen zu.`)]},
+adjend:{4:Z('adjend',`der ___ Hund|kleine|kleiner|kleines
+ein ___ Hund|kleiner|kleine|kleines
+eine ___ Katze|graue|grauer|graues
+ein ___ Haus|altes|alte|alter
+das ___ Auto|rote|rotes|roter
+ein ___ Bus|gelber|gelbe|gelbes
+die ___ Straße|lange|langer|langes
+ein ___ Fahrrad|neues|neue|neuer
+der ___ Markt|laute|lauter|lautes
+ein ___ Park|ruhiger|ruhige|ruhiges
+eine ___ Ampel|rote|roter|rotes
+ein ___ Kino|großes|große|großer`)},
+doppel:{4:[...Z('doppel',`Die Mehrzahl von Baum heißt B___me.|äu|eu|au
+Oskar ist mein bester Fr___nd.|eu|äu|ei
+In der Stadt stehen viele H___ser.|äu|eu|au
+Im M___ blühen die Blumen.|ai|ei|au
+Der St___n liegt auf dem Weg.|ei|ai|eu
+Der H___ schwimmt im Meer und hat spitze Zähne.|ai|ei|äu
+H___te suchen wir den Dieb.|Eu|Äu|Ei
+Die Hühner fressen M___s.|ai|ei|eu
+Der R___ber läuft weg.|äu|eu|ai
+Die ___le fliegt in der Nacht.|Eu|Äu|Ai`).map(a=>a.f[0]==='H'&&/^H___te/.test(a.f)?{...a,a:'eu',x:['äu','ei']}:a)]},
+rede:{5:[...Z('rede',`Tom sagt|: „Ich habe Hunger.“|„Ich habe Hunger.“:|, Ich habe Hunger.
+Mama ruft|: „Das Essen ist fertig!“|: Das Essen ist fertig!|„: Das Essen ist fertig!“
+Mia fragt|: „Wo ist der Löffel?“|: „Wo ist der Löffel.“|„Wo ist der Löffel?“`,{v:'Wie geht es richtig weiter?',ganz:1}),...F('rede','Tippe auf die wörtliche Rede.',`Der Koch sagt:|*„Die Suppe ist heiß.“*
+Oma fragt:|*„Wer hat den Käse gegessen?“*
+Oskar flüstert:|*„Ich habe eine Spur gefunden.“*`),...F('rede','Tippe auf den Begleitsatz.',`*Die Zeugin ruft:*|„Da läuft er!“
+*Frau Dachs erklärt:*|„Das ist ein Beweis.“`)]},
+sagen:{5:Z('sagen',`Pst! Das Baby schläft. „Komm leise“, ___ Mia.|flüstert|schreit|ruft
+„Hilfe, es brennt!“, ___ der Mann.|schreit|flüstert|murmelt
+„Wo ist mein Löffel?“, ___ Papa.|fragt|erklärt|erzählt
+„So schneidet man eine Ananas“, ___ der Koch.|erklärt|weint|schreit
+„Es war einmal ein König“, ___ Opa.|erzählt|schimpft|fragt
+„Wer hat schon wieder alles aufgegessen?“, ___ Mama böse.|schimpft|flüstert|lacht
+„Essen ist fertig!“, ___ Papa durch das ganze Haus.|ruft|murmelt|fragt`)},
+subj:{5:[...F('subj','Tippe auf das Subjekt.',`*Der Koch*|rührt|die Suppe.
+*Meine Schwester*|deckt|den Tisch.
+Am Abend|kocht|*Papa*|Nudeln.
+*Der kleine Hund*|frisst|die Wurst.
+Heute|backt|*die Bäckerin*|Brot.`),...F('subj','Tippe auf das Prädikat.',`Die Kinder|*trinken*|Milch.
+Oma|*schneidet*|das Brot.
+Am Morgen|*esse*|ich|ein Ei.
+Der Gast|*sucht*|seine Gabel.`)]},
+glied:{7:[...F('glied','Tippe auf das Subjekt.',`Am Montag|spielt|*Lea*|Fußball.
+*Der Trainer*|ruft|die Spieler.
+Im Saal|tanzen|*die Kinder*.`),...F('glied','Wann? Tippe auf die Zeit.',`Lea|spielt|*am Mittwoch*|Gitarre.
+*Nach der Schule*|turnt|Oskar|in der Halle.
+Wir|malen|*am Abend*|ein Bild.`),...F('glied','Wo? Tippe auf den Ort.',`Die Pfadfinder|singen|*im Wald*|ein Lied.
+*In der Halle*|wirft|Ida|den Ball.
+Tom|übt|jeden Tag|*im Keller*|Trommel.`),...SA('glied',`Am Montag spielt Oskar Fußball.
+Im Wald machen wir ein Feuer.
+Spielt Ida heute Gitarre?
+Nach der Schule turnen die Kinder.
+Singt der Trainer ein Lied?`)]},
+zusam:{5:Z('zusam',`der Tee + die Tasse =|die Teetasse|der Teetasse|das Teetasse
+die Suppe + der Löffel =|der Suppenlöffel|die Suppenlöffel|das Suppenlöffel
+das Brot + das Messer =|das Brotmesser|der Brotmesser|die Brotmesser
+der Apfel + der Saft =|der Apfelsaft|die Apfelsaft|das Apfelsaft
+die Birne + die Torte =|die Birnentorte|der Birnentorte|das Birnentorte
+das Frühstück + das Ei =|das Frühstücksei|der Frühstücksei|die Frühstücksei
+der Käse + der Kuchen =|der Käsekuchen|die Käsekuchen|das Käsekuchen`,{ganz:1}),8:Z('zusam',`der Zahn + die Bürste =|die Zahnbürste|der Zahnbürste|das Zahnbürste
+der Kopf + das Kissen =|das Kopfkissen|der Kopfkissen|die Kopfkissen
+die Hand + das Tuch =|das Handtuch|die Handtuch|der Handtuch
+der Fuß + der Ball =|der Fußball|das Fußball|die Fußball
+der Hals + das Tuch =|das Halstuch|der Halstuch|die Halstuch
+der Bauch + die Schmerzen =|die Bauchschmerzen|der Bauchschmerzen|das Bauchschmerzen`,{ganz:1})},
+imper:{5:Z('imper',`Zu einem Kind: ___ den Tisch!|Deck|Deckt|Decken
+Zu einem Kind: ___ mir bitte das Salz!|Gib|Gebt|Geb
+Zu zwei Kindern: ___ viel Obst!|Esst|Iss|Essen
+Zu einem Kind: ___ deine Suppe!|Iss|Ess|Esst
+Zum Koch (Sie): ___ das Brot!|Schneiden Sie|Schneid|Schneidet
+Zu zwei Kindern: ___ die Teller!|Nehmt|Nimm|Nehmen`),6:Z('imper',`Zu einem Kind: ___ deinen Helm!|Nimm|Nehm|Nehmt
+Zu allen Kindern: ___ leise!|Seid|Sei|Sind
+Zu allen Kindern: ___ in den Schlafsaal!|Geht|Geh|Gehen Sie
+Zu einem Kind: ___ mir bitte!|Hilf|Helf|Helft
+Zum Betreuer (Sie): ___ bitte die Tür!|Schließen Sie|Schließ|Schließt
+Zu einem Kind: ___ die Karte laut vor!|Lies|Les|Lest`)},
+weil:{6:[...Z('weil',`Ich nehme die Lampe mit, weil|es dunkel ist.|ist es dunkel.|es ist dunkel.
+Oskar trinkt Wasser, weil|er Durst hat.|hat er Durst.|er hat Durst.
+Wir bleiben im Zelt, weil|es regnet.|regnet es.|es regnen.
+Ida trägt einen Helm, weil|sie klettern geht.|geht sie klettern.|sie geht klettern.
+Der Dieb lief weg, weil|er Angst hatte.|hatte er Angst.|er hatte Angst.`,{ganz:1,v:'Wie geht der Satz weiter?'}),...SA('weil',`Ich schlafe, weil ich müde bin.
+Wir lachen, weil der Hund tanzt.
+Er weint, weil sein Koffer weg ist.
+Sie schwimmt, weil die Sonne scheint.`)]},
+nicht:{6:Z('nicht',`Ich habe ___ Zelt.|kein|nicht|keine|keinen
+Der Koffer ist ___ schwer.|nicht|kein|keine
+Wir haben ___ Taschenlampe.|keine|nicht|kein|keinen
+Oskar hat ___ Helm.|keinen|kein|nicht|keine
+Ida schläft heute ___.|nicht|kein|keine
+Du brauchst ___ Angst zu haben.|keine|nicht|keinen
+Im Wald gibt es ___ Bären.|keine|nicht|kein
+Der Betreuer lacht ___.|nicht|keinen|kein`)},
+pron:{6:Z('pron',`Der Koffer ist schwer. ___ steht im Bus.|Er|Sie|Es
+Die Höhle ist dunkel. ___ ist auch kalt.|Sie|Er|Es
+Das Zelt ist neu. ___ ist orange.|Es|Er|Sie
+Die Kinder sind müde. ___ gehen ins Bett.|Sie|Es|Er
+Der See ist tief. ___ ist auch groß.|Er|Es|Sie
+Das Boot ist weg. ___ war am Steg.|Es|Sie|Er`)},
+habsein:{6:Z('habsein',`Ihr ___ sehr leise.|seid|habt|sind
+Ich ___ einen roten Rucksack.|habe|bin|hat
+Wir ___ am See.|sind|haben|seid
+Du ___ zwei Koffer.|hast|bist|hat
+Der Betreuer ___ nett.|ist|hat|sind
+Die Kinder ___ Hunger.|haben|sind|habt
+Ihr ___ keine Lampe.|habt|seid|haben
+Ich ___ müde.|bin|habe|ist`)},
+gefuehl:{7:Z('gefuehl',`Ida hat ein Tor geschossen. Sie ist ___.|stolz|traurig|genervt
+Da bellt plötzlich ein Hund! Karl ist ___.|erschrocken|stolz|neidisch
+Otto darf nicht mitspielen. Er ist ___.|traurig|froh|stolz
+Jemand hat Paulas Trikot zerrissen. Sie ist ___.|wütend|glücklich|froh
+Bruno hat ein neues Rad. Emil will auch eins. Emil ist ___.|neidisch|erschrocken|stolz
+Der kleine Bruder stört immer wieder. Greta ist ___.|genervt|froh|neidisch`).concat(Z('gefuehl',`Ida ist froh, weil|sie gewonnen hat.|sie hat gewonnen.|hat sie gewonnen.
+Otto ist traurig, weil|sein Ball weg ist.|sein Ball ist weg.|ist sein Ball weg.
+Karl ist genervt, weil|es so laut ist.|es ist so laut.|ist es so laut.`,{ganz:1,v:'Wie geht der Satz weiter?'}))},
+modal:{7:[...Z('modal',`Ich ___ gut klettern.|kann|kannst|können
+Du ___ dein Trikot waschen.|musst|muss|müssen
+Hier ___ man nicht rennen. Es ist verboten.|darf|darfst|dürft
+Wir ___ Gitarre lernen. Das ist unser Wunsch.|wollen|will|wollt
+Der Trainer ___ das Spiel sehen.|will|willst|wollen
+Ihr ___ um sechs Uhr zu Hause sein.|müsst|muss|müssen
+Ida ___ sehr schnell laufen.|kann|können|könnt`),...SA('modal',`Ich kann gut klettern.
+Wir wollen Fußball spielen.
+Du musst dein Trikot waschen.
+Ida darf heute mitspielen.
+Der Trainer möchte Tee trinken.`)]},
+steig:{8:Z('steig',`Der Hund ist schnell, aber das Pferd ist ___.|schneller|am schnellsten|schnell
+Oma ist alt. Opa ist ___ als Oma.|älter|alter|am ältesten
+Von allen Tieren ist die Giraffe ___.|am größten|größer|groß
+Mein Arm ist länger ___ mein Finger.|als|wie|am
+Ich esse gern Kiwis, aber ich esse ___ Erdbeeren.|lieber|gerner|am liebsten
+Otto turnt gut, Ida turnt ___.|besser|guter|am besten
+Mit zwei Kilo wiegt der Sack ___ als mit einem.|mehr|vieler|am meisten
+Im Sommer ist es ___ als im Winter.|wärmer|warmer|am wärmsten`)},
+koerp:{8:[{t:'paar',r:'koerp',f:'Was passt zusammen?',p:[['Augen','sehen'],['Ohren','hören'],['Nase','riechen'],['Zunge','schmecken'],['Lunge','atmen'],['Zähne','kauen']]},...Z('koerp',`Mit den ___ höre ich das Telefon.|Ohren|Augen|Knien
+In der Mitte vom Bein ist das ___.|Knie|Kinn|Ohr
+Der Kopf sitzt auf dem ___.|Hals|Fuß|Bauch
+An jeder Hand habe ich fünf ___.|Finger|Zehen|Zähne
+Mit der ___ rieche ich den Kuchen.|Nase|Zunge|Schulter
+Bei einem Unfall wähle ich die Nummer ___.|112|123|100
+Ein Bein ist gebrochen. Dann bekommt man einen ___.|Gips|Bart|Helm
+Der ___ untersucht das kranke Kind.|Arzt|Koch|Trainer`)]},
+iie:{2:null,4:null},verl:{3:null,4:null,7:null,8:null},aeau:{2:null,4:null,7:null,8:null},dehnh:{5:null,6:null},cktz:{8:null},merk:{7:null},silben:{7:null},
+baust:{7:[...Z('baust',`mit + spielen =|mitspielen|spielmiten|mitspieler
+Wie heißt ein Mensch, der läuft?|der Läufer|der Laufen|der Lauft
+Welches Wort gehört nicht zur Familie „spiel“?|Spiegel|Spieler|Spielplatz|mitspielen
+Welches Wort gehört nicht zur Familie „fahr“?|Farbe|Fahrer|Fahrrad|losfahren
+Welches Wort gehört nicht zur Familie „schwimm“?|Schwester|Schwimmer|Schwimmbad|schwimmen`,{ganz:1})]},
+gross:{1:`der hund liegt vor der tür.|die lehrerin sucht das heft.|mein freund malt ein bild.|im schrank ist ein buch.`,2:`die mutter backt einen kuchen.|im garten steht ein tisch.|der bruder isst eine birne.|das glas steht neben dem brot.`,3:`der könig sucht seine krone.|im zimmer steht ein schrank.|die puppe schläft im bett.|unter dem teppich liegt ein schlüssel.`,4:`der bus hält an der ampel.|lina geht in die bücherei.|im park spielt ein kleiner hund.|vor dem kino wartet ein mann.`,5:`der koch sucht den großen löffel.|auf dem teller liegt ein ei.|die oma trinkt eine tasse tee.|im kühlschrank ist kein käse mehr.`,6:`die klasse schläft in einem zelt.|am see steht ein altes schloss.|im rucksack ist eine lampe.|der betreuer singt ein lustiges lied.`,7:`am montag spielt die mannschaft im park.|der trainer hat eine laute pfeife.|nach dem spiel trinken wir wasser.|lea übt im keller ihre flöte.`,8:`der arzt untersucht das gebrochene bein.|das kind hat schmerzen im bauch.|im krankenhaus ist es sehr ruhig.|die brille liegt neben dem telefon.`}
+};
+const SCHLANGE={1:`Das Heft liegt auf dem Tisch.|Der Junge sucht die Schere.|Die Kinder singen ein Lied.`,2:`Oma backt einen Kuchen.|Der Vater trinkt Wasser.|Die Torte steht im Garten.`,3:`Der Ball liegt unter dem Bett.|Papa sucht die Lampe.|Der Teddy sitzt im Schrank.`,4:`Der Bus hält an der Ampel.|Die Katze sitzt vor dem Kino.|Wir gehen in den Park.`,5:`Ich esse die Suppe mit dem Löffel.|Papa nimmt das Salz aus dem Schrank.|Die Milch steht auf dem Tisch.`,6:`Die Kinder schlafen im Zelt.|Oskar packt seinen Koffer.|Wir schwimmen heute im See.`,7:`Ida wirft den Ball in den Korb.|Am Montag spielen wir Tennis.|Der Trainer sucht seine Pfeife.`,8:`Lara hat lange braune Haare.|Der Arzt untersucht das Knie.|Das Zebra läuft sehr schnell.`};
+// Wort|Lücke|falsch|Hilfe
+const RS={iie:`B_ne|ie|i
+P_nsel|i|ie
+W_se|ie|i
+B_ld|i|ie
+Br_f|ie|i
+K_ste|i|ie
+fl_gen|ie|i
+F_sch|i|ie
+s_ben|ie|i
+R_se|ie|i
+Sch_ff|i|ie
+Sp_gel|ie|i
+K_nd|i|ie
+Z_ge|ie|i`,
+verl:`Hun_|d|t|die Hunde
+Ber_|g|k|die Berge
+Bro_|t|d|die Brote
+Kor_|b|p|die Körbe
+Wal_|d|t|die Wälder
+Ta_|g|k|die Tage
+Hu_|t|d|die Hüte
+Köni_|g|k|die Könige
+run_|d|t|der runde Ball
+bun_|t|d|der bunte Ball
+gel_|b|p|der gelbe Ball
+muti_|g|k|der mutige Detektiv
+gesun_|d|t|das gesunde Kind
+Zu_|g|k|die Züge
+Fahrra_|d|t|die Fahrräder`,
+aeau:`B_me|äu|eu|der Baum
+B_lle|ä|e|der Ball
+H_ser|äu|eu|das Haus
+H_nde|ä|e|die Hand
+er l_ft|äu|eu|laufen
+er schl_ft|ä|e|schlafen
+die M_se|äu|eu|die Maus
+der B_cker|ä|e|backen
+die Fr_nde|eu|äu|kein Wort mit au
+das H_ft|e|ä|kein Wort mit a
+die Z_hne|ä|e|der Zahn
+die Verk_ferin|äu|eu|kaufen
+die _pfel|Ä|E|der Apfel
+das F_er|eu|äu|kein Wort mit au`,
+dehnh:`Za_l|h|–
+ne_men|h|–
+Scha_f|–|h
+fa_ren|h|–
+O_r|h|–
+Scho_le|–|h
+Stu_l|h|–
+Ma_ler|–|h
+Le_rerin|h|–
+Ta_ler|–|h
+kü_l|h|–
+Mü_le|h|–
+Schu_le|–|h
+U_r|h|–`,
+cktz:`Rü_en|ck|k|kurzer Vokal
+Ka_e|tz|z|kurzer Vokal
+Her_|z|tz|nach r
+Wol_e|k|ck|nach l
+pu_en|tz|z|kurzer Vokal
+Ha_en|k|ck|langer Vokal
+Krü_e|ck|k|kurzer Vokal
+Schmer_|z|tz|nach r
+Brü_e|ck|k|kurzer Vokal
+Pil_|z|tz|nach l
+di_|ck|k|kurzer Vokal
+dun_el|k|ck|nach n
+Mü_e|tz|z|kurzer Vokal`,
+merk:`_ater|V|F
+_ogel|V|F
+_isch|F|V
+Kla_ier|v|w
+_ioline|V|W
+_iele Kinder|V|F
+_enster|F|V
+_ier (4)|V|F
+_ideo|V|W
+_olle Flasche|V|F
+_asser|W|V`};
+const SILB=[['Tor','1'],['Trainer','2'],['Gitarre','3'],['Fußball','2'],['Violine','4'],['Mannschaft','2'],['Basketball','3'],['Pfadfinder','3'],['Korb','1'],['Flöte','2'],['Trikot','2'],['Theater','3'],['Schwimmbad','2'],['Tennis','2'],['Taschenlampe','4']];
+const rsAuf=(r)=>{const[w,a,x,h]=rnd(RS[r].split('\n')).split('|');if(r==='dehnh'){const mit=w.replace('_','h'),ohne=w.replace('_','');const g=a==='h'?mit:ohne;return W(r,'',g,[mit,ohne],{v:'Welches Wort ist richtig geschrieben?'})}
+ return W(r,w.replace('_','___'),a,[x],{wort:1,v:'Was fehlt?',h:h?'Denk an: '+h+'.':''})};
+// ---------- Generatoren ----------
+const bes=k=>NK(k).filter(n=>n.pl&&!n.mz&&n.w!=='See');
+function genWort(k,n){ // Bild: Wort schreiben oder auswählen
+ const l=NK(k).filter(x=>O[x.w]),x=rnd(l);
+ if(n===0||x.w.length>11||x.w.length<4)return W('wort','Was ist das?',(x.mz?'die ':x.a+' ')+x.w,misch(l.filter(y=>y!==x&&y.w[0]!==x.w[0])).slice(0,3).map(y=>(y.mz?'die ':y.a+' ')+y.w),{bild:x.w,ganz:1});
+ return{t:k>=5&&n>1?'tast':'tipp',r:'wort',f:x.mz?'Schreibe das Wort (die …)':'Schreibe das Wort ('+x.a+' …)',a:x.w,bild:x.w}}
+const GEN={
+wort:k=>genWort(k,zuf(3)),
+artikel:k=>{if(Math.random()<.3)return{t:'sort',r:'artikel',f:'Sortiere nach dem Artikel.',k:['der','die','das'],n:6,d:['der','die','das'].map(a=>NK(k).concat(k>1?NK(k-1):[]).filter(n=>!n.mz&&n.a===a).map(n=>n.w))};const n=rnd(NK(k).filter(x=>!x.mz&&x.pl));return Math.random()<.5?W('artikel','___ '+n.w,n.a,['der','die','das'],{bild:O[n.w]?n.w:'',v:'Welcher Artikel passt?'}):W('artikel',n.a+' '+n.w+' → ___ '+n.w,n.a==='die'?'eine':'ein',['ein','eine'],{bild:O[n.w]?n.w:'',v:'ein oder eine?'})},
+mehrzahl:k=>{const n=rnd(bes(k)),w=n.w,u=w.replace(/au(?=[^aeiouäöü]*$)/,'äu').replace(/a(?=[^aeiouäöü]*(e[lr]|e)?$)/,'ä').replace(/o(?=[^aeiouäöü]*$)/,'ö').replace(/u(?=[^aeiouäöüa]*$)/,m=>/[äa]u[^aeiou]*$/.test(w)?'u':'ü');const c=uniq([w+'s',w+'e',w+'er',w+'en',w+'n',u+'e',u+'er',w]).filter(x=>x!==n.pl&&!/ee|nenen|sss|eer$/.test(x.slice(-4)));const t=k>=5&&Math.random()<.5;return t?{t:'tast',r:'mehrzahl',f:n.a+' '+w+', aber: die …',v:'Schreibe die Mehrzahl.',a:n.pl,bild:O[w]?w:''}:W('mehrzahl',n.a+' '+w+' → viele ___',n.pl,misch(c).slice(0,2),{bild:O[w]?w:'',zwei:1})},
+praesens:k=>{const v=rnd(VB.filter(v=>v.k===1)),p=rnd(PER);return vAuf('praesens',v,p,praes,k)},
+praesens2:k=>{const v=rnd(VB.filter(v=>v.k===2&&praes(v,'ich').slice(0,-1)!==v.e.replace(/t$/,''))),p=rnd(['du','er','er','du','ich','wir']);return vAuf('praesens2',v,p,praes,k)},
+praet:k=>{const v=rnd(VB.filter(v=>/te$/.test(v.p)&&v.i!=='bringen'&&v.i!=='denken'&&v.k<=k)),p=rnd(PER);return vAuf('praet',v,p,praet,k)},
+praet2:k=>{const v=rnd(VB.filter(v=>!/te$/.test(v.p)));if(Math.random()<.3){const l=misch(VB.filter(v=>!/te$/.test(v.p))).slice(0,6);return{t:'paar',r:'praet2',f:'Verbinde: heute und gestern.',p:l.map(v=>[v.i,v.p])}}const p=rnd(['ich','er','wir','sie']);return vAuf('praet2',v,p,praet,k)},
+perfekt:k=>{const v=rnd(VB.filter(v=>v.k<=Math.max(4,k))),p=rnd(PER),s=rnd(SUBJ[p]);if(Math.random()<.45)return W('perfekt',`${s} ___ ${v.o} ${v.z}.`,HB[v.h][p],[HB[v.h==='h'?'s':'h'][p],HB[v.h][rnd(PER)]],{v:'haben oder sein?'});
+ const st=stamm(v.i),x=uniq(['ge'+st+'t','ge'+v.i,v.i,(/^(ver|unter)/.test(v.i)?'':'ge')+st+'en','ge'+(v.p.replace(/te$/,''))+'en']).filter(y=>y!==v.z);return k>=6&&Math.random()<.4?{t:'tast',r:'perfekt',f:`${s} ${HB[v.h][p]} ${v.o} ___. (${v.i})`,a:v.z,v:'Schreibe das Partizip.'}:W('perfekt',`${s} ${HB[v.h][p]} ${v.o} ___. (${v.i})`,v.z,misch(x).slice(0,2))},
+gross:k=>Math.random()<.45?{t:'schlange',r:'gross',s:rnd(SCHLANGE[k].split('|'))}:{t:'gross',r:'gross',s:rnd(SAMMLUNG.gross[k].split('|'))},
+iie:()=>rsAuf('iie'),verl:()=>rsAuf('verl'),aeau:()=>rsAuf('aeau'),dehnh:()=>rsAuf('dehnh'),cktz:()=>rsAuf('cktz'),merk:()=>rsAuf('merk'),
+silben:()=>{const[w,n]=rnd(SILB);return W('silben',w,n,['1','2','3','4'],{v:'Wie viele Silben hat das Wort?',ganz:1})}
+};
+function vAuf(r,v,p,fn,k){const s=rnd(SUBJ[p]),a=fn(v,p),x=misch(uniq(PER.map(q=>fn(v,q)).concat(r==='praesens2'&&v.k===2?[stamm(v.i)+(p==='du'?'st':'t')]:r==='praet2'?[stamm(v.i)+'te']:[])).filter(y=>y!==a));const f=`${s} ___ ${v.o}. (${v.i})`;return k>=5&&Math.random()<.5?{t:'tast',r,f,a,v:r==='praesens'||r==='praesens2'?'Schreibe das Verb im Präsens.':'Schreibe das Verb im Präteritum.'}:W(r,f,a,x.slice(0,3),{v:/^praet/.test(r)?'Setze das Verb ins Präteritum.':''})}
+const letzte=[];
+function aufgabe(r,k){let a,n=0;do{const sam=SAMMLUNG[r],ks=sam&&typeof sam==='object'?Object.keys(sam).map(Number).filter(x=>x<=k&&Array.isArray(sam[x])):[];a=GEN[r]?GEN[r](k):{...rnd(sam[Math.max(...ks)])};a.id=JSON.stringify([a.f,a.s,a.a,a.r,a.bild])}while(letzte.includes(a.id)&&n++<12);letzte.push(a.id);if(letzte.length>40)letzte.shift();a.kap=k;return a}
+const regelnVon=k=>uniq(Object.values(KR[k]).flat());
+// Aufgaben für einen Zeugen: neue Regeln des Kapitels, dazu eine Erinnerung aus einem früheren Kapitel
+function paket(k,n,schwach){const alle=misch(regelnVon(k));const s=alle.filter(r=>schwach&&schwach[r]&&schwach[r][1]>schwach[r][0]*.5).slice(0,1),l=uniq([...s,...alle]).slice(0,n).map(r=>aufgabe(r,k));if(k>1&&n>2&&Math.random()<.6){const j=1+zuf(k-1);l[n-1]=aufgabe(rnd(regelnVon(j)),j);l[n-1].alt2=j}return l}
+
+// ---------- Geschichten. Die Elster hinterlässt in jedem dritten Fall einen Buchstaben: S C H N A B E L ----------
+const PHANTOM='SCHNABEL';
+const CODE=[null,'TAFEL','KERZE','KRONE','MARKT','GABEL','STERN','SPORT','KRAFT'];
+const NAMEN=['Bruno','Greta','Karl','Ida','Otto','Paula','Anton','Hanna','Emil','Lotte','Fritz','Rosa','Theo','Klara','Konrad','Wilma','Egon','Martha'];
+const FAELLE=[null,
+[{t:'Die verschwundene Kreide',wer:'Frau Kern',was:'Kreide',d:['Guten Morgen! Ich bin Frau Kern, die Lehrerin.','Meine Kreide ist weg! Ohne Kreide kann ich nicht an die Tafel schreiben.','Bitte finde die Person!'],e:'Ich habe mit der Kreide ein Spiel auf den Schulhof gemalt. Entschuldigung!'},
+{t:'Der falsche Schulranzen',wer:'Anton',was:'Schulranzen',d:['Hilfe! Das ist nicht mein Schulranzen.','Meiner ist rot und neu. Dieser ist rot und alt.','Wer hat meinen Schulranzen genommen?'],e:'Oh! Die Schulranzen sind gleich. Ich habe sie vertauscht.'},
+{t:'Die Glocke ist stumm',wer:'Herr Blum',was:'Glocke',d:['Ich bin der Hausmeister. Heute hat keine Glocke geläutet.','Die goldene Glocke ist weg! Im Büro steht ein Tresor mit einem Code.','Es ist schon dunkel. Nimm deine Taschenlampe mit!'],e:'Ich habe die Tür offen gelassen. Da kam ein schwarzer Schatten und nahm die Glocke mit.'}],
+[{t:'Die angeknabberte Torte',wer:'Oma Rosa',was:'Torte',d:['Heute feiern wir Geburtstag. Aber schau dir die Torte an!','Da fehlt ein großes Stück. Jemand hat schon probiert.','Wer war das?'],e:'Die Torte hat so gut gerochen. Ich wollte nur ein kleines Stück. Es tut mir leid!'},
+{t:'Das geheime Geschenk',wer:'Theo',was:'Luftballon',d:['Hallo! Ich habe ein Geschenk für meine Schwester.','Jetzt ist das Papier offen. Jemand hat in die Schachtel geschaut.','Meine Überraschung ist kaputt!'],e:'Ich war so neugierig! Ich sage deiner Schwester kein Wort. Versprochen!'},
+{t:'Die goldene Kerze',wer:'Opa Ludwig',was:'Kerze',d:['Auf dem Kuchen stand eine goldene Kerze. Sie hat so schön geglänzt.','Jetzt ist sie weg. Im Keller steht eine Kiste mit einem Code.','Es wird Nacht. Kommst du mit deiner Lampe?'],e:'Ich habe die Kerze ans Fenster gestellt. Plötzlich war da ein Vogel, und die Kerze war weg!'}],
+[{t:'Teddy, wo bist du?',wer:'Lotte',was:'Teddy',d:['Mein Teddy ist weg. Ohne Teddy kann ich nicht schlafen!','Ich habe unter dem Bett und im Schrank gesucht.','Kannst du mir helfen?'],e:'Der Teddy hatte ein Loch am Bein. Ich habe ihn repariert. Hier ist er!'},
+{t:'Das Geräusch im Schrank',wer:'Fritz',was:'Roboter',d:['In der Nacht macht es in meinem Schrank „klack, klack“!','Ich habe die Tür aufgemacht. Da war niemand.','Wer hat mir diesen Streich gespielt?'],e:'Ich habe einen kleinen Roboter in den Schrank gestellt. Das war nur ein Spaß!'},
+{t:'Der König ohne Krone',wer:'Wilma',was:'Krone',d:['Ich spiele mit meinem König. Er sitzt auf seinem Thron.','Aber wo ist seine Krone? Sie ist aus Gold!','Mein Zimmer ist dunkel, die Lampe ist kaputt. Hast du eine Taschenlampe?'],e:'Ich habe die Krone auf das Fensterbrett gelegt. Am Morgen lag dort nur noch eine Feder.'}],
+[{t:'Die Klingel ist weg',wer:'Emil',was:'Fahrrad',d:['Ich war nur kurz in der Bäckerei. Mein Fahrrad stand vor der Tür.','Jetzt fehlt die neue Klingel!','Auf dem Marktplatz waren viele Leute. Jemand hat sicher etwas gesehen.'],e:'Die Klingel lag auf der Straße. Ich habe sie mitgenommen und wollte sie in das Fundbüro bringen.'},
+{t:'Die rätselhafte Zeitung',wer:'Frau Lang',was:'Zeitung',d:['Jeden Morgen kaufe ich eine Zeitung.','Seit einer Woche schneidet jemand ein Loch in meine Zeitung!','Ich kann den lustigen Witz auf der letzten Seite nicht mehr lesen.'],e:'Ich sammle die Witze für meinen kranken Freund. Ab heute frage ich vorher!'},
+{t:'Nacht auf dem Marktplatz',wer:'Herr Winter',was:'Schlüssel',d:['Ich bin der Bürgermeister. Der goldene Schlüssel der Stadt ist verschwunden!','Gestern Abend lag er noch im Rathaus.','Die Straßenlampen sind aus. Du brauchst eine gute Lampe und einen klugen Kopf.'],e:'Ich habe den Schlüssel geputzt und kurz auf den Brunnen gelegt. Dann hörte ich Flügel, und er war weg.'}],
+[{t:'Salz im Kuchen',wer:'Herr Topf',was:'Salz',d:['Ich bin der Koch. Alle Gäste haben meinen Kuchen probiert und das Gesicht verzogen.','Im Kuchen war Salz und kein Zucker!','Jemand hat die Dosen vertauscht. Finde die Person!'],e:'Ich habe die Küche aufgeräumt und die Dosen falsch zurückgestellt. Das war keine Absicht!'},
+{t:'Das Käse-Rätsel',wer:'Martha',was:'Käse',d:['Gestern lag ein großes Stück Käse im Kühlschrank.','Heute früh war nur noch ein winziges Stück da. „Das war die Maus!“, sagen alle.','Aber eine Maus kann keinen Kühlschrank öffnen.'],e:'Ich hatte in der Nacht so großen Hunger! Morgen kaufe ich neuen Käse.'},
+{t:'Der silberne Löffel',wer:'Gräfin Gold',was:'Löffel',d:['Zum Abendessen decke ich immer den Tisch mit meinem silbernen Löffel.','Heute ist er verschwunden! Nur eine schwarze Feder lag auf dem Teller.','Kommen Sie schnell, der Strom ist ausgefallen!'],e:'Ich habe den Löffel in die Sonne gelegt, weil er so schön glänzt. Da flog etwas Schwarzes vorbei!'}],
+[{t:'Die nassen Socken',wer:'Hanna',was:'Socken',d:['Wir sind auf Klassenfahrt. Heute Morgen waren alle meine Socken nass!','Es hat in der Nacht nicht geregnet.','Ich kann keinen Ausflug machen, weil ich keine trockenen Socken habe.'],e:'Ich habe im Dunkeln die Trinkflasche umgeworfen. Ich hatte Angst, es zu sagen. Nimm meine Socken!'},
+{t:'Das Licht in der Höhle',wer:'Konrad',was:'Taschenlampe',d:['Ich bin der Betreuer. Jeden Abend leuchtet ein Licht in der Höhle.','Die Kinder sagen, dass dort ein Gespenst wohnt.','Ich glaube nicht an Gespenster. Wer geht nachts in die Höhle?'],e:'In der Höhle kann ich in Ruhe lesen. Im Zelt ist es mir zu laut!'},
+{t:'Der Schatz vom Schloss',wer:'Herr von Stein',was:'Ring',d:['In meinem Schloss gab es einen Ring aus Gold. Nun ist er fort.','Die Truhe ist nicht kaputt, aber ich habe den Code vergessen.','Gehen Sie nicht ohne Lampe an den See. Die Nacht ist schwarz.'],e:'Ich habe den Ring nur kurz anprobiert und auf den Steg gelegt. Dann krächzte ein Vogel, und der Ring war weg.'}],
+[{t:'Das Trikot mit der Nummer 10',wer:'Trainer Falk',was:'Trikot',d:['Heute ist das große Spiel, und das Trikot mit der Nummer 10 fehlt!','Ohne Trikot darf unsere beste Spielerin nicht spielen.','Die ganze Mannschaft ist nervös. Du musst uns helfen!'],e:'Das Trikot war schmutzig. Ich wollte es waschen und habe vergessen, es euch zu sagen.'},
+{t:'Die stumme Gitarre',wer:'Frau Klang',was:'Gitarre',d:['Am Samstag ist unser Konzert. Aber jemand hat die Saiten von der Gitarre genommen!','Ich wollte gestern üben und hörte keinen Ton.','Ich bin traurig und auch ein bisschen wütend.'],e:'Die Saiten waren alt. Ich wollte dich mit neuen Saiten überraschen!'},
+{t:'Der goldene Pokal',wer:'Herr Sieger',was:'Pokal',d:['Unsere Mannschaft hat gewonnen! Doch als wir feiern wollten, war der Pokal verschwunden.','Das Fenster in der Halle stand offen.','Alle Lampen gingen aus. Sie müssen die Halle im Dunkeln durchsuchen.'],e:'Ich öffnete das Fenster, weil es so warm war. Dann sah ich nur noch zwei weiße Flügel und einen langen Schwanz.'}],
+[{t:'Der bemalte Gips',wer:'Paula',was:'Gips',d:['Mein Bein ist gebrochen, und ich habe einen weißen Gips bekommen.','Als ich aufwachte, war er voller bunter Punkte!','Niemand im Krankenhaus will es gewesen sein. Wer ist hier der Künstler?'],e:'Der Gips war so langweilig weiß. Ich wollte, dass du wieder lachst!'},
+{t:'Die vertauschten Krücken',wer:'Doktor Lind',was:'Krücken',d:['Ich bin Ärztin. Heute Morgen waren alle Krücken vertauscht.','Die großen Leute hatten kleine Krücken, und die kleinen Leute hatten große.','Das ist gefährlich! Finden Sie die Person, bevor jemand hinfällt.'],e:'Ich habe im Flur mit den Krücken geturnt und sie falsch zurückgestellt. Das mache ich nie wieder.'},
+{t:'Das Phantom',wer:'Schwester Ulla',was:'Uhr',d:['Jetzt wird es ernst! Glocke, Kerze, Krone, Schlüssel, Löffel, Ring und Pokal: Alles glänzt, und alles ist weg.','Heute Nacht wurde im Krankenhaus eine silberne Uhr gestohlen.','Im Tresor liegt ein Brief mit einem Buchstaben. Er gehört zum Namen des Phantoms!'],e:'Ich war es nicht! Aber ich habe das Phantom gesehen. Es wohnt oben im Turm und hat einen Schnabel!'}]];
+// ---------- Lesetexte (je Kapitel 1): x = Sätze, q = [Frage, richtig, falsch…, Nummer des Beweissatzes] ----------
+const LESE=[null,
+{t:'Aussage von Karl, 9 Jahre',x:['Ich heiße Karl und ich gehe in die Klasse 3.','Heute Morgen war ich als Erster in der Schule.','Das Klassenzimmer war noch dunkel.','Auf dem Pult lag ein kleiner Zettel.','Dann hörte ich ein Geräusch hinter der Tafel.','Ich hatte Angst und lief schnell in den Hof.','Dort traf ich meine Freundin Ida.','Sie lachte und sagte: „Das war doch nur die Katze!“'],q:[['Wer war zuerst in der Schule?','Karl','Ida','die Lehrerin',1],['Wie war das Klassenzimmer?','dunkel','hell','laut',2],['Wo lag der Zettel?','auf dem Pult','unter dem Stuhl','an der Tür',3],['Karl blieb im Klassenzimmer.','falsch','richtig',5],['Was war hinter der Tafel?','die Katze','ein Dieb','Ida',7]]},
+{t:'Ein Brief von Tante Wilma',x:['Liebe Familie, die Feier in eurem Garten war wunderbar!','Ich bin um drei Uhr gekommen und habe einen Salat mitgebracht.','Zuerst haben wir Saft getrunken.','Danach hat Opa am Grill Würste gebraten.','Der Hund hat eine Wurst vom Teller geholt, und alle haben gelacht.','Um fünf Uhr hat es ein bisschen geregnet.','Da sind wir mit der Torte schnell ins Haus gelaufen.','Ich habe meinen grünen Schirm bei euch vergessen. Habt ihr ihn gefunden?'],q:[['Was hat Tante Wilma mitgebracht?','einen Salat','eine Torte','Würste',1],['Wer hat am Grill gestanden?','Opa','der Hund','Tante Wilma',3],['Der Hund hat die Torte gefressen.','falsch','richtig',4],['Warum sind alle ins Haus gelaufen?','Es hat geregnet.','Es war dunkel.','Der Hund hat gebellt.',5],['Was sucht Tante Wilma?','ihren Schirm','ihren Hut','ihren Teller',7]]},
+{t:'Das Tagebuch von Greta',x:['Montag: Mein kleiner Bruder und ich haben ein neues Zimmer.','Mein Bett steht links neben dem Fenster, sein Bett steht rechts.','In der Mitte liegt ein runder Teppich.','Dienstag: In der Nacht hat etwas geleuchtet!','Ich bin leise aufgestanden und habe unter das andere Bett geschaut.','Dort lag mein Bruder mit einer Taschenlampe und einem Buch.','„Pst, sag Mama nichts!“, hat er geflüstert.','Ich habe gelacht und mich neben ihn gelegt.','Dann haben wir zusammen die Geschichte zu Ende gelesen.'],q:[['Wo steht Gretas Bett?','links neben dem Fenster','rechts neben dem Fenster','vor dem Schrank',1],['Der Teppich ist rund.','richtig','falsch',2],['Was hat in der Nacht geleuchtet?','eine Taschenlampe','der Mond','ein Computer',5],['Greta hat ihre Mutter gerufen.','falsch','richtig',7],['Was haben die Kinder am Ende gemacht?','gelesen','geschlafen','gespielt',8]]},
+{t:'Notizen einer Busfahrerin',x:['Ich fahre jeden Tag mit dem Bus Nummer 6 durch die Stadt.','Am Morgen steigen viele Kinder an der Haltestelle vor der Bücherei ein.','Heute war etwas anders.','Ein älterer Herr mit einem langen Mantel stieg am Bahnhof ein.','Er hatte einen Käfig in der Hand, und darin saß ein weißes Kaninchen.','An der roten Ampel sprang das Kaninchen plötzlich heraus!','Es hüpfte unter die Sitze, und die Kinder suchten es überall.','Ein Mädchen lockte es mit einer Karotte aus ihrer Dose.','Der Herr bedankte sich und zauberte ihr eine Blume aus dem Ärmel.','Er war nämlich ein Zauberer und fuhr zum Kindergeburtstag.'],q:[['Wo steigen morgens viele Kinder ein?','vor der Bücherei','am Bahnhof','am Park',1],['Was war in dem Käfig?','ein Kaninchen','ein Vogel','eine Katze',4],['Das Kaninchen sprang am Bahnhof heraus.','falsch','richtig',5],['Womit lockte das Mädchen das Tier?','mit einer Karotte','mit einer Blume','mit Brot',7],['Welchen Beruf hat der Herr?','Zauberer','Busfahrer','Bäcker',9]]},
+{t:'Streit im Restaurant „Zur Gabel“',x:['Am Samstagabend war das Restaurant voll.','Der Koch hatte eine neue Suppe aus Kürbis und Birnen gekocht.','„Ein Haar in meiner Suppe!“, rief plötzlich ein Gast mit einer lauten Stimme.','Der Kellner lief zum Tisch und entschuldigte sich.','Doch die Köchin aus der Küche kam dazu und schaute genau hin.','„Das ist kein Haar“, erklärte sie ruhig. „Das ist ein Faden von Ihrer Serviette.“','Der Gast wurde rot und murmelte: „Oh, das tut mir leid.“','Dann probierte er die Suppe und aß drei Teller davon.','Am Ende bestellte er das Rezept für seine Frau.'],q:[['Woraus war die Suppe?','aus Kürbis und Birnen','aus Tomaten','aus Bohnen und Äpfeln',1],['Wer rief „Ein Haar in meiner Suppe!“?','ein Gast','der Kellner','die Köchin',2],['In der Suppe lag wirklich ein Haar.','falsch','richtig',5],['Warum wurde der Gast rot?','Er hatte sich geirrt.','Die Suppe war scharf.','Er war wütend.',6],['Die Suppe schmeckte dem Gast gut.','richtig','falsch',7]]},
+{t:'Postkarte aus dem Ferienlager',x:['Hallo Papa, seit drei Tagen sind wir nun am See.','Ich schlafe mit Rosa und Klara in einem Zelt, weil im Haus kein Platz mehr war.','Am ersten Abend konnte ich nicht schlafen, denn draußen raschelte es.','Rosa sagte: „Das ist bestimmt ein Bär!“','Wir nahmen die Taschenlampe und schauten hinaus.','Es war kein Bär, sondern ein Igel, der unsere Kekse fraß.','Jetzt stellen wir ihm jeden Abend etwas Wasser hin.','Morgen wandern wir zum Schloss, aber nur, wenn es nicht regnet.','Bitte schick mir meine Regenjacke, ich habe sie zu Hause vergessen!'],q:[['Warum schläft das Kind in einem Zelt?','Im Haus war kein Platz.','Es mag keine Häuser.','Es regnet nicht.',1],['Welches Tier war vor dem Zelt?','ein Igel','ein Bär','ein Hund',5],['Das Tier hat die Kekse gefressen.','richtig','falsch',5],['Was geben die Kinder dem Tier jetzt?','Wasser','Kekse','Milch',6],['Wann wandern die Kinder nicht zum Schloss?','wenn es regnet','wenn es warm ist','wenn es dunkel ist',7]]},
+{t:'Zeitungsbericht: Wirbel beim Endspiel',x:['Am Mittwoch spielten die Blauen Füchse gegen die Roten Igel.','Zur Pause stand es zwei zu eins für die Igel.','Die Füchse waren enttäuscht, aber ihr Trainer lobte sie trotzdem.','In der zweiten Hälfte lief ein fremder Hund auf das Spielfeld.','Er schnappte sich den Ball und rannte damit quer über die Wiese.','Zehn Kinder liefen hinterher, und das Publikum lachte laut.','Erst nach fünf Minuten legte der Hund den Ball vor das Tor der Igel.','Die Schiedsrichterin entschied: Das zählt nicht!','Kurz vor Schluss schoss Klara doch noch den Ausgleich.','Am Ende stand es zwei zu zwei, und beide Mannschaften feierten zusammen.'],q:[['Wer führte zur Pause?','die Roten Igel','die Blauen Füchse','niemand',1],['Der Trainer schimpfte mit den Füchsen.','falsch','richtig',2],['Was machte der Hund?','Er nahm den Ball.','Er biss ein Kind.','Er schlief im Tor.',4],['Wer schoss das letzte Tor?','Klara','der Hund','die Schiedsrichterin',8],['Wie ging das Spiel aus?','zwei zu zwei','zwei zu eins','drei zu zwei',9]]},
+{t:'Aus dem Heft von Doktor Lind',x:['Viele Kinder haben Angst vor dem Krankenhaus, deshalb erzähle ich ihnen gern von Felix.','Felix war acht Jahre alt und fiel beim Klettern von einer Mauer.','Sein Vater brachte ihn sofort zu uns, weil der Arm dick und blau war.','Auf dem Röntgenbild sahen wir, dass ein Knochen gebrochen war.','Felix wurde blass und fragte, ob er nie wieder klettern dürfe.','Ich erklärte ihm, dass Knochen wieder zusammenwachsen.','Kinder heilen sogar schneller als Erwachsene.','Nach fünf Wochen nahmen wir den Gips ab, und der Arm war dünner als der andere.','Felix übte jeden Tag mit einem weichen Ball.','Heute ist er der Beste in seiner Klettergruppe, und er trägt immer einen Helm.'],q:[['Wie hat sich Felix verletzt?','Er fiel von einer Mauer.','Er fiel vom Fahrrad.','Er rutschte auf der Treppe aus.',1],['Woran sah man den Bruch genau?','auf dem Röntgenbild','am Gips','an der Mauer',3],['Erwachsene heilen schneller als Kinder.','falsch','richtig',6],['Wie war der Arm nach fünf Wochen?','dünner als der andere','dicker als der andere','blau',7],['Felix klettert heute nicht mehr.','falsch','richtig',9]]}];
+// ---------- Telefonate zum Hören ----------
+const TEL=[null,
+{wer:'Der Hausmeister ruft an',x:['Hallo! Hier ist Herr Blum.','Ich bin im Klassenzimmer.','Das Fenster ist offen.','Auf dem Stuhl liegt eine schwarze Feder.','Die Feder ist sehr lang.'],q:[['Wo ist Herr Blum?','im Klassenzimmer','im Hof','im Bus'],['Was ist offen?','das Fenster','die Tür','das Buch'],['Was liegt auf dem Stuhl?','eine Feder','eine Schere','ein Heft'],['Wie ist die Feder?','schwarz und lang','weiß und kurz','rot und klein']]},
+{wer:'Die Nachbarin ruft an',x:['Guten Abend, hier spricht Frau Lang.','Ich wohne neben dem Garten.','Um acht Uhr habe ich Kaffee getrunken.','Da saß etwas Schwarzes und Weißes auf eurem Dach.','Es hatte die goldene Kerze dabei!'],q:[['Wer ruft an?','Frau Lang','Opa Ludwig','die Polizei'],['Wann war das?','um acht Uhr','um drei Uhr','um zehn Uhr'],['Wo saß der Dieb?','auf dem Dach','im Keller','unter dem Tisch'],['Welche Farben hatte der Dieb?','schwarz und weiß','rot und gelb','grün und blau']]},
+{wer:'Der kleine Bruder ruft an',x:['Psst! Ich bin es, Theo.','Ich sitze im Schrank und flüstere.','Vorhin hat jemand an das Fenster geklopft. Tock, tock, tock!','Ich habe kein Gesicht gesehen, nur zwei kleine schwarze Augen.','Dann ist es in den Baum geflogen.'],q:[['Wo sitzt Theo?','im Schrank','im Baum','im Bett'],['Wie oft hat es geklopft?','dreimal','einmal','fünfmal'],['Was hat Theo gesehen?','zwei Augen','eine Hand','einen Hut'],['Wohin ist es geflogen?','in den Baum','auf das Dach','in den Keller']]},
+{wer:'Die Taxifahrerin ruft an',x:['Hallo, Detektei? Ich stehe mit meinem Taxi am Bahnhof.','Vor zehn Minuten habe ich etwas Glänzendes über der Apotheke gesehen.','Erst dachte ich, es ist ein Flugzeug.','Aber es flog ganz niedrig und verlor einen kleinen Zettel.','Ich habe den Zettel in die Bücherei gebracht.'],q:[['Wo steht das Taxi?','am Bahnhof','am Markt','vor der Schule'],['Wann hat die Frau es gesehen?','vor zehn Minuten','vor zwei Stunden','gestern'],['Was hat sie zuerst gedacht?','Es ist ein Flugzeug.','Es ist ein Ballon.','Es ist ein Stern.'],['Wo ist der Zettel jetzt?','in der Bücherei','in der Apotheke','im Taxi']]},
+{wer:'Der Eisverkäufer ruft an',x:['Guten Tag, hier ist Luigi vom Eiscafé.','Gestern Nachmittag bestellte jemand drei Kugeln Zitroneneis.','Die Person bezahlte mit einem silbernen Knopf und nicht mit Geld!','„Behalte den Rest“, krächzte sie und lachte.','Auf dem Tisch habe ich danach Krümel und eine Feder gefunden.'],q:[['Welches Eis wurde bestellt?','Zitrone','Erdbeere','Schokolade'],['Womit bezahlte die Person?','mit einem Knopf','mit einer Münze','mit einem Löffel'],['Wie sprach die Person?','Sie krächzte.','Sie flüsterte.','Sie weinte.'],['Was lag auf dem Tisch?','Krümel und eine Feder','ein Schlüssel','ein Brief']]},
+{wer:'Die Försterin ruft an',x:['Hallo, hier spricht Försterin Tann.','Ich war gerade im Wald hinter dem Schloss.','In der höchsten Tanne habe ich ein riesiges Nest entdeckt.','Es ist leer, weil der Vogel wohl umgezogen ist.','Zwischen den Ästen glitzert noch ein Stück Goldpapier.'],q:[['Wo war die Försterin?','im Wald hinter dem Schloss','am See','in der Höhle'],['Was hat sie entdeckt?','ein Nest','eine Truhe','einen Ring'],['Warum ist es leer?','Der Vogel ist umgezogen.','Der Wind war stark.','Ein Kind war dort.'],['Was glitzert zwischen den Ästen?','Goldpapier','eine Krone','Wasser']]},
+{wer:'Der Uhrmacher ruft an',x:['Guten Abend! Ich repariere gerade die Uhr im alten Turm.','Jeden Abend um sieben kommt jemand die Treppe hoch, obwohl der Turm geschlossen ist.','Ich habe mich gestern hinter der großen Glocke versteckt.','Da hörte ich eine Stimme. Sie sang: „Alles, was glänzt, gehört in mein Museum!“','Als ich niesen musste, war sie sofort verschwunden.'],q:[['Wo arbeitet der Uhrmacher?','im alten Turm','im Museum','in der Halle'],['Wann kommt jemand die Treppe hoch?','um sieben Uhr abends','um sieben Uhr morgens','um Mitternacht'],['Wo hat er sich versteckt?','hinter der Glocke','unter der Treppe','im Schrank'],['Warum ist die Stimme verschwunden?','Er musste niesen.','Die Uhr schlug.','Es wurde hell.']]},
+{wer:'Eine unbekannte Stimme ruft an',x:['Krah! Ihr sucht mich also schon seit acht Kapiteln.','Ich habe die Sachen nicht verkauft. Sie liegen alle in meinem Turm.','Jeden Abend schaue ich sie an, aber niemand schaut mit mir.','Ihr feiert, ihr spielt, ihr fahrt zusammen weg, und mich hat nie jemand eingeladen.','Wenn ihr meinen Namen kennt, dann kommt doch. Ich habe Kekse gebacken.'],q:[['Wo sind die gestohlenen Sachen?','im Turm','in einem Laden','im See'],['Wie fühlt sich das Phantom?','einsam','stolz','müde'],['Warum fühlt es sich so?','Niemand hat es eingeladen.','Es hat Hunger.','Es hat sich verletzt.'],['Was hat das Phantom gemacht?','Kekse gebacken','eine Suppe gekocht','alles verkauft']]}];
+Object.assign(O,{
+Glocke:()=>P('M-34 24Q-26 14-26-8-24-38 0-38T26-8Q26 14 34 24z',GELB)+P('M6-37Q26-34 26-8 26 14 34 24H14Q12-10 6-37z','#d99a1c')+E(0,32,9,8,'#a86f12')+R(-5,-48,10,12,4,'#a86f12'),
+Ring:()=>`<circle cx="0" cy="14" r="27" fill="none" stroke="${GELB}" stroke-width="10"/>`+P('M-18-24L-9-40H9L18-24 0-6z','#58b9c9')+P('M0-40H9L18-24 0-6z','#3793a6'),
+Kerze:()=>R(-12,-14,24,58,4,GELB)+R(2,-14,10,58,4,'#d99a1c')+P('M0-48q16 18 0 32-16-14 0-32z',ROT)+P('M0-36q8 10 0 18-8-8 0-18z','#ffe9a8'),
+Uhr:()=>R(-9,-50,18,14,4,'#9fb0b6')+E(0,4,38,38,'#c9d6da')+E(0,4,30,30,PAPIER)+L('M0 4V-16M0 4L14 12',NACHT,5)+E(0,4,4,4,ROT),
+Feder:()=>G(P('M0-50Q26-20 12 24L0 30-12 24Q-26-20 0-50z','#20262e')+P('M0 30L-12 24Q-22 0-15-18L0-8z','#fff')+L('M0-40V50','#5b6770',3),'rotate(24)')});
+const GOLD=[null,'Glocke','Kerze','Krone','Schlüssel','Löffel','Ring','Pokal','Uhr'];
+const RAETSEL={Schere:'Damit schneidest du Papier.',Kleber:'Damit klebst du zwei Blätter zusammen.',Spitzer:'Damit machst du den Bleistift spitz.',Radiergummi:'Damit machst du Bleistift wieder weg.',Kreide:'Damit schreibst du an die Tafel.',Schwamm:'Er ist nass und macht die Tafel sauber.',Schulranzen:'Du trägst ihn auf dem Rücken in die Schule.',Buch:'Darin liest du eine Geschichte.',
+Torte:'Sie ist süß, rund und hat viele Schichten.',Karotte:'Das Gemüse ist orange. Hasen mögen es.',Zitrone:'Die Frucht ist gelb und sehr sauer.',Tomate:'Sie ist rot und rund. Man macht Ketchup daraus.',Melone:'Sie ist groß, außen grün und innen rot.',Luftballon:'Er ist voll Luft und kann fliegen.',Wurst:'Sie liegt oft auf dem Grill.',Erdbeere:'Die Frucht ist klein, rot und süß.',Limonade:'Das trinkst du. Es ist süß und hat Blasen.',
+Würfel:'Er hat sechs Seiten und viele Punkte.',Lampe:'Sie macht das Zimmer hell.',Krone:'Ein König trägt sie auf dem Kopf.',Zelt:'Darin schläfst du beim Camping.',Fisch:'Er lebt im Wasser.',Roboter:'Er ist eine Maschine und sieht aus wie ein Mensch.',Gitarre:'Sie hat sechs Saiten und macht Musik.',Teddy:'Er ist weich und sieht aus wie ein Bär.',Fahrrad:'Es hat zwei Räder und Pedale.',Kiste:'Darin kann man viele Sachen aufbewahren.',
+Katze:'Das Tier sagt „Miau“.',Hund:'Das Tier bellt.',Zeitung:'Darin stehen jeden Tag neue Nachrichten.',Regenschirm:'Damit bleibst du im Regen trocken.',Schlüssel:'Damit öffnest du eine Tür.',Brief:'Die Post bringt ihn in einem Umschlag.',Blume:'Sie wächst im Garten und riecht gut.',Handschuh:'Er hält deine Hand warm.',
+Löffel:'Damit isst du Suppe.',Messer:'Damit schneidest du das Brot.',Honig:'Die Bienen machen ihn.',Käse:'Er hat oft Löcher. Mäuse mögen ihn.',Ei:'Das Huhn legt es.',Salz:'Es ist weiß und nicht süß. Man streut es auf das Essen.',Ananas:'Die Frucht ist groß und hat eine Krone aus Blättern.',Tasse:'Daraus trinkst du Tee.',Milch:'Sie ist weiß und kommt von der Kuh.',Serviette:'Damit putzt du dir nach dem Essen den Mund ab.',
+Taschenlampe:'Sie macht Licht, und du trägst sie in der Hand.',Helm:'Er schützt deinen Kopf.',Zahnbürste:'Damit putzt du dir die Zähne.',Sonnenbrille:'Sie schützt deine Augen vor der Sonne.',Koffer:'Darin packst du deine Kleider für die Reise ein.',Stiefel:'Du trägst ihn am Fuß, wenn es regnet.',Pyjama:'Den trägst du im Bett.',Fotoapparat:'Damit machst du Bilder von der Reise.',Trinkflasche:'Darin nimmst du Wasser mit.',
+Pokal:'Den bekommt die beste Mannschaft.',Pfeife:'Der Schiedsrichter bläst hinein.',Trommel:'Du schlägst darauf und machst Musik.',Pinsel:'Damit malst du mit Farbe.',Kochmütze:'Ein Koch trägt sie auf dem Kopf.',Flöte:'Du bläst hinein und machst Musik.',Medaille:'Wer gewinnt, trägt sie um den Hals.',Tennisball:'Er ist klein, gelb und rund.',Violine:'Sie hat vier Saiten, und man spielt sie mit einem Bogen.',
+Brille:'Damit siehst du besser.',Thermometer:'Damit misst man, wie warm du bist.',Pflaster:'Das klebst du auf eine kleine Wunde.',Krücken:'Damit kannst du mit einem gebrochenen Bein laufen.',Seife:'Damit wäschst du dir die Hände.',Telefon:'Damit rufst du jemanden an.',Springseil:'Darüber kannst du hüpfen.',Spritze:'Die Ärztin gibt sie dir in den Arm. Es piekst kurz.',Handtuch:'Damit trocknest du dich ab.'};
+// Nomen in den Sätzen für „Groß oder klein?“
+const GROSSW=new Set('hund tür lehrerin heft freund bild schrank buch mutter kuchen garten tisch bruder birne glas brot könig krone zimmer puppe bett teppich schlüssel bus ampel lina bücherei park kino mann koch löffel teller ei oma tasse tee kühlschrank käse klasse zelt see schloss rucksack lampe betreuer lied montag mannschaft trainer pfeife spiel wasser lea keller flöte arzt bein kind schmerzen bauch krankenhaus brille telefon'.split(' '));
+// ---------- Verdächtige und Hinweise ----------
+const FRAUEN=new Set(['Greta','Ida','Paula','Hanna','Lotte','Rosa','Klara','Wilma','Martha']);
+const TA={Pullover:'einen',Jacke:'eine','T-Shirt':'ein'},TE={Pullover:'en',Jacke:'e','T-Shirt':'es'};
+function person(name,f){const al=Math.random()<.3;return{name,hf:rnd(f.hf),hl:FRAUEN.has(name)?(Math.random()<.7?'lang':'kurz'):(Math.random()<.2?'lang':'kurz'),lo:Math.random()<.3,br:Math.random()<.4?1:0,bart:!FRAUEN.has(name)&&al?1:0,hut:rnd([0,0,0,'Mütze','Hut']),top:[rnd(['Pullover','Jacke','T-Shirt']),rnd(f.tc)],hose:rnd(f.ho),schal:Math.random()<.25?1:0,haut:HAUT[zuf(4)],cm:0}}
+function passt(p,s){const[a,v,w]=s;let r=a==='top'?p.top[0]===v&&p.top[1]===w:a==='gr'?p.cm>v:a==='kl'?p.cm<v:a==='haar'?p.hl===v&&p.hf===w:p[a]===v;return s[3]?!r:r}
+function sagHin(s,k){const[a,v,w,neg]=s,top=a==='top',hut=a==='hut',d=rnd(['erklärt','sagt','flüstert','ruft']);
+ const gel=x=>x+'e';
+ if(neg)return a==='hf'?`Ihre Haare sind nicht ${v}.`:a==='hl'?`Ihre Haare sind nicht ${v}.`:top?`Die Person trägt ${{Pullover:'keinen',Jacke:'keine','T-Shirt':'kein'}[v]} ${w}${TE[v]} ${v}.`:a==='hose'?`Ihre Hose ist nicht ${v}.`:a==='br'?'Die Person trägt keine Brille.':hut?`Die Person hat ${v==='Hut'?'keinen Hut':'keine Mütze'}.`:a==='schal'?'Die Person trägt keinen Schal.':'Die Person hat keinen Bart.';
+ if(a==='gr')return`Die Person war größer als ${w}.`;if(a==='kl')return`Die Person war kleiner als ${w}.`;
+ if(k===1)return a==='hf'||a==='hl'?`Die Haare sind ${v}.`:top?`${{Pullover:'Der',Jacke:'Die','T-Shirt':'Das'}[v]} ${v} ist ${w}.`:a==='hose'?`Die Hose ist ${v}.`:`Die Person hat ${a==='br'?'eine Brille':hut?(v==='Hut'?'einen Hut':'eine Mütze'):a==='schal'?'einen Schal':'einen Bart'}.`;
+ if(k===2)return a==='hf'||a==='hl'?`Ihre Haare sind ${v}.`:top?`Ihr${v==='Jacke'?'e':''} ${v} ist ${w}.`:a==='hose'?`Ihre Hose ist ${v}.`:a==='br'?'Ihre Brille ist rund.':hut?(v==='Hut'?'Ihr Hut ist braun.':'Ihre Mütze ist grün.'):a==='schal'?'Ihr Schal ist gelb.':'Ihr Bart ist dicht.';
+ if(k===3)return a==='hf'||a==='hl'?`Wie sind die Haare? Sie sind ${v}.`:top?`Was trägt die Person? ${gr(TA[v])} ${v}. Welche Farbe hat ${{Pullover:'er',Jacke:'sie','T-Shirt':'es'}[v]}? ${gr(w)}.`:a==='hose'?`Welche Farbe hat die Hose? Sie ist ${v}.`:a==='br'?'Was hat die Person auf der Nase? Eine Brille.':hut?`Was hat die Person auf dem Kopf? ${v==='Hut'?'Einen Hut':'Eine Mütze'}.`:a==='schal'?'Was hat die Person um den Hals? Einen Schal.':'Was hat die Person im Gesicht? Einen Bart.';
+ const hat=k>=7?'hatte':'hat',tr=k>=7?'trug':'trägt';
+ const t=a==='haar'?`Die Person ${hat} ${v==='lang'?'lange':'kurze'} ${gel(w)} Haare.`:a==='hf'?`Die Person ${hat} ${gel(v)} Haare.`:a==='hl'?`Die Person ${hat} ${v==='lang'?'lange':'kurze'} Haare.`:top?`Die Person ${tr} ${TA[v]} ${w}${TE[v]} ${v}.`:a==='hose'?`Die Person ${tr} eine ${gel(v)} Hose.`:a==='br'?`Die Person ${tr} eine runde Brille.`:hut?`Die Person ${tr} ${v==='Hut'?'einen braunen Hut':'eine grüne Mütze'}.`:a==='schal'?`Die Person ${tr} einen gelben Schal.`:`Die Person ${hat} einen dichten Bart.`;
+ return k===5?`„${t}“, ${d} jemand.`.replace('.“, ','“, '):t}
+function kandidaten(t,alle,k){const l=[['hf',t.hf],['hl',t.hl],['top',...t.top],['hose',t.hose]];if(t.br)l.push(['br',1]);if(t.hut)l.push(['hut',t.hut],['hut',t.hut]);if(t.bart)l.push(['bart',1]);if(t.schal)l.push(['schal',1]);
+ if(k===4||k===5)l.push(['haar',t.hl,t.hf]);
+ if(k===6){const n=[];for(const q of alle)if(q!==t){if(q.hf!==t.hf)n.push(['hf',q.hf,0,1]);if(q.hose!==t.hose)n.push(['hose',q.hose,0,1]);if(q.br&&!t.br)n.push(['br',1,0,1]);if(q.hut&&q.hut!==t.hut)n.push(['hut',q.hut,0,1]);if(q.schal&&!t.schal)n.push(['schal',1,0,1]);if(q.bart&&!t.bart)n.push(['bart',1,0,1]);if(q.top+''!==t.top+'')n.push(['top',...q.top,1])}return n.concat(l)}
+ if(k===8){const n=[];for(const q of alle)if(Math.abs(q.cm-t.cm)>5)n.push(q.cm<t.cm?['gr',q.cm,q.name]:['kl',q.cm,q.name]);return n.concat(misch(l).slice(0,3))}
+ return l}
+function verdacht(k,n,anz,nicht){ // n Verdächtige, anz Hinweise: genau eine Person bleibt übrig
+ const farben=k>=4?['rot','blau','grün','gelb','weiß','schwarz']:['rot','blau','grün','gelb','weiß','schwarz','orange','lila'].slice(0,7);
+ for(let z=0;z<900;z++){const f={hf:misch(['blond','braun','schwarz','rot','grau']).slice(0,3),tc:misch(farben.filter(x=>k<4||x!=='orange')).slice(0,3),ho:misch(['blau','schwarz','braun','grün']).slice(0,2)};
+  const namen=misch(NAMEN.filter(x=>!nicht.includes(x))).slice(0,n),hoch=misch(Array.from({length:n},(_,i)=>126+Math.round(i*58/(n-1))));
+  const alle=namen.map((x,i)=>{const p=person(x,f);p.cm=hoch[i];p.g=p.cm/180;if(p.cm<150)p.bart=0;return p}),t=alle[zuf(n)];
+  for(let y=0;y<12;y++){let rest=alle.slice();const h=[];for(const s of misch(kandidaten(t,alle,k))){if(h.length===anz)break;if(h.some(q=>q.s[0]===s[0]&&q.s[3]===s[3]&&k!==6&&k!==8))continue;const r=rest.filter(p=>passt(p,s));if(r.length===rest.length)continue;if(h.length<anz-1&&r.length<anz-h.length)continue;if(h.length===anz-1&&r.length!==1)continue;if(h.length===0&&r.length<anz)continue;rest=r;h.push({s,t:sagHin(s,k)})}
+   if(h.length===anz&&rest.length===1&&(k!==8||h.some(q=>q.s[0]==='gr'||q.s[0]==='kl'))&&(k!==6||h.some(q=>q.s[3])))return{alle,t:t.name,h}}}
+ return null}
+
+// ---------- Ton: eigene kleine Kriminal-Jazz-Musik, alles im Browser erzeugt ----------
+const Ton=(()=>{let ac,an=false,mu,fx,nz,takt=0,naechst=0,uhr,stueck='buero';
+const hz=m=>440*2**((m-69)/12);
+// Basslinie (Halbtöne), Melodie (Achtel, 0 = Pause) je Stimmung; eigene Motive
+const ST={buero:{t:92,g:38,b:[0,3,5,6,7,5,3,2],m:[[24,0,0,27,0,26,24,0],[0,0,19,0,22,0,0,0],[24,0,0,27,0,29,30,0],[29,0,27,0,24,0,0,0]],v:'vib'},
+tat:{t:112,g:40,b:[0,7,3,7,5,8,7,2],m:[[0,24,0,24,27,0,0,0],[0,26,0,26,29,0,0,0],[31,0,29,0,27,0,26,0],[24,0,0,0,0,0,19,0]],v:'zupf'},
+verhoer:{t:84,g:36,b:[0,0,3,3,5,5,7,6],m:[[24,0,0,0,31,0,0,0],[30,0,0,0,27,0,0,0],[24,0,0,0,29,0,0,0],[27,0,26,0,0,0,0,0]],v:'vib'},
+nacht:{t:72,g:33,b:[0,0,1,0,6,0,5,1],m:[[24,0,0,0,0,0,25,0],[0,0,0,0,30,0,0,0],[29,0,0,0,0,0,0,0],[0,0,25,0,24,0,0,0]],v:'vib',wind:1},
+ende:{t:126,g:43,b:[0,4,7,9,10,9,7,4],m:[[24,0,28,31,0,28,31,0],[33,0,31,0,28,0,0,0],[24,0,28,31,0,34,33,0],[31,0,28,0,24,0,0,0]],v:'zupf'}};
+let lage=0;
+function note(m,t,d,l,art,ziel){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz(m);o.type=art==='bass'?'triangle':art==='zupf'?'triangle':'sine';g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(l,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ziel||mu);o.start(t);o.stop(t+d+.05);
+ if(art==='vib'){const p=ac.createOscillator(),h=ac.createGain();p.frequency.value=hz(m)*4;h.gain.setValueAtTime(l*.25,t);h.gain.exponentialRampToValueAtTime(.0005,t+d*.3);p.connect(h).connect(ziel||mu);p.start(t);p.stop(t+d)}}
+function besen(t,l,f=6000){const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nz;q.type='highpass';q.frequency.value=f;g.gain.setValueAtTime(l,t);g.gain.exponentialRampToValueAtTime(.0005,t+.09);s.connect(q).connect(g).connect(mu);s.start(t,Math.random()*.5,.12)}
+function plane(){if(!an||ac.state!=='running')return;const s=ST[stueck];while(naechst<ac.currentTime+.35){const acht=60/s.t/2,i=takt%64,schlag=i>>1,sw=i%2?acht*.3:0,t=naechst+sw,gr=s.g+lage;
+ if(i%2===0){note(gr+s.b[(schlag+(i>=32&&schlag%8>3?2:0))%8]+(i%16===14?12:0),t,acht*1.9,.24,'bass');if(!s.wind)besen(t,schlag%2?.05:.02)}else if(!s.wind&&i%4===3)besen(t,.028);
+ const reihe=s.m[(i>>3)%4],m=takt%128<64||s.wind?reihe[i%8]:(i>>3)%2?reihe[(i+4)%8]:reihe[i%8];if(m)note(gr+m+(takt%128>=64?0:12),t,s.v==='vib'?1.5:.35,.09,s.v);
+ takt++;naechst+=acht}}
+function start(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mu=ac.createGain();mu.gain.value=.5;fx=ac.createGain();fx.gain.value=.6;const c=ac.createDynamicsCompressor();mu.connect(c);fx.connect(c);c.connect(ac.destination);nz=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume();naechst=ac.currentTime+.1;clearInterval(uhr);uhr=setInterval(plane,90)}
+return{get an(){return an},schalte(x){an=x;if(x)start();else if(ac){clearInterval(uhr);ac.suspend()}},
+ musik(s,k=1){lage=[0,0,2,-1,3,-2,1,4,-3][k]||0;if(s!==stueck){stueck=s;takt=0}},
+ leise(x){if(mu)mu.gain.setTargetAtTime(x?.12:.5,ac.currentTime,.1)},
+ fx(a){if(!an||!ac)return;const t=ac.currentTime,n=(m,w,d,l,v='zupf')=>note(m,t+w,d,l,v,fx);
+  if(a==='gut'){n(72,0,.3,.2);n(79,.09,.4,.2)}else if(a==='schlecht'){n(50,0,.3,.25);n(49,.14,.4,.25)}else if(a==='fund'){n(76,0,.2,.16,'vib');n(83,.08,.5,.16,'vib')}else if(a==='stempel'){n(36,0,.25,.6,'bass');besen(t,.2,900)}else if(a==='klick'){n(67,0,.06,.1)}else if(a==='sieg'){[60,64,67,72,76,79].forEach((m,i)=>n(m,i*.1,.7,.18))}else if(a==='krah'){for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(720,t+i*.16);o.frequency.exponentialRampToValueAtTime(330,t+i*.16+.1);g.gain.setValueAtTime(.09,t+i*.16);g.gain.exponentialRampToValueAtTime(.001,t+i*.16+.12);o.connect(g).connect(fx);o.start(t+i*.16);o.stop(t+i*.16+.14)}}}}})();
+document.addEventListener('visibilitychange',()=>{if(Ton.an)document.hidden?Ton.schalte(false)||(Ton._p=1):0;else if(Ton._p&&!document.hidden){Ton._p=0;Ton.schalte(true)}});
+// Vorlesen mit der deutschen Stimme des Geräts
+function stimme(){const v=window.speechSynthesis?speechSynthesis.getVoices():[];return v.find(x=>/^de[-_]DE/i.test(x.lang)&&/anna|helena|petra|google/i.test(x.name))||v.find(x=>/^de/i.test(x.lang))}
+function sprich(t,ende,tempo=.88){if(!window.speechSynthesis)return ende&&ende(false);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'').replace(/_+/g,' … '));const v=stimme();u.lang='de-DE';if(v)u.voice=v;u.rate=tempo;Ton.leise(true);u.onend=()=>{Ton.leise(false);ende&&ende(true)};u.onerror=()=>{Ton.leise(false);ende&&ende(false)};speechSynthesis.speak(u)}
+const still=()=>{try{speechSynthesis.cancel()}catch(e){}Ton.leise(false)};
+
+// ---------- Speicher ----------
+
+// ---------- Auf der Namensseite gewähltes Kind, Ergebnisse für die Tabelle ----------
+const ddL=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},ddE=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ddC=(c=>c&&c.k?c:null)(ddL('lsc32_class',null));
+const ddN=(()=>{if(!ddC)return'lsc32_';let h=5381;for(const c of ddC.k)h=((h*33)^c.charCodeAt(0))>>>0;return'lsc32_'+h.toString(36)+'_'})();
+const ddWer=(/^#g(\d{1,2}|g|p|q)$/.exec(location.hash)||[0,'g'])[1],ddQ=ddN+'dd_queue',ddT=ddN+'dd_tally_'+ddWer,ddAn=ddC&&+ddWer>0;
+function ddZeile(station,points,sur,boss){let dev=ddL('lsc32_dev',null);if(!dev){dev=Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X');ddE('lsc32_dev',dev)}
+ ddE(ddQ,[...ddL(ddQ,[]),{id:'dd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),tablette:String(dev),eleve:+ddWer,date:new Date().toISOString(),jeu:'Detektei Dachs',station,mode:'Exercice',points,sur,boss:boss||'',complet:'oui',classe:ddC.c}])}
+window.__melde=m=>{if(!ddAn)return;if(m.art==='antwort'){const t=ddL(ddT,{}),s='Kapitel '+m.kapitel+' – '+String(m.titel).replace(/<[^>]*>/g,''),q=t[s]||(t[s]=[0,0]);q[1]++;if(m.ok)q[0]++;ddE(ddT,t)}
+ else if(m.art==='fall'){ddZeile('Kapitel '+m.kapitel+' – Fall '+m.fall+' : '+m.titel,m.sterne,3);ddFlush()}else if(m.art==='finale'){ddZeile('Das Phantom',0,0,'gagné');ddFlush()}};
+function ddFlush(){if(!ddAn)return;for(const[s,[a,b]]of Object.entries(ddL(ddT,{})))ddZeile(s,a,b);ddE(ddT,{});ddSend()}
+let ddB=false;async function ddSend(){if(!ddC||ddB)return;const q=ddL(ddQ,[]).slice(0,100);if(!q.length)return;ddB=true;try{await fetch('https://script.google.com/macros/s/'+ddC.k+'/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows:q})});const d=new Set(q.map(x=>x.id));ddE(ddQ,ddL(ddQ,[]).filter(x=>!d.has(x.id)))}catch(e){}ddB=false}
+window.__bye=()=>{sauve();still();ddFlush()};addEventListener('online',ddSend);setInterval(ddSend,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)ddFlush()});
+const CLE='detektei_'+ddN;
+const PLATZ0=ddWer;
+let PLATZ=PLATZ0||0,S=null;
+const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(CLE+k))??d}catch(e){return d}},setz=(k,v)=>{try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}};
+const neu=()=>({v:1,det:null,k:0,f:{},r:{},t:0,sachen:[],b:[],lauf:null,alles:0,fin:0});
+function sauve(){if(S)setz('p'+PLATZ,S)}
+// Einzige Stelle, an der eine Antwort zählt: Regel, richtig beim ersten Versuch?, Kapitel
+function werte(regel,ok,kapitel){const w=S.r[regel]=S.r[regel]||[0,0];w[ok?0:1]++;if(w[0]+w[1]>24){w[0]/=2;w[1]/=2}sauve();try{window.__melde&&window.__melde({art:'antwort',regel,titel:RG[regel][0],ok,kapitel})}catch(e){}}
+function meldeFall(k,n,sterne){try{window.__melde&&window.__melde({art:'fall',kapitel:k,fall:n+1,titel:FAELLE[k][n].t,sterne})}catch(e){}}
+// ---------- Kleine Helfer ----------
+const A=document.getElementById('app'),$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const IC={vor:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9q2 3 0 6M19 7q4 5 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',zur:'<path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',ton:'<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.400"/><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',stern:'<path d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/>',fr:'<text x="12" y="17" font-size="13" font-weight="700" text-anchor="middle">FR</text>',zu:'<path d="M6 11V8a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="4" y="11" width="16" height="11" rx="2"/>',muenze:'<circle cx="12" cy="12" r="10"/><path d="M12 6l1.800 4 4.200.3-3.200 2.800 1 4.200L12 15l-3.800 2.300 1-4.200L6 10.300l4.200-.3z" fill="#fff7e3"/>',ok:'<path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>'};
+const ic=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${IC[n]}</svg>`;
+const sterne=n=>`<span class="st" role="img" aria-label="${n} von 3 Sternen">${[1,2,3].map(i=>`<i class="${i<=n?'an':''}">${ic('stern',20)}</i>`).join('')}</span>`;
+const vorl=t=>`<button class="rund vorl" data-vor="${t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}" aria-label="Vorlesen">${ic('vor')}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vor]');if(b){e.stopPropagation();sprich(b.dataset.vor)}});
+let meldT;function zettel(t,art=''){let z=$('#toast');z.className='zeig '+art;z.innerHTML=t;clearTimeout(meldT);meldT=setTimeout(()=>z.className='',2600)}
+function seite(html,{titel='',zur,klasse='',musik='buero',k=1}={}){still();Ton.musik(musik,k);A.className=klasse;A.innerHTML=`<header>${zur?`<button class="rund" id="zur" aria-label="Zurück">${ic('zur')}</button>`:''}<h1>${titel}</h1><span class="platz"></span>${S&&S.det?`<span class="geld" aria-label="${S.t} Taler">${ic('muenze',26)}<b>${S.t}</b></span>`:''}<button class="rund ${Ton.an?'an':''}" id="ton" aria-label="Musik an oder aus" aria-pressed="${Ton.an}">${ic('ton')}</button></header><main>${html}</main>`;
+ if(zur)$('#zur').onclick=()=>{Ton.fx('klick');zur()};$('#ton').onclick=()=>{Ton.schalte(!Ton.an);setz('ton',Ton.an);$('#ton').classList.toggle('an',Ton.an);$('#ton').setAttribute('aria-pressed',Ton.an)};scrollTo(0,0)}
+function fenster2(html,{zu=true}={}){const d=document.createElement('div');d.className='decke';d.innerHTML=`<div class="blatt" role="dialog" aria-modal="true">${html}${zu?'<p class="mitte"><button class="knopf" data-zu>Alles klar</button></p>':''}</div>`;document.body.append(d);d.zu=()=>{still();d.remove()};d.onclick=e=>{if(e.target===d&&zu||e.target.closest('[data-zu]'))d.zu()};($('[data-zu]',d)||$('button',d))?.focus({preventScroll:true});return d}
+const merkk=(r,fr)=>`<div class="merk"><h3>Merkkiste: ${RG[r][0]}</h3><p>${RG[r][1]}</p><p class="frz" ${fr?'':'hidden'} lang="fr">${RG[r][2]}</p><p class="reihe">${vorl(RG[r][1].replace(/·/g,','))}<button class="rund" data-fr aria-label="Erklärung auf Französisch">${ic('fr')}</button></p></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(b){const f=$('.frz',b.closest('.merk'));f.hidden=!f.hidden}});
+// ---------- Aufgaben zeigen. fertig(ersterVersuch) ----------
+const LOB=['Genau!','Sehr gut!','Richtig kombiniert!','Stark!','Perfekt!','Das stimmt!','Scharf beobachtet!'];
+function zeigeAufgabe(a,el,fertig){let fehler=0,aus=false;const F=(f,x)=>f?f.replace('___',`<span class="luecke">${x||'?'}</span>`):'';
+ const kopf=(v)=>`${a.alt2?`<p class="erinn">Erinnerung aus Kapitel ${a.alt2}</p>`:''}${v?`<p class="auf">${v}</p>`:''}`;
+ const fuss='<div class="rueck" aria-live="polite"></div>';
+ function gut(satz){if(aus)return;aus=true;Ton.fx('gut');werte(a.r,fehler===0,a.kap);const r=$('.rueck',el);r.className='rueck gut';r.innerHTML=`<b>${fehler?'Jetzt stimmt es!':rnd(LOB)}</b>${satz?`<p>${satz}</p>`:''}<button class="knopf weiter">Weiter</button>`;$$('.tasten button,.wahl button,.teile button,.kasten button,.paare button,input',el).forEach(b=>b.disabled=true);$('.weiter',r).onclick=()=>fertig(fehler===0,fehler);$('.weiter',r).focus({preventScroll:true});r.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ function schlecht(loes,extra){fehler++;Ton.fx('schlecht');const r=$('.rueck',el);r.className='rueck schlecht';r.innerHTML=`<b>${fehler===1?'Fast! Schau genau hin.':'So ist es richtig:'}</b>${extra?`<p>${extra}</p>`:''}${fehler>1&&loes?`<p class="loes">${loes}</p>`:''}${merkk(a.r,false)}`;r.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(a.t==='wahl'){const op=a.op||misch([a.a,...a.x]);const voll=x=>a.wort?a.f.replace('___',x):a.f.includes('___')?a.f.replace('___',`<b>${x}</b>`):(a.f?a.f+' ':'')+`<b>${x}</b>`;
+  const v=a.v||(a.f.includes('___')?'Was passt in die Lücke?':'');
+  el.innerHTML=kopf(v)+(a.bild?`<div class="bild">${bild(a.bild,120)}</div>`:'')+(a.f?`<p class="satz ${a.wort?'gross':''}">${F(a.f)}${a.ganz&&!a.f.includes('___')?'':''}</p>`:'')+`<div class="wahl ${op.some(x=>x.length>16)?'lang':''}">${op.map(x=>`<button>${x}</button>`).join('')}</div>`+fuss;
+  $$('.wahl button',el).forEach((b,i)=>b.onclick=()=>{if(aus)return;if(op[i]===a.a){b.classList.add('ja');gut(voll(a.a)+(a.h?' <small>'+a.h+'</small>':''))}else{b.classList.add('nein');b.disabled=true;schlecht(voll(a.a),a.h)}})}
+ else if(a.t==='satz'){const end=a.s.slice(-1),w=a.s.slice(0,-1).split(' '),alt=[a.s,...(a.alt||[])].map(x=>x.slice(0,-1));let m=misch(w);if(m.join(' ')===w.join(' '))m=m.reverse();let da=[];
+  el.innerHTML=kopf('Baue den Satz. Tippe die Wörter in der richtigen Reihenfolge an.')+`<div class="zeile" aria-live="polite"></div><div class="teile"></div><p class="mitte"><button class="knopf pruef">Prüfen</button></p>`+fuss;
+  const mal=()=>{$('.zeile',el).innerHTML=da.map((i,n)=>`<button data-n="${n}">${m[i]}</button>`).join('')+(da.length===m.length?`<span>${end}</span>`:'');$('.teile',el).innerHTML=m.map((x,i)=>`<button data-i="${i}" ${da.includes(i)?'disabled':''}>${x}</button>`).join('');$('.pruef',el).hidden=da.length<m.length||aus;$$('.zeile button',el).forEach(b=>b.onclick=()=>{if(!aus){da.splice(+b.dataset.n,1);mal()}});$$('.teile button',el).forEach(b=>b.onclick=()=>{da.push(+b.dataset.i);Ton.fx('klick');mal()})};mal();
+  $('.pruef',el).onclick=()=>{const s=da.map(i=>m[i]).join(' ');if(alt.includes(s)){gut(s+end);$('.pruef',el).hidden=true}else{schlecht(a.s);da=[];mal()}}}
+ else if(a.t==='schlange'){const w=a.s.slice(0,-1).split(' '),roh=w.join('').toLowerCase(),soll=[];let n=0;w.forEach((x,i)=>{if(i)soll.push(n);n+=x.length});const cut=new Set();
+  el.innerHTML=kopf('Eine Wörterschlange! Tippe immer auf den ersten Buchstaben eines neuen Wortes.')+`<div class="schlange"></div><p class="mitte"><button class="knopf pruef">Prüfen</button></p>`+fuss;
+  const mal=()=>{$('.schlange',el).innerHTML=[...roh].map((c,i)=>`<button class="${cut.has(i)?'neu':''}" data-i="${i}" aria-pressed="${cut.has(i)}">${c}</button>`).join('');$$('.schlange button',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(aus||!i)return;cut.has(i)?cut.delete(i):cut.add(i);Ton.fx('klick');mal()})};mal();
+  $('.pruef',el).onclick=()=>{if(soll.length===cut.size&&soll.every(i=>cut.has(i))){$('.pruef',el).hidden=true;gut(a.s)}else schlecht(a.s,`Der Satz hat ${w.length} Wörter. Du hast ${cut.size+1}.`)}}
+ else if(a.t==='gross'){const w=a.s.split(' '),soll=new Set(w.map((x,i)=>i===0||GROSSW.has(x.replace(/\W$/,''))?i:-1).filter(i=>i>=0)),ge=new Set(),recht=w.map((x,i)=>soll.has(i)?gr(x):x).join(' ');
+  el.innerHTML=kopf('Hier ist alles klein geschrieben! Tippe auf alle Wörter, die man großschreibt.')+`<div class="zeile tippw"></div><p class="mitte"><button class="knopf pruef">Prüfen</button></p>`+fuss;
+  const mal=()=>{$('.zeile',el).innerHTML=w.map((x,i)=>`<button class="${ge.has(i)?'an':''}" data-i="${i}" aria-pressed="${ge.has(i)}">${ge.has(i)?gr(x):x}</button>`).join('');$$('.zeile button',el).forEach(b=>b.onclick=()=>{if(aus)return;const i=+b.dataset.i;ge.has(i)?ge.delete(i):ge.add(i);Ton.fx('klick');mal()})};mal();
+  $('.pruef',el).onclick=()=>{const zu=[...ge].filter(i=>!soll.has(i)),fe=[...soll].filter(i=>!ge.has(i));if(!zu.length&&!fe.length){$('.pruef',el).hidden=true;gut(recht)}else schlecht(recht,zu.length?`„${w[zu[0]].replace(/\W$/,'')}“ ist kein Nomen.`:fe.includes(0)?'Denk auch an den Satzanfang.':`Es ${fe.length>1?'fehlen noch '+fe.length+' Nomen':'fehlt noch ein Nomen'}.`)}}
+ else if(a.t==='sort'){const k=a.k.length,pro=Math.ceil(6/k),l=misch(a.d.flatMap((d,i)=>misch(d).slice(0,pro).map(w=>[w,i])));let n=0,ok=a.k.map(()=>[]);
+  const mal=()=>{const[w]=l[n]||[''];el.innerHTML=kopf(a.f)+(n<l.length?`<div class="karte">${a.r==='artikel'&&O[w]?bild(w,84):''}<b>${a.klein?w.toLowerCase():w}</b><small>${n+1} von ${l.length}</small></div>`:'')+`<div class="kasten k${k}">${a.k.map((x,i)=>`<button data-i="${i}"><b>${x}</b><span>${ok[i].join(', ')}</span></button>`).join('')}</div>`+fuss;
+   $$('.kasten button',el).forEach(b=>b.onclick=()=>{if(aus)return;const[w,z]=l[n];if(+b.dataset.i===z){ok[z].push(w);n++;Ton.fx('klick');mal();if(n===l.length)gut()}else{schlecht(`${w}: ${a.k[z]}`);b.classList.add('nein')}})};mal()}
+ else if(a.t==='paar'){const p=misch(a.p).slice(0,5),li=misch(p.map(x=>x[0])),re=misch(p.map(x=>x[1]));let w=null,da=0;
+  el.innerHTML=kopf(a.f)+`<div class="paare"><div>${li.map(x=>`<button data-l="${x}">${x}</button>`).join('')}</div><div>${re.map(x=>`<button data-r="${x}">${x}</button>`).join('')}</div></div>`+fuss;
+  const kl=b=>{if(aus)return;if(!w||w===b||!!w.dataset.l===!!b.dataset.l){$$('.paare .an',el).forEach(x=>x.classList.remove('an'));w=w===b?null:b;w&&b.classList.add('an');return}const l=w.dataset.l?w:b,r=w.dataset.l?b:w;w.classList.remove('an');w=null;if(p.some(x=>x[0]===l.dataset.l&&x[1]===r.dataset.r)){da++;l.disabled=r.disabled=true;l.classList.add('p'+da);r.classList.add('p'+da);Ton.fx('klick');if(da===p.length)gut()}else{const q=p.find(x=>x[0]===l.dataset.l);schlecht(q.join(' und '))}};$$('.paare button',el).forEach(b=>b.onclick=()=>kl(b))}
+ else if(a.t==='tipp'){const z=[...a.a];const mehr=a.extra??(a.kap>=3?2:0),bs=misch([...z,...misch([...'aeinrstulmokbgdhf']).filter(c=>!z.includes(c)).slice(0,mehr)]);let da=[];
+  el.innerHTML=kopf(a.f)+(a.html||`<div class="bild">${bild(a.bild,130)}</div>`)+`<div class="felder"></div><div class="teile bu"></div>`+fuss;
+  const mal=()=>{$('.felder',el).innerHTML=z.map((_,i)=>`<button ${da[i]===undefined?'disabled':''} aria-label="Feld ${i+1}">${da[i]===undefined?'':bs[da[i]]}</button>`).join('');$('.teile',el).innerHTML=bs.map((c,i)=>`<button data-i="${i}" ${da.includes(i)?'disabled':''}>${c}</button>`).join('');$$('.felder button',el).forEach((b,i)=>b.onclick=()=>{if(!aus){da.splice(i);mal()}});
+   $$('.teile button',el).forEach(b=>b.onclick=()=>{if(aus||da.length>=z.length)return;da.push(+b.dataset.i);Ton.fx('klick');mal();if(da.length===z.length){const w=da.map(i=>bs[i]).join('');if(w===a.a)gut(`<b>${a.r==='wort'&&NOM[a.a]?nom(a.a):a.a}</b>`);else{let g=0;while(w[g]===a.a[g])g++;schlecht(a.a,g?`Bis hier stimmt es: <b>${a.a.slice(0,g)}…</b>`:'Der erste Buchstabe stimmt noch nicht.');da=da.slice(0,g);mal()}}})};mal()}
+ else if(a.t==='tast'){el.innerHTML=kopf(a.v||a.f)+(a.bild?`<div class="bild">${bild(a.bild,110)}</div>`:'')+(a.f?`<p class="satz">${F(a.f,'…')}</p>`:'')+`<form class="tast"><input type="text" aria-label="Deine Antwort" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="knopf">Prüfen</button></form><div class="teile um">${[...'äöüßÄÖÜ'].map(c=>`<button type="button">${c}</button>`).join('')}</div>`+fuss;const inp=$('input',el);
+  $$('.um button',el).forEach(b=>b.onclick=()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.textContent+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)});
+  $('form',el).onsubmit=e=>{e.preventDefault();if(aus)return;const w=inp.value.trim().replace(/^(der|die|das) /,'');if(!w)return;if(w===a.a){inp.value=w;$('form .knopf',el).hidden=true;gut(a.f&&a.f.includes('___')?a.f.replace('___',`<b>${a.a}</b>`).replace(/ \(.*\)$/,''):`<b>${a.a}</b>`)}else{let g=0;while(w[g]&&w[g]===a.a[g])g++;schlecht(a.a,w.toLowerCase()===a.a.toLowerCase()?'Achte auf Groß und Klein!':g?`Bis hier stimmt es: <b>${a.a.slice(0,g)}…</b>`:'')}}}
+ else if(a.t==='finde'){const tk=a.s.split('|'),z=tk.findIndex(x=>x[0]==='*'),w=tk.map(x=>x.replace(/\*/g,''));el.innerHTML=kopf(a.f)+`<div class="zeile tippw">${w.map(x=>`<button>${x}</button>`).join('')}</div>`+fuss;$$('.zeile button',el).forEach((b,i)=>b.onclick=()=>{if(aus)return;if(i===z){b.classList.add('ja');gut()}else{b.classList.add('nein');schlecht(`Richtig ist: <b>${w[z].replace(/\.$/,'')}</b>`)}})}
+}
+// ---------- Start ----------
+function halte(el,fn){let t;el.addEventListener('pointerdown',()=>{t=setTimeout(fn,3000)});for(const e of['pointerup','pointerleave','pointercancel'])el.addEventListener(e,()=>clearTimeout(t));el.addEventListener('contextmenu',e=>e.preventDefault())}
+function start(){if(PLATZ0!==undefined)return oeffne(PLATZ0);S=null;
+ seite(`<div class="plakat"><svg class="himmel" viewBox="0 0 1600 1000" preserveAspectRatio="xMinYMax slice" aria-hidden="true">${STADT()}</svg><div class="titel"><p>Detektei</p><h2>Dachs</h2><p class="unter">Deutsch-Krimis in 8 Kapiteln</p></div><div class="ausw"><h3>Wähle deinen Ausweis</h3><div class="ausweise">${[1,2,3].map(i=>{const p=lies('p'+i,null);return`<button data-p="${i}">${p&&p.det?portrait(p.det,84):`<svg viewBox="-50 -56 100 112" width="84" height="94" aria-hidden="true">${P('M-34 60q0-22 34-22t34 22z','#b9a67e')}${E(0,0,30,34,'#b9a67e')}${T(0,12,34,'?','#fff7e3')}</svg>`}<b>Ausweis ${i}</b><small>${p&&p.det?geloest(p)+' von 24 Fällen':'frei'}</small></button>`}).join('')}</div></div></div>`,{klasse:'start'});
+ $$('[data-p]').forEach(b=>b.onclick=()=>{Ton.fx('klick');oeffne(b.dataset.p)})}
+const geloest=p=>Object.keys(p.f).length;
+const STADT=()=>R(0,0,1600,1000,0,'#173b45')+'<g class="mond">'+E(130,150,92,92,'#fdf0bf')+E(97,130,83,83,'#173b45')+'</g>'+Array.from({length:30},(_,i)=>E((i*277)%1600,(i*131)%430,3,3,'#fdf0bf','opacity=".6"')).join('')+[[0,420,210],[190,520,150],[330,360,190],[510,560,170],[670,440,160],[820,600,200],[1010,470,170],[1170,560,210],[1370,400,240]].map(([x,y,w],i)=>R(x,y,w,620,0,i%2?'#0f2b33':'#123239')+(i%3===0?P(`M${x} ${y}l${w/2}-90 ${w/2} 90z`,'#0f2b33'):'')+Array.from({length:12},(_,j)=>(i*7+j*5)%4?'':R(x+24+(j%3)*(w/3.4),y+50+(j/3|0)*100,26,40,2,GELB)).join('')).join('')+R(0,900,1600,100,0,'#0a1f26')+P('M250 900L60 1000H640L330 900z','#f5c33b','opacity=".22"')+R(284,560,12,345,2,'#081a20')+P('M262 560l12-52h32l12 52z',GELB)+G(DACHS(),'translate(430 820) scale(1.7)')+P('M352 742q78-34 156 0l-4 14H356zM382 740q6-62 48-62t48 62z','#8a6a3d')+R(382,722,96,14,0,'#3b2a18')+G(DACKEL(),'translate(610 880) scale(1)');
+function oeffne(p){PLATZ=p;S=Object.assign(neu(),lies('p'+p,{}));if(p==='p')S.alles=1;if(!S.det)return ausweis();if(!S.k)return kapitelwahl();buero()}
+// ---------- Ausweis ----------
+function ausweis(){const d=S.det||{hf:'braun',hl:'kurz',lo:false,br:0,hut:'Hut',bart:0,top:['Jacke','gelb'],hose:'blau',haut:HAUT[0],g:1};const W2=[['Haut',HAUT.map((h,i)=>[h,()=>d.haut=h,h,i])],['Haarfarbe',Object.keys(HAAR).map(h=>[HAAR[h],()=>d.hf=h,h])],['Kleidung',['rot','blau','grün','gelb','lila'].map(h=>[FARBE[h],()=>d.top[1]=h,h])]];
+ seite(`<div class="ausweisbau"><div class="pass"><p>Detektei Dachs</p><svg viewBox="-80 -250 160 262" class="fig" aria-hidden="true"></svg><p class="stempel">Zugelassen</p></div><div class="blatt"><h2>Dein Detektivausweis</h2><p>Wie sieht deine Figur aus?</p>${W2.map(([n,l],i)=>`<fieldset><legend>${n}</legend><div class="reihe">${l.map((x,j)=>`<button class="farbe" style="background:${x[0]}" data-w="${i},${j}" aria-label="${n} ${x[3]!==undefined?x[3]+1:x[2]}"></button>`).join('')}</div></fieldset>`).join('')}<fieldset><legend>Aussehen</legend><div class="reihe teile"><button data-s="hl">lange Haare</button><button data-s="lo">Locken</button><button data-s="br">Brille</button><button data-s="hut">Hut</button><button data-s="muetze">Mütze</button></div></fieldset><p class="mitte"><button class="knopf" id="ok">Ausweis nehmen</button></p></div></div>`,{titel:'Willkommen in der Detektei',zur:S.det?buero:PLATZ0?null:start});
+ const mal=()=>{$('.fig').innerHTML=figur(d);$('[data-s=hl]').classList.toggle('an',d.hl==='lang');$('[data-s=lo]').classList.toggle('an',!!d.lo);$('[data-s=br]').classList.toggle('an',!!d.br);$('[data-s=hut]').classList.toggle('an',d.hut==='Hut');$('[data-s=muetze]').classList.toggle('an',d.hut==='Mütze')};mal();
+ $$('[data-w]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.w.split(',');W2[i][1][j][1]();Ton.fx('klick');mal()});
+ $$('[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(s==='hl')d.hl=d.hl==='lang'?'kurz':'lang';if(s==='lo')d.lo=!d.lo;if(s==='br')d.br=d.br?0:1;if(s==='hut')d.hut=d.hut==='Hut'?0:'Hut';if(s==='muetze')d.hut=d.hut==='Mütze'?0:'Mütze';mal()});
+ $('#ok').onclick=()=>{S.det=d;sauve();Ton.fx('stempel');S.k?buero():kapitelwahl()}}
+function kapitelwahl(){seite(`<div class="blatt breit"><h2>In welchem Kapitel bist du in der Schule?</h2><p>Dieses Kapitel und alle Kapitel davor werden geöffnet.</p><div class="kapw">${KAP.slice(1).map((n,i)=>`<button data-k="${i+1}"><b>${i+1}</b><span>${n}</span></button>`).join('')}</div></div>`,{titel:'Dein Kapitel',zur:S.k?buero:null});$$('[data-k]').forEach(b=>b.onclick=()=>{const erst=!S.k;S.k=Math.max(S.k,+b.dataset.k);sauve();Ton.fx('klick');erst?intro():pinnwand()})}
+function dialog(saetze,wer,bild2,weiter,opt){let i=0;const mal=()=>{$('.blase p').innerHTML=saetze[i];$('.blase .vorl').dataset.vor=saetze[i].replace(/<[^>]+>/g,'');$('#weiter').textContent=i<saetze.length-1?'Weiter':opt.knopf||'Los geht’s'};seite(`<div class="szene2"><svg class="hg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${opt.hg||BUERO()}</svg><div class="redner">${bild2}</div><div class="blase"><h3>${wer}</h3><p aria-live="polite"></p><div class="reihe ende">${vorl('')}<button class="knopf" id="weiter"></button></div></div></div>`,opt);mal();$('#weiter').onclick=()=>{still();Ton.fx('klick');if(++i<saetze.length)mal();else weiter()}}
+const voll=p=>`<svg viewBox="-80 -250 160 262" aria-hidden="true">${figur(p)}</svg>`;
+function intro(){dialog(['Herzlich willkommen! Ich bin Frau Dachs, die Chefin der Detektei.','Und das ist Krümel, unser Spürhund. Er hilft dir, wenn du nicht weiterweißt.','In der Stadt verschwinden seltsame Dinge. Kleine Fälle lösen wir schnell.','Aber jemand stiehlt alles, was golden glänzt. Die Leute nennen diese Person „das Phantom“!','Das Phantom lässt immer einen Brief mit einem Buchstaben zurück. Sammle alle acht Buchstaben!'],'Frau Dachs',tier(DACHS,260),buero,{titel:'Detektei Dachs',knopf:'An die Arbeit!'})}
+// ---------- Büro ----------
+const LADEN=[['Blume',20,1120,470,1],['Lampe',30,1290,455,1.2],['Teddy',30,300,760,1.1],['Telefon',40,1400,470,.9],['Luftballon',20,1490,250,1.3],['Fisch',50,160,470,1.1],['Gitarre',60,500,745,1.5],['Regenschirm',30,70,760,1.5],['Katze',80,1210,800,1.2],['Fahrrad',100,210,900,1.9],['Roboter',120,1480,810,1.5],['Krone',200,760,40,.9]];
+function buero(){const offen=Object.keys(S.b).length,g=geloest(S),stufe=g>=24?'Legende':g>=16?'Meisterspur':g>=9?'Fuchs':g>=3?'Adlerauge':'Spürnase';
+ const sz=BUERO(R(60,500,420,26,4,'#b9783f')+R(1080,500,460,26,4,'#b9783f')+R(1100,526,30,170,3,HOLZ2)+R(1490,526,30,170,3,HOLZ2)+R(80,526,30,170,3,HOLZ2)+R(430,526,30,170,3,HOLZ2)+G(R(-10,-10,360,300,6,'#6d3f28')+R(8,8,324,264,2,'#c99a5b')+PHANTOM.split('').map((c,i)=>{const x=46+(i%4)*82,y=70+(i>>2)*128;return S.b.includes(i+1)?G(R(-32,-46,64,88,3,PAPIER)+T(0,18,46,c,ROT)+E(0,-40,7,7,ROT),`translate(${x} ${y}) rotate(${i%2?4:-4})`):G(R(-32,-46,64,88,3,'#a87c42')+T(0,16,40,'?','#8a6232'),`translate(${x} ${y})`)}).join(''),'translate(90 110)')+G(R(0,0,360,18,4,HOLZ)+R(0,150,360,18,4,HOLZ)+GOLD.slice(1).map((w,i)=>S.b.includes(i+1)&&S.fin?G(O[w](),`translate(${50+(i%4)*86} ${(i>>2)*150-38}) scale(.72)`):G(R(-26,0,52,10,3,'#8f5729'),`translate(${50+(i%4)*86} ${(i>>2)*150-10})`)).join(''),'translate(1130 190)')
+  +LADEN.filter(l=>S.sachen.includes(l[0])).map(l=>G(O[l[0]](),`translate(${l[2]} ${l[3]}) scale(${l[4]})`)).join('')+G(DACHS(),'translate(800 660) scale(2.3)')+G(DACKEL(),'translate(1010 810) scale(1.5)')+G(figur({...S.det,g:1}),'translate(620 900) scale(1.25)')+(S.fin?G(ELSTER(),'translate(1330 760) scale(1.5)'):''));
+ const schw=schwach();
+ seite(`<div class="buero"><div class="raum"><svg viewBox="0 0 1600 1000" role="img" aria-label="Das Büro der Detektei Dachs">${sz}</svg></div><p class="stufe"><b>Stufe: ${stufe}</b> ${g} von 24 Fällen gelöst, ${offen} von 8 Buchstaben gefunden</p><nav>${S.lauf?`<button class="knopf rot" id="weiterl">Weiter ermitteln: ${FAELLE[S.lauf.k][S.lauf.n].t}</button>`:''}${(S.b.length===8||PLATZ==="p")&&!S.fin?'<button class="knopf rot" id="fin">Das Phantom stellen!</button>':''}<button class="knopf" id="pinn">Fälle lösen</button><button class="knopf hell" id="train">Training</button><button class="knopf hell" id="buch">Handbuch</button><button class="knopf hell" id="lad">Einrichten</button><button class="knopf hell" id="aus">Ausweis</button>${S.fin?'<button class="knopf hell" id="urk">Urkunde</button>':''}</nav>${schw?`<p class="tipp">${tier(DACHS,54)}<span>Mein Tipp: Übe noch einmal <b>${RG[schw][0]}</b>. <button class="link" id="sch">Jetzt üben</button></span></p>`:''}</div>`,{titel:'Detektei Dachs',zur:PLATZ0?null:start});
+ const g2=(i,f)=>{const b=$('#'+i);if(b)b.onclick=()=>{Ton.fx('klick');f()}};g2('weiterl',fall);g2('fin',finale);g2('pinn',pinnwand);g2('train',()=>training());g2('buch',()=>handbuch());g2('lad',laden);g2('aus',ausweis);g2('urk',urkunde);g2('sch',()=>uebe(S.k,[schw],RG[schw][0]))}
+function schwach(){const l=Object.entries(S.r).filter(([r,[a,b]])=>RG[r]&&!['lesen','hoeren'].includes(r)&&a+b>=3&&b/(a+b)>.34).sort((x,y)=>y[1][1]/(y[1][0]+y[1][1])-x[1][1]/(x[1][0]+x[1][1]));return l[0]&&l[0][0]}
+function laden(){seite(`<div class="blatt breit"><h2>Richte dein Büro ein</h2><p>Für jeden gelösten Fall bekommst du Taler.</p><div class="ladenl">${LADEN.map(l=>{const h=S.sachen.includes(l[0]);return`<button data-w="${l[0]}" ${h?'disabled':''}>${bild(l[0],84)}<b>${nom(l[0])}</b><small>${h?'im Büro':l[1]+' Taler'}</small></button>`}).join('')}</div></div>`,{titel:'Einrichten',zur:buero});$$('[data-w]').forEach(b=>b.onclick=()=>{const l=LADEN.find(x=>x[0]===b.dataset.w);if(S.t<l[1])return zettel(`Dir fehlen noch ${l[1]-S.t} Taler.`);S.t-=l[1];S.sachen.push(l[0]);sauve();Ton.fx('sieg');laden();zettel(`${gr(nom(l[0]))} steht jetzt im Büro!`,'gut')})}
+function handbuch(kk){const k=kk||S.k||1;seite(`<div class="blatt breit"><h2>Detektivhandbuch</h2><div class="reiter" role="group" aria-label="Kapitel">${KAP.slice(1).map((_,i)=>`<button class="${i+1===k?'an':''}" data-k="${i+1}">${i+1}</button>`).join('')}</div><h3>Kapitel ${k}: ${KAP[k]}</h3>${Object.entries(KR[k]).map(([c,l])=>`<h4>${c}</h4><div class="merke">${l.map(r=>merkk(r)).join('')}</div>`).join('')}<h4>Wörter</h4><div class="woerter">${NK(k).filter(n=>O[n.w]).map(n=>`<button data-vor="${nom(n.w)}${n.pl&&!n.mz?', die '+n.pl:''}" class="a${n.a}">${bild(n.w,64)}<b>${nom(n.w)}</b><small>${n.mz?'Mehrzahl':n.pl?'die '+n.pl:''}</small></button>`).join('')}</div></div>`,{titel:'Handbuch',zur:buero});$$('.reiter button').forEach(b=>b.onclick=()=>handbuch(+b.dataset.k))}
+// ---------- Training ----------
+function training(kk){const k=kk||S.k;seite(`<div class="blatt breit"><h2>Training</h2><p>Was möchtest du üben?</p><div class="reiter" role="group" aria-label="Kapitel">${KAP.slice(1).map((_,i)=>`<button class="${i+1===k?'an':''}" data-k="${i+1}" ${i+1>S.k&&!S.alles?'disabled':''}>${i+1}</button>`).join('')}</div><h3>Kapitel ${k}: ${KAP[k]}</h3><div class="trainl">${Object.entries(KR[k]).map(([c,l])=>`<section><h4>${c}</h4><button class="knopf" data-c="${c}">Alles gemischt</button>${l.map(r=>`<button class="regel" data-r="${r}">${RG[r][0]}<span class="balken"><i style="width:${S.r[r]?Math.round(100*S.r[r][0]/(S.r[r][0]+S.r[r][1])):0}%"></i></span></button>`).join('')}</section>`).join('')}</div></div>`,{titel:'Training',zur:buero});
+ $$('.reiter button').forEach(b=>b.onclick=()=>training(+b.dataset.k));$$('[data-c]').forEach(b=>b.onclick=()=>uebe(k,KR[k][b.dataset.c],b.dataset.c));$$('[data-r]').forEach(b=>b.onclick=()=>uebe(k,[b.dataset.r],RG[b.dataset.r][0]))}
+function uebe(k,regeln,titel){if(!regelnVon(k).includes(regeln[0]))for(let j=k;j>0;j--)if(regelnVon(j).includes(regeln[0])){k=j;break}let n=0,ok=0;const N=8;const los=()=>{if(n>=N){const t=ok*2;S.t+=t;sauve();Ton.fx('sieg');seite(`<div class="blatt mitte"><h2>Training beendet</h2>${tier(DACHS,150)}<p class="gross">${ok} von ${N} beim ersten Versuch richtig</p><p>Du bekommst ${t} Taler.</p><p class="reihe mitte"><button class="knopf" id="no">Noch einmal</button><button class="knopf hell" id="zu">Zum Büro</button></p></div>`,{titel,zur:()=>training(k)});$('#no').onclick=()=>uebe(k,regeln,titel);$('#zu').onclick=buero;return}
+ seite(`<div class="blatt aufg"><p class="fort">${punkte(n,N)}</p><div class="a"></div></div>`,{titel,zur:()=>training(k),klasse:'hell'});zeigeAufgabe(aufgabe(regeln[n%regeln.length],k),$('.a'),g=>{n++;if(g)ok++;los()})};regeln=misch(regeln);los()}
+const punkte=(n,N)=>Array.from({length:N},(_,i)=>`<i class="${i<n?'an':i===n?'jetzt':''}"></i>`).join('')+`<span class="nurvor">Aufgabe ${n+1} von ${N}</span>`;
+// ---------- Pinnwand mit allen Orten ----------
+const offenK=k=>S.alles||k<=S.k,offenF=(k,n)=>S.alles||(offenK(k)&&(n===0||S.f[k+'.'+(n-1)]));
+function pinnwand(){seite(`<div class="pinn"><svg class="faden" aria-hidden="true"></svg>${KAP.slice(1).map((n,i)=>{const k=i+1,o=offenK(k);return`<button class="foto ${o?'':'zu'}" data-k="${k}" style="--d:${[-3,2,-1.5,3,2.5,-2,3,-2.500][i]}deg"><svg viewBox="0 0 1600 1000" aria-hidden="true">${o?SZ[k].bg():R(0,0,1600,1000,0,'#8c7a58')+T(800,640,420,'?','#a8946c')}</svg><b>${k}. ${n}</b><small>${o?[0,1,2].map(j=>S.f[k+'.'+j]?`<i class="an"></i>`:'<i></i>').join('')+(S.b.includes(k)?`<em>${PHANTOM[i]}</em>`:''):'noch geschlossen'}</small></button>`}).join('')}</div><p class="mitte"><button class="knopf hell" id="kw">Ich bin schon in einem anderen Kapitel</button></p>`,{titel:'<span id="halt">Fälle der Stadt</span>',zur:buero,klasse:'kork'});
+ halte($('#halt'),()=>{S.alles=S.alles?0:1;sauve();Ton.fx('sieg');pinnwand();zettel(S.alles?'Lehrermodus: Alles ist offen.':'Lehrermodus aus.','gut')});$('#kw').onclick=kapitelwahl;
+ $$('.foto').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;Ton.fx('klick');offenK(k)?akten(k):zettel('Löse zuerst die Fälle in Kapitel '+S.k+'.')});faden();}
+function faden(){const s=$('.faden');if(!s)return;const r=s.getBoundingClientRect(),p=$$('.foto').map(f=>{const q=f.getBoundingClientRect();return[q.x+q.width/2-r.x,q.y+9-r.y]});s.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);s.innerHTML=p.slice(1).map((q,i)=>{const a=p[i];return L(`M${a[0]} ${a[1]}Q${(a[0]+q[0])/2} ${(a[1]+q[1])/2+26} ${q[0]} ${q[1]}`,ROT,3)}).join('')}
+addEventListener('resize',faden);
+function akten(k){seite(`<div class="akte"><div class="deckel"><p>Akte ${k}</p><h2>${KAP[k]}</h2></div><div class="faelle">${FAELLE[k].map((f,n)=>{const o=offenF(k,n),st=S.f[k+'.'+n];return`<button data-n="${n}" class="${o?'':'zu'} ${n===2?'gold':''}"><span class="obj2">${o?bild(f.was,92):ic('zu',52)}</span><span><small>Fall ${n+1}${n===2?', das Phantom':''}</small><b>${f.t}</b>${st?sterne(st):o?'<small class="offen">offen</small>':'<small>Löse zuerst den Fall davor.</small>'}</span></button>`}).join('')}</div></div>`,{titel:'Kapitel '+k,zur:pinnwand,k});$$('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!offenF(k,n))return zettel('Löse zuerst den Fall davor.');Ton.fx('klick');neuerFall(k,n)})}
+// ---------- Ein Fall ----------
+const ABLAUF=[['auftrag','tatort','z0','z1','z2','reihe','ende'],['auftrag','tatort','z0','z1','lesen','reihe','ende'],['auftrag','tatort','z0','z1','tel','tresor','reihe','ende']];
+function neuerFall(k,n){const f=FAELLE[k][n],v=verdacht(k,Math.min(8,4+(k>>1)+n),3,[f.wer]);const frei=NAMEN.filter(x=>x!==f.wer&&!v.alle.some(p=>p.name===x)),pal={hf:Object.keys(HAAR),tc:['rot','blau','grün','lila','orange'],ho:['blau','schwarz']};const mk=x=>{const p=person(x,pal);p.g=1;return p};const erst=f.wer.split(' ')[0],kl=mk(f.wer);const frau=/^(Frau|Oma|Gräfin|Schwester|Doktor)$/.test(erst)||FRAUEN.has(f.wer);kl.hl=frau?'lang':'kurz';if(frau)kl.bart=0;else if(/^(Herr|Opa|Trainer)$/.test(erst))kl.bart=1;if(/^(Oma|Opa|Gräfin)$/.test(erst))kl.hf='grau';kl.hut=0;
+ S.lauf={k,n,i:0,v,kl,zg:misch(frei).slice(0,3).map(mk),h:[],e:0,weg:[],auf:null,fund:null};sauve();fall()}
+function fall(){const F=S.lauf;if(!F)return buero();const ph=ABLAUF[F.n][F.i];sauve();if(ph==='auftrag')auftrag(F);else if(ph==='tatort')tatort(F);else if(ph[0]==='z')zeuge(F,+ph[1]);else if(ph==='lesen')leseteil(F);else if(ph==='tel')telefon(F);else if(ph==='tresor')tresor(F);else if(ph==='reihe')reihe(F);else ende(F)}
+const naechste=()=>{const F=S.lauf;F.i++;F.auf=null;F.an=0;fall()};
+const titelF=F=>FAELLE[F.k][F.n].t,raus=()=>{sauve();buero()};
+const notiz=F=>`<aside class="notiz"><h3>Notizbuch</h3><ol>${[0,1,2].map(i=>F.h[i]!==undefined?`<li>${F.v.h[i].t}</li>`:'<li class="leer">…</li>').join('')}</ol></aside>`;
+function auftrag(F){const f=FAELLE[F.k][F.n];dialog(f.d,f.wer,F.k===8&&F.n===2?voll(F.kl):voll(F.kl),naechste,{titel:f.t,zur:raus,k:F.k,musik:F.n===2?'nacht':'verhoer',hg:SZ[F.k].bg()+(F.n===2?R(0,0,1600,1000,0,'#0d1c33','opacity=".55"'):''),knopf:'Zum Tatort'})}
+function hinweisDazu(F,wer,weiter){const i=F.h.length;F.h.push(i);sauve();Ton.fx('fund');const t=F.v.h[i].t,d=fenster2(`<div class="neuh"><p>${wer}</p><h2>${t}</h2>${vorl(t)}</div><p class="mitte"><button class="knopf" data-zu>In das Notizbuch</button></p>`,{zu:false});const z=d.zu;d.zu=()=>{z();weiter()}}
+// Tatort: Gegenstände suchen
+function tatort(F){const k=F.k,z=SZ[k],nacht=F.n===2;if(!F.fund){const w=misch(z.kl).slice(0,z.pl.length),sl=misch(z.pl.map((_,i)=>i)),dd=w.map((x,i)=>[x,sl[i]]);let zl;
+  const ein=dd.filter(([x,s])=>!z.pl[s][4]);if(F.n===0)zl=misch(dd).slice(0,6).map(([x,s])=>[x,s,0]);else if(F.n===1)zl=misch(ein).slice(0,6).map(([x,s],i)=>[x,s,i%3===2?0:1]);else{const r=misch(dd.filter(([x])=>RAETSEL[x])).slice(0,4);zl=misch([...r.map(([x,s])=>[x,s,2]),...misch(dd.filter(d=>!r.includes(d))).slice(0,6-r.length).map(([x,s])=>[x,s,0])])}F.fund={dd,zl,i:0}}
+ const fu=F.fund,ziel=()=>fu.zl[fu.i];
+ seite(`<div class="tatort"><div class="such"><p class="frage" aria-live="polite"></p>${vorl('')}<button class="rund hund" id="hilf" aria-label="Krümel um Hilfe bitten">${tier(DACKEL,46)}</button></div><div class="rahmen"><svg class="sz ${nacht?'nacht':''}" viewBox="0 0 1600 1000" role="img" aria-label="Der Tatort: ${z.n}">${z.bg()}<g class="sachen"></g>${nacht?`<defs><radialGradient id="lg"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="lm"><rect width="1600" height="1000" fill="#fff"/><circle class="licht" cx="800" cy="500" r="250" fill="url(#lg)"/></mask></defs><rect width="1600" height="1000" fill="#050d1a" opacity=".93" mask="url(#lm)" pointer-events="none"/>`:''}<g class="zeig2"></g></svg></div><div class="beutel"></div></div>`,{titel:titelF(F),zur:raus,k,musik:nacht?'nacht':'tat',klasse:'dunkel'});
+ const svg=$('.sz'),li=$('.licht');
+ const mal=()=>{const t=ziel();$('.sachen').innerHTML=fu.dd.filter((_,i)=>!fu.zl.slice(0,fu.i).some(q=>q[0]===fu.dd[i][0])).map(([w,s])=>{const p=z.pl[s];return G(O[w](),`translate(${p[0]} ${p[1]}) scale(${p[2]})`)}).join('');$('.beutel').innerHTML=`<b>Beweise</b>`+fu.zl.map((q,i)=>i<fu.i?`<span class="a${NOM[q[0]].a}">${bild(q[0],46)}<small>${nom(q[0])}</small></span>`:'<span class="leer"></span>').join('');if(!t)return;const fr=t[2]===1?`Was ist <b>${z.pl[t[1]][3]}</b>?`:t[2]===2?RAETSEL[t[0]]:`Suche ${NOM[t[0]].mz?'':''}<b>${akk(t[0])}</b>.`;$('.frage').innerHTML=fr;$('.such .vorl').dataset.vor=fr.replace(/<[^>]+>/g,'')};mal();
+ const ort=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.x)*1600/r.width,(e.clientY-r.y)*1000/r.height]};
+ if(nacht){const bew=e=>{const[x,y]=ort(e);li.setAttribute('cx',x);li.setAttribute('cy',y)};svg.onpointermove=bew;svg.onpointerdown=bew}
+ let falsch=0;$('#hilf').onclick=()=>{const t=ziel();if(!t)return;const p=z.pl[t[1]];if(falsch<3&&t[2]!==1){falsch=3;zettel(`Wuff! Ich rieche etwas ${p[3]}.`,'hund')}else{$('.zeig2').innerHTML=`<circle class="puls" cx="${p[0]}" cy="${p[1]}" r="80"/>`;zettel(`Wuff! Hier: ${nom(t[0])}!`,'hund');if(nacht){li.setAttribute('cx',p[0]);li.setAttribute('cy',p[1])}setTimeout(()=>{const q=$('.zeig2');if(q)q.innerHTML=''},2200)}};
+ svg.onclick=e=>{const t=ziel();if(!t)return;const[x,y]=ort(e);const da=fu.dd.filter(([w])=>!fu.zl.slice(0,fu.i).some(q=>q[0]===w)).map(([w,s])=>[w,s,Math.hypot(z.pl[s][0]-x,z.pl[s][1]-y)]).filter(q=>q[2]<80).sort((a,b)=>a[2]-b[2]);const g=da.find(q=>q[0]===t[0]&&q[2]<66)||da[0];
+  if(!g){const d=e.target.closest('.ding');if(d){const w=d.dataset.w;zettel(NOM[w]?`Das ist ${NOM[w].a==='der'?'der':NOM[w].a} ${w}.`:w)}return}
+  if(g[0]===t[0]){werte('wort',falsch===0,k);falsch=0;fu.i++;Ton.fx('fund');zettel(`${gr(nom(t[0]))}!`,'gut');mal();sauve();if(fu.i===fu.zl.length)setTimeout(()=>{if(!$('.tatort'))return;const d=fenster2(`<div class="neuh">${tier(DACKEL,120)}<h2>Alle Beweise gefunden!</h2><p>Jetzt befragen wir die Zeugen.</p></div><p class="mitte"><button class="knopf" data-zu>Weiter</button></p>`,{zu:false});const zz=d.zu;d.zu=()=>{zz();naechste()}},700)}
+  else{falsch++;if(falsch===1)F.e+=.34;Ton.fx('schlecht');const n=NOM[g[0]];zettel(`Das ${n.mz?'sind':'ist'} ${nom(g[0])}.`,'schlecht');if(falsch===3)setTimeout(()=>$('#hilf')?.click(),900)}}}
+// Zeuge: Aufgaben, dann ein Hinweis
+const PLAUDER=['Guten Tag! Ich habe etwas gesehen. Hilfst du mir zuerst?','Hm, lass mich überlegen …','Ah, langsam erinnere ich mich!','Gleich fällt es mir ein!','Noch eine Frage, dann weiß ich es wieder.'];
+function zeuge(F,i){const N=F.k<=3?3:4;if(!F.auf){F.auf=paket(F.k,N,S.r);F.an=0}const p=F.zg[i];
+ const los=()=>{if(F.an>=F.auf.length)return hinweisDazu(F,`${p.name} erinnert sich:`,naechste);sauve();
+  seite(`<div class="verhoer"><svg class="hg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SZ[F.k].bg()}</svg><div class="zlinks"><div class="zfig">${voll(p)}</div><div class="bl2"><b>${p.name}</b> ${PLAUDER[Math.min(F.an,F.auf.length===3&&F.an===2?4:F.an)]}</div>${notiz(F)}</div><div class="blatt aufg"><p class="fort">${punkte(F.an,F.auf.length)}</p><div class="a"></div></div></div>`,{titel:titelF(F),zur:raus,k:F.k,musik:'verhoer'});
+  zeigeAufgabe(F.auf[F.an],$('.a'),(g,fe)=>{F.e+=Math.min(fe,2);F.an++;los()})};los()}
+// Lesetext mit Fragen und Beweisstelle
+function fragenTeil(F,liste,regel,bauen,fertig){F.an=F.an||0;const los=()=>{if(F.an>=liste.length)return fertig();sauve();const q=liste[F.an];bauen();const bw=regel==='lesen'?q[q.length-1]:null,op=q.slice(1,regel==='lesen'?-1:undefined);let fe=0;
+  $('.a').innerHTML=`<p class="satz">${q[0]} ${vorl(q[0])}</p><div class="wahl lang">${(op.length===2&&/richtig|falsch/.test(op[0])?['richtig','falsch']:misch(op)).map(x=>`<button>${x}</button>`).join('')}</div><div class="rueck" aria-live="polite"></div>`;
+  let aus=false;$$('.wahl button').forEach(b=>b.onclick=()=>{if(aus)return;const r=$('.rueck');if(b.textContent===op[0]){aus=true;b.classList.add('ja');Ton.fx('gut');werte(regel,fe===0,F.k);if(bw!==null)$$('.lt span').forEach((s,i)=>s.classList.toggle('mark',i===bw));r.className='rueck gut';r.innerHTML=`<b>${fe?'Jetzt stimmt es!':rnd(LOB)}</b><button class="knopf weiter">Weiter</button>`;$('.weiter').onclick=()=>{F.an++;F.e+=Math.min(fe,2);los()};$('.weiter').focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}else{fe++;b.classList.add('nein');b.disabled=true;Ton.fx('schlecht');r.className='rueck schlecht';if(bw!==null){$$('.lt span').forEach((s,i)=>s.classList.toggle('mark',i===bw));r.innerHTML='<b>Noch nicht.</b><p>Lies die markierte Stelle im Text noch einmal. Dort steht der Beweis.</p>';$('.lt .mark').scrollIntoView({block:'nearest',behavior:'smooth'})}else r.innerHTML='<b>Noch nicht.</b><p>Hör das Gespräch noch einmal an.</p>'}})};los()}
+function leseteil(F){const t=LESE[F.k];fragenTeil(F,t.q,'lesen',()=>seite(`<div class="lesen"><article class="lt"><h2>${t.t}</h2><p>${t.x.map(s=>`<span>${s}</span>`).join(' ')}</p></article><div class="blatt aufg"><p class="fort">${punkte(F.an,t.q.length)}</p><div class="a"></div></div></div>`,{titel:'Ein Schriftstück als Beweis',zur:raus,k:F.k,musik:'verhoer',klasse:'hell'}),()=>hinweisDazu(F,'Auf der Rückseite steht noch ein Satz:',naechste))}
+function telefon(F){const t=TEL[F.k];let gez=false;fragenTeil(F,t.q,'hoeren',()=>{seite(`<div class="lesen"><div class="tele"><h2>${t.wer}</h2><div class="apparat">${bild('Telefon',170)}</div><p class="reihe mitte"><button class="knopf" id="hoer">Anhören</button><button class="knopf hell" id="text">Text zeigen</button></p><p class="ltx" ${gez?'':'hidden'}>${t.x.join(' ')}</p><p class="hin" ${gez?'hidden':''}>Hör gut zu. Du darfst das Gespräch mehrmals hören.</p></div><div class="blatt aufg"><p class="fort">${punkte(F.an,t.q.length)}</p><div class="a"></div></div></div>`,{titel:'Das Telefon klingelt',zur:raus,k:F.k,musik:'nacht',klasse:'dunkel'});
+  $('#hoer').onclick=()=>{const a=$('.apparat');a.classList.add('klingelt');const zeig=()=>{$('.ltx').hidden=false;$('.hin').hidden=true;gez=true};if(!window.speechSynthesis)return zeig();sprich(t.x.join(' '),ok=>{a.classList.remove('klingelt');if(!ok&&$('.ltx')&&!stimme()){zeig();zettel('Dieses Gerät hat keine deutsche Stimme. Lies den Text.')}},.82)};$('#text').onclick=()=>{gez=true;$('.ltx').hidden=false;$('.hin').hidden=true}},()=>hinweisDazu(F,'Die Stimme am Telefon sagt noch:',naechste))}
+function tresor(F){const c=CODE[F.k];if(!F.cod){const b=[];for(const x of c){const l=Object.keys(O).filter(w=>w[0]===x&&NOM[w]&&!b.includes(w)&&!/^(Sch|St|Sp|Pf)/.test(w)),e=l.filter(w=>NOM[w].k<=F.k);b.push(rnd(e.length?e:l))}F.cod=b}
+ seite(`<div class="tres"><div class="safe"><svg viewBox="0 0 400 400" aria-hidden="true">${R(10,10,380,360,16,'#3c4a52')+R(34,34,332,312,8,'#556872')+R(50,370,50,24,4,'#2a343a')+R(300,370,50,24,4,'#2a343a')+E(200,170,86,86,'#2a343a')+E(200,170,66,66,'#9fb0b6')+L('M200 170L200 112M200 170L150 200M200 170L250 200','#2a343a',14)+E(200,170,18,18,GELB)+R(150,290,100,30,5,GELB)+T(200,313,20,'TRESOR','#3c4a52')}</svg></div><div class="blatt aufg"><p class="auf">Der Code ist ein Wort. Nimm von jedem Bild den <b>ersten Buchstaben</b>.</p><div class="a"></div></div></div>`,{titel:'Der Tresor',zur:raus,k:F.k,musik:'nacht',klasse:'dunkel'});
+ zeigeAufgabe({t:'tipp',r:'wort',kap:F.k,a:c,f:'Tippe auf die Buchstaben. Tippe auf ein Bild, wenn du das Wort nicht kennst.',html:`<div class="codeb">${F.cod.map(w=>`<button data-wort="${w}" aria-label="Bild ${nom(w)}">${bild(w,76)}<small></small></button>`).join('')}</div>`,extra:0},$('.a'),(g,fe)=>{F.e+=Math.min(fe,2);brief(F)});$$('.teile.bu button').length;
+ $$('[data-wort]').forEach(b=>b.onclick=()=>{const w=b.dataset.wort;$('small',b).textContent=w;sprich(nom(w))})}
+const BRIEF=[null,'Die Glocke klingt so schön, und sie glänzt noch schöner. Jetzt gehört sie mir!','Happy Birthday! Für mich gibt es leider nie eine Kerze. Darum habe ich diese genommen.','Ein König braucht eine Krone. Aber ich brauche etwas, das funkelt!','Ich habe den Schlüssel der Stadt. Nur eine Tür zu Freunden öffnet er nicht.','Der Löffel spiegelt mein Gesicht. So bin ich beim Essen nicht ganz allein.','Ihr sitzt zusammen am Feuer und singt. Ich sitze oben im Baum und höre zu.','Alle jubeln für die Mannschaft. Wer jubelt für mich?','Tick, tack! Meine Zeit läuft ab. Findet ihr meinen Namen?'];
+function brief(F){const k=F.k;Ton.fx('krah');const d=fenster2(`<div class="phbrief"><div class="feder">${bild('Feder',110)}</div><p>Ihr kommt zu spät!</p><p>${BRIEF[k]}</p><p class="unt">Das Phantom</p><div class="bst">${PHANTOM[k-1]}</div><p class="klein">Buchstabe Nummer ${k}</p></div><p class="mitte">${vorl(BRIEF[k])} <button class="knopf" data-zu>Den Buchstaben mitnehmen</button></p>`,{zu:false});const z=d.zu;d.zu=()=>{z();naechste()}}
+// ---------- Gegenüberstellung ----------
+function reihe(F){const al=F.v.alle,n=al.length,bo=900,br=1520/n,sk=Math.min(3.2,br/92);let wahl=null;const bot=930,ob=Math.max(0,Math.round(bot-180*1.233*sk-sk*34)),my=bot-sk*100,mx=Math.min(80,br*.36);
+ seite(`<div class="reihe2"><div class="rahmen"><svg class="sz" style="--v:${(1600/(1000-ob)).toFixed(3)}" viewBox="0 ${ob} 1600 ${1000-ob}" role="group" aria-label="Gegenüberstellung mit ${n} Verdächtigen">${R(0,0,1600,1000,0,'#e9dfc4')}${[120,140,160,180].map(c=>{const y=bot-c*1.233*sk;return L(`M0 ${y}H1600`,'#b9a67e',4)+T(50,y-10,34,c,'#8a7448')}).join('')}${R(0,bot-6,1600,80,0,'#8a7448')}${al.map((p,i)=>`<g class="vd" data-i="${i}" tabindex="0" role="button" aria-label="${p.name}"><rect x="${i*br+84}" y="120" width="${br-8}" height="860" fill="transparent"/><g class="innen">${G(figur(p),`translate(${i*br+80+br/2} ${bot}) scale(${sk})`)}</g><g class="schild">${R(i*br+80+br/2-76,bot+8,152,50,6,PAPIER)+T(i*br+80+br/2,bot+44,30,p.name,NACHT)}</g><g class="x">${L(`M${i*br+80+br/2-mx} ${my-mx*1.7}L${i*br+80+br/2+mx} ${my+mx*1.7}M${i*br+80+br/2+mx} ${my-mx*1.7}L${i*br+80+br/2-mx} ${my+mx*1.7}`,ROT,16)}</g></g>`).join('')}</svg></div><div class="unten">${notiz(F)}<div class="blatt ent" aria-live="polite"></div></div></div>`,{titel:'Wer war es?',zur:raus,k:F.k,musik:'verhoer',klasse:'dunkel'});
+ const mal=()=>{$$('.vd').forEach((g,i)=>{g.classList.toggle('weg',F.weg.includes(i));g.classList.toggle('an',wahl===i)});const e=$('.ent');if(wahl===null){e.innerHTML='<p>Lies die drei Hinweise. Tippe auf eine Person.</p>';return}const p=al[wahl],w=F.weg.includes(wahl);e.innerHTML=`<h3>${p.name}</h3><p class="reihe"><button class="knopf hell" id="weg">${w?'Doch verdächtig':'Ausschließen'}</button><button class="knopf rot" id="ver" ${w?'disabled':''}>Das war ${p.name}!</button></p>`;$('#weg').onclick=()=>{w?F.weg=F.weg.filter(x=>x!==wahl):F.weg.push(wahl);Ton.fx('klick');wahl=null;sauve();mal()};$('#ver').onclick=()=>{if(p.name===F.v.t){Ton.fx('stempel');werte('lesen',true,F.k);naechste()}else{F.e+=1.5;const i=wahl,h=F.v.h.find(h=>!passt(p,h.s));F.weg.push(i);wahl=null;sauve();mal();Ton.fx('schlecht');werte('lesen',false,F.k);fenster2(`<div class="neuh">${portrait(p,110)}<h2>${p.name} war es nicht!</h2><p>Der Hinweis sagt:</p><p class="satz">${h.t}</p><p>Schau genau: Das passt nicht zu ${p.name}.</p></div>`)}}};
+ const tap=g=>{wahl=+g.dataset.i;Ton.fx('klick');mal()};$$('.vd').forEach(g=>{g.onclick=()=>tap(g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(g)}}});mal()}
+function ende(F){const f=FAELLE[F.k][F.n],t=F.v.alle.find(p=>p.name===F.v.t),st=F.e<=2?3:F.e<=6?2:1,key=F.k+'.'+F.n,alt=S.f[key]||0,neuB=F.n===2&&!S.b.includes(F.k);
+ dialog([f.e],t.name,voll(t),()=>{const ta=st*10+(alt?0:10);S.f[key]=Math.max(alt,st);S.t+=ta;if(neuB)S.b.push(F.k);const naechstes=F.n===2&&F.k===S.k&&S.k<8;if(naechstes)S.k++;S.lauf=null;sauve();meldeFall(F.k,F.n,st);Ton.fx('sieg');
+  seite(`<div class="blatt mitte geloest"><p class="stempel gr">Fall gelöst</p><h2>${f.t}</h2>${sterne(st)}<p>Du bekommst <b>${ta} Taler</b>.</p>${neuB?`<p>Der Buchstabe <b class="bu2">${PHANTOM[F.k-1]}</b> hängt jetzt im Büro an der Tafel.</p>`:''}${naechstes?`<p><b>Kapitel ${S.k}, „${KAP[S.k]}“, ist jetzt offen!</b></p>`:''}<p class="reihe mitte">${S.b.length===8&&!S.fin?'<button class="knopf rot" id="fi">Das Phantom stellen!</button>':F.n<2?'<button class="knopf" id="nx">Nächster Fall</button>':''}<button class="knopf hell" id="bu">Zum Büro</button></p></div>`,{titel:'Gut gemacht!',musik:'ende',k:F.k});
+  $('#bu').onclick=buero;if($('#fi'))$('#fi').onclick=finale;if($('#nx'))$('#nx').onclick=()=>akten(F.k)},{titel:f.t,zur:raus,k:F.k,hg:SZ[F.k].bg(),musik:'ende',knopf:'Akte schließen'})}
+// ---------- Finale ----------
+const TURM=(gold)=>STADT().replace(/<g transform="translate\(430[\s\S]*/,'')+R(420,300,760,700,0,'#51616a')+R(1000,300,180,700,0,'#435159')+Array.from({length:24},(_,i)=>R(440+(i%6)*124,340+(i/6|0)*160,70,26,4,'#5f717b')).join('')+Array.from({length:6},(_,i)=>R(400+i*140,230,90,90,0,'#51616a')).join('')+R(400,300,800,40,0,'#3b4850')+P('M520 300Q800 400 1080 300L1040 220Q800 290 560 220z','#7d5130')+Array.from({length:14},(_,i)=>L(`M${540+i*36} ${240+(i%3)*14}l60 ${20-(i%4)*12}`,'#5b3820',7)).join('')+(gold?GOLD.slice(1).map((w,i)=>G(O[w](),`translate(${570+i*66} ${226-(i%2)*22}) scale(.8)`)).join(''):'');
+function finale(){seite(`<div class="verhoer"><svg class="hg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${TURM(true)}</svg><div class="zlinks"><div class="zfig">${tier(DACHS,230)}</div><div class="bl2"><b>Frau Dachs</b> Wir stehen vor dem alten Turm. Wie heißt das Phantom? Lege die acht Buchstaben richtig!</div></div><div class="blatt aufg"><div class="a"></div></div></div>`,{titel:'Der Name des Phantoms',zur:buero,musik:'nacht'});
+ zeigeAufgabe({t:'tipp',r:'wort',kap:8,a:PHANTOM,f:'Ein Vogel hat ihn im Gesicht. Die Nummern auf den Briefen helfen dir: S ist Nummer 1.',html:`<div class="codeb">${[...PHANTOM].map((c,i)=>`<span><b>${i+1}</b></span>`).join('')}</div>`,extra:0},$('.a'),()=>{Ton.fx('krah');
+  dialog(['Krah! Ihr habt meinen Namen gefunden. Ich bin Frau Schnabel, die Elster.','Ich habe alles gesammelt, was glänzt. Aber alleine macht ein Schatz keinen Spaß.','Ich wollte so gern mit euch feiern, spielen und reisen. Ich habe mich nur nicht getraut zu fragen.','Es tut mir leid. Ihr bekommt alles zurück!'],'Das Phantom',tier(ELSTER,300),()=>{
+   seite(`<div class="verhoer"><svg class="hg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${TURM(true)}</svg><div class="zlinks"><div class="zfig">${tier(ELSTER,250)}</div></div><div class="blatt"><h2>Was sagst du zu Frau Schnabel?</h2><div class="wahl lang"><button>„Danke, dass du die Wahrheit sagst. Komm doch zu uns!“</button><button>„Wir brauchen scharfe Augen. Willst du Detektivin werden?“</button><button>„Nächstes Mal fragst du einfach. Wir laden dich ein!“</button></div></div></div>`,{titel:'Deine Entscheidung',musik:'ende'});
+   $$('.wahl button').forEach(b=>b.onclick=()=>{S.fin=1;S.t+=200;sauve();Ton.fx('sieg');try{window.__melde&&window.__melde({art:'finale'})}catch(e){}dialog(['Wirklich? Ihr seid mir nicht böse? Krah, da kommen mir die Tränen!','Ich bringe alle acht Schätze zurück. Und ab morgen suche ich mit euch nach Spuren.','Aus der Luft sehe ich nämlich alles!'],'Frau Schnabel',tier(ELSTER,300),urkunde,{titel:'Ein neues Mitglied',musik:'ende',hg:TURM(true),knopf:'Zur Urkunde'})})},{titel:'Das Phantom',musik:'nacht',hg:TURM(true)})})}
+function urkunde(){seite(`<div class="urk"><p>Detektei Dachs</p><h2>Urkunde</h2><div class="reihe mitte">${tier(DACHS,110)}${portrait(S.det,130)}${tier(ELSTER,110)}</div><p class="gross">Du hast das Phantom gefunden und ${geloest(S)} von 24 Fällen gelöst.</p><p>${Object.values(S.f).reduce((a,b)=>a+b,0)} von 72 Sternen</p><p class="stempel gr">Legende</p></div><p class="mitte"><button class="knopf" id="bu">Zum Büro</button></p>`,{titel:'Geschafft!',musik:'ende',zur:buero});$('#bu').onclick=buero}
+// ---------- Los ----------
+document.addEventListener('pointerdown',()=>{if(lies('ton',false)&&!Ton.an)Ton.schalte(true)},{once:true});
+if(window.speechSynthesis)speechSynthesis.getVoices();
+start();
+
+</script>
+</body>
+</html>
