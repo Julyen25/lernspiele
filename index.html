@@ -110,7 +110,7 @@ const pris=new Set(),avance=f=>{if(!pris.has(f)){pris.add(f);return fetch(f).the
 setTimeout(async()=>{for(const j of JEUX)await avance(j.f)},600);
 function ouvre(j){ferme();jeu=j;garde();$("#qui2").textContent=moi.a+" "+moi.n;cadre=document.createElement("iframe");cadre.title=j.t;cadre.allow="autoplay; fullscreen";cadre.src=j.f+j.h(moi.id);$("#jeu").append(cadre);montre("jeu");cadre.focus()}
 /* avant de fermer un jeu, il enregistre la partie et prépare ses résultats */
-function ferme(){if(cadre){try{cadre.contentWindow.__bye&&cadre.contentWindow.__bye()}catch(e){}cadre.remove();cadre=null}jeu=null}
+function ferme(){if(cadre){try{cadre.contentWindow.__bye&&cadre.contentWindow.__bye()}catch(e){}cadre.remove();cadre=null;setTimeout(vide,400)}jeu=null}
 $("#jeux").innerHTML=JEUX.map(j=>`<button class="jeu" data-j="${j.k}"><img src="img/${j.k}.jpg" alt=""><b>${j.t}</b><span>${j.d}</span><small lang="fr">${j.r}</small></button>`).join("");
 $("#jeux").onclick=e=>{const b=e.target.closest("[data-j]");if(b)ouvre(JEUX.find(j=>j.k===b.dataset.j))};
 $("#changer").onclick=$("#cretour").onclick=qui;$("#pave").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"x"].map(k=>k===""?"<span></span>":`<button data-k="${k}"${k==="x"?' aria-label="Löschen"':""}>${k==="x"?"⌫":k}</button>`).join("");$("#pave").onclick=e=>{const b=e.target.closest("[data-k]");if(b)chiffre(b.dataset.k)};addEventListener("keydown",e=>{if($("#code").hidden)return;if(/^\d$/.test(e.key))chiffre(e.key);else if(e.key==="Backspace")chiffre("x")});$("#retour").onclick=()=>choix(moi);
@@ -119,6 +119,13 @@ addEventListener("message",e=>{if(cadre&&e.source===cadre.contentWindow&&e.data=
 const TD=NS+"td_0",max=(a,b,n)=>Array.from({length:n},(_,i)=>Math.max(+(a||[])[i]||0,+(b||[])[i]||0));
 $("#preprend").onclick=()=>{try{const d=JSON.parse(atob($("#pcode").value.replace(/\s/g,"").replace(/^TD0\./,"")));if(!Array.isArray(d.pts)||!Array.isArray(d.stars))throw 0;const o=lis(TD,{});d.pts=max(d.pts,o.pts,11);d.stars=max(d.stars,o.stars,33);d.tally={};ecris(TD,d);$("#pcode").value="";$("#pmsg").textContent="C’est fait : ★ "+d.stars.reduce((a,b)=>a+b,0)+", "+d.stars.filter(Boolean).length+" cartes réussies. Ouvre Tower Defense."}catch(e){$("#pmsg").textContent="Ce code ne va pas. Copie-le encore une fois en entier."}};
 $("#pcopie").onclick=async()=>{const s=localStorage.getItem(TD);if(!s){$("#pmsg").textContent="Il n’y a pas encore de partie ici.";return}const c="TD0."+btoa(s);$("#pcode").value=c;try{await navigator.clipboard.writeText(c);$("#pmsg").textContent="Code copié."}catch(e){$("#pcode").select();$("#pmsg").textContent="Copie le code affiché ci-dessus."}};
+/* résultats restés en attente (jeu fermé trop vite, pas d'Internet) : la page des noms les envoie */
+/* résultats : vers la base de la classe (clé « sb- ») ou vers un Google Sheet ; en cas d'échec, le jeu garde la ligne et réessaie */
+window.__envoi=async(k,o)=>{if(k.slice(0,3)!=="sb-")return fetch(`https://script.google.com/macros/s/${k}/exec`,o);const r=await fetch("https://rhssvzhucatauxeezryz.supabase.co/rest/v1/rpc/recevoir",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB","Content-Type":"application/json"},body:JSON.stringify({classe:k,lignes:JSON.parse(o.body).rows})});if(!r.ok)throw Error("envoi "+r.status);return r};
+let part=false;async function vide(){if(!CL||cadre||part||!window.__envoi)return;part=true;const va=rows=>__envoi(CL.k,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows})});
+ try{for(const f of["td_queue","gr_queue","dd_queue"])for(let q;(q=lis(NS+f,[]).slice(0,100)).length;){await va(q);const d=new Set(q.map(x=>x.id));ecris(NS+f,lis(NS+f,[]).filter(x=>!d.has(x.id)))}
+  for(let q;(q=lis(NS+"sessions",[]).filter(x=>x.q>lis(NS+"sheetseq",0)&&x.row&&x.s<=N+1).sort((a,b)=>a.q-b.q).slice(0,100)).length;){await va(q.map(x=>x.row));ecris(NS+"sheetseq",Math.max(...q.map(x=>x.q)))}}catch(e){}part=false}
+setTimeout(vide,1500);setInterval(vide,60000);addEventListener("online",vide);
 /* carte QR d'un élève : #s05 ouvre directement ses jeux */
 const carte=()=>{const m=/^#s(\d{2})$/.exec(location.hash);return m&&gens().find(g=>g.id===(+m[1]===N+1?"g":String(+m[1])))};
 addEventListener("hashchange",()=>{P=prenoms();const g=carte();g?choix(g):qui()});

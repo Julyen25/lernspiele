@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><script>if(parent===self)location.replace("index.html"+location.search);else try{if(!window.claude&&parent.claude&&parent.claude.use)window.claude={use:(...a)=>parent.claude.use(...a)}}catch(e){}</script>
+<meta charset="utf-8"><script>if(parent===self)location.replace("index.html"+location.search);else try{if(!window.claude&&parent.claude&&parent.claude.use)window.claude={use:(...a)=>parent.claude.use(...a)}}catch(e){}
+/* résultats : vers la base de la classe (clé « sb- ») ou vers un Google Sheet ; en cas d'échec, le jeu garde la ligne et réessaie */
+window.__envoi=async(k,o)=>{if(k.slice(0,3)!=="sb-")return fetch(`https://script.google.com/macros/s/${k}/exec`,o);const r=await fetch("https://rhssvzhucatauxeezryz.supabase.co/rest/v1/rpc/recevoir",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB","Content-Type":"application/json"},body:JSON.stringify({classe:k,lignes:JSON.parse(o.body).rows})});if(!r.ok)throw Error("envoi "+r.status);return r};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lernspiele Cycle 3.2</title>
 <style>
@@ -1566,7 +1568,7 @@ function shRow(x){let jeu=x.g,st=x.k;try{const g=S.G&&S.G.key===x.g?S.G:null;if(
 async function sheetSync(){if(shBusy)return;shBusy=true;try{
  for(const c of LSJ("lsc32_classes",[])){if(!c||!c.k)continue;const ns=clsNS(c.k);
   const sent=LSJ(ns+"sheetseq",0);const list=LSJ(ns+"sessions",[]).filter(x=>x.q>sent&&x.s<=c.n+1).sort((a,b)=>a.q-b.q).slice(0,200);if(!list.length)continue;
-  try{await fetch(SHEET(c.k),{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows:list.map(x=>x.row||shRow(x))})});
+  try{await __envoi(c.k,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows:list.map(x=>x.row||shRow(x))})});
    localStorage.setItem(ns+"sheetseq",JSON.stringify(Math.max(...list.map(x=>x.q))))}catch(e){}}
  }finally{shBusy=false}}
 setTimeout(sheetSync,3000);setInterval(sheetSync,60000);window.addEventListener("online",sheetSync);

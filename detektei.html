@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><script>if(parent===self)location.replace("index.html"+location.search);else try{if(!window.claude&&parent.claude&&parent.claude.use)window.claude={use:(...a)=>parent.claude.use(...a)}}catch(e){}</script>
+<meta charset="utf-8"><script>if(parent===self)location.replace("index.html"+location.search);else try{if(!window.claude&&parent.claude&&parent.claude.use)window.claude={use:(...a)=>parent.claude.use(...a)}}catch(e){}
+/* résultats : vers la base de la classe (clé « sb- ») ou vers un Google Sheet ; en cas d'échec, le jeu garde la ligne et réessaie */
+window.__envoi=async(k,o)=>{if(k.slice(0,3)!=="sb-")return fetch(`https://script.google.com/macros/s/${k}/exec`,o);const r=await fetch("https://rhssvzhucatauxeezryz.supabase.co/rest/v1/rpc/recevoir",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB","Content-Type":"application/json"},body:JSON.stringify({classe:k,lignes:JSON.parse(o.body).rows})});if(!r.ok)throw Error("envoi "+r.status);return r};</script>
 <title>Detektei Dachs</title>
 <meta name="claude:search" content="Detektivspiel zum Deutschlernen für die Grundschule. In acht Kapiteln lösen Kinder 24 Fälle: Gegenstände am Tatort suchen, Zeugen befragen, Texte lesen, Telefonate hören und Verdächtige ausschließen. Geübt werden Wortschatz, Grammatik, Verben und Rechtschreibung, mit Erklärungen auf Deutsch und Französisch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -991,7 +993,7 @@ function ddZeile(station,points,sur,boss){let dev=ddL('lsc32_dev',null);if(!dev)
 window.__melde=m=>{if(!ddAn)return;if(m.art==='antwort'){const t=ddL(ddT,{}),s='Kapitel '+m.kapitel+' – '+String(m.titel).replace(/<[^>]*>/g,''),q=t[s]||(t[s]=[0,0]);q[1]++;if(m.ok)q[0]++;ddE(ddT,t)}
  else if(m.art==='fall'){ddZeile('Kapitel '+m.kapitel+' – Fall '+m.fall+' : '+m.titel,m.sterne,3);ddFlush()}else if(m.art==='finale'){ddZeile('Das Phantom',0,0,'gagné');ddFlush()}};
 function ddFlush(){if(!ddAn)return;for(const[s,[a,b]]of Object.entries(ddL(ddT,{})))ddZeile(s,a,b);ddE(ddT,{});ddSend()}
-let ddB=false;async function ddSend(){if(!ddC||ddB)return;const q=ddL(ddQ,[]).slice(0,100);if(!q.length)return;ddB=true;try{await fetch('https://script.google.com/macros/s/'+ddC.k+'/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows:q})});const d=new Set(q.map(x=>x.id));ddE(ddQ,ddL(ddQ,[]).filter(x=>!d.has(x.id)))}catch(e){}ddB=false}
+let ddB=false;async function ddSend(){if(!ddC||ddB)return;const q=ddL(ddQ,[]).slice(0,100);if(!q.length)return;ddB=true;try{await __envoi(ddC.k,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows:q})});const d=new Set(q.map(x=>x.id));ddE(ddQ,ddL(ddQ,[]).filter(x=>!d.has(x.id)))}catch(e){}ddB=false}
 window.__bye=()=>{sauve();still();ddFlush()};addEventListener('online',ddSend);setInterval(ddSend,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)ddFlush()});
 const CLE='detektei_'+ddN;
 const PLATZ0=ddWer;

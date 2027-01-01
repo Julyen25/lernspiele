@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Résultats de la classe</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{--ink:#17324a;--sky:#a9def2;--sun:#ffd447;--ligne:#d5e3ea}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#eef7fb;color:var(--ink);font:500 16px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:26px 20px 60px}
+h1{font-size:32px;margin:0 0 4px}h2{font-size:21px;margin:30px 0 10px}p{margin:0 0 14px;max-width:65ch}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px;padding:8px 16px}
+button{background:var(--sun);border:0;font-weight:700;cursor:pointer}button.clair{background:#fff;border:1px solid #9dbccb}
+input,select{background:#fff;border:1px solid #7f9fae}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+form{background:#fff;border-radius:18px;padding:22px;max-width:440px;display:grid;gap:8px}
+form button{margin-top:10px}label{font-weight:600}
+.barre{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.cadre{overflow-x:auto;background:#fff;border-radius:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{font-size:14px;white-space:nowrap}.n{text-align:right;white-space:nowrap}
+tr:last-child td{border:0}.erreur{color:#9c2413;min-height:24px;margin:0}.petit{font-size:14px;color:#45606f}
+</style></head><body><main>
+<h1>Résultats de la classe</h1>
+<form id="porte"><p id="consigne">Entre ton mot de passe pour voir les résultats.</p>
+ <label for="nom">Nom de la classe</label><input id="nom" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+ <label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
+ <div id="deux" hidden><label for="mdp2">Encore une fois</label><br><input id="mdp2" type="password" autocomplete="new-password" maxlength="72" style="width:100%"></div>
+ <button id="ok">Ouvrir</button><p class="erreur" id="err" role="alert"></p></form>
+<section id="vue" hidden>
+ <p id="etat" role="status"></p>
+ <div class="barre"><label for="qui">Élève</label><select id="qui"></select><label for="quoi">Jeu</label><select id="quoi"></select>
+  <button id="excel">Télécharger pour Excel</button><button class="clair" id="relire">Actualiser</button><button class="clair" id="sortir">Fermer</button></div>
+ <h2>Par élève</h2><div class="cadre"><table id="resume"></table></div>
+ <h2>Toutes les parties</h2><div class="cadre"><table id="detail"></table></div><p class="petit" id="suite"></p>
+ <p class="petit" id="noms" style="margin-top:18px"></p>
+</section></main>
+<script>
+const SB="https://rhssvzhucatauxeezryz.supabase.co",CLE="sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB",$=i=>document.getElementById(i);
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const rpc=async(f,o)=>{const r=await fetch(SB+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:CLE,"Content-Type":"application/json"},body:JSON.stringify(o)});if(!r.ok){const e=Error("refus");e.refus=r.status>=400&&r.status<500;throw e}return r.json()};
+// lien d'activation, une seule fois : #activer=<classe>.<code>
+const act=/^#activer=([a-z0-9-]+)\.([A-Za-z0-9_-]+)$/.exec(location.hash);
+let R=[],moi=null,P=[];
+$("nom").value=act?act[1]:L("lsc32_resultats","");
+if(act){$("consigne").textContent="Choisis ton mot de passe (8 caractères au moins). Toi seul le connais : note-le bien.";$("deux").hidden=false;$("mdp").autocomplete="new-password";$("ok").textContent="Enregistrer et ouvrir"}
+// prénoms : seulement ceux gardés sur cet appareil par le lien de la classe
+const prenoms=()=>{const c=L("lsc32_class",null);if(!c||!c.k)return L("lsc32_names",[]);let h=5381;for(const x of c.k)h=((h*33)^x.charCodeAt(0))>>>0;return L("lsc32_"+h.toString(36)+"_names",[])};
+const nom=n=>P[n-1]||"Nr. "+n;
+const dit=(e)=>{$("err").textContent=e.refus?"Le nom de la classe ou le mot de passe ne va pas.":"Pas de réponse. Vérifie Internet et réessaie. Après des vacances, la base de données est peut-être en pause."};
+async function charge(){const t=[];for(let l;;){l=await rpc("lire?order=date.desc,id&limit=1000&offset="+t.length,{nom:moi[0],mdp:moi[1]});t.push(...l);if(l.length<1000||t.length>=20000)break}R=t;P=prenoms();montre()}
+$("porte").onsubmit=async e=>{e.preventDefault();$("err").textContent="";const n=$("nom").value.trim().toLowerCase(),m=$("mdp").value;
+ if(act&&m!==$("mdp2").value){$("err").textContent="Les deux mots de passe sont différents.";return}$("ok").disabled=true;
+ try{if(act&&!act.fait){if(!await rpc("choisir_mdp",{nom:n,code:act[2],mdp:m})){$("err").textContent="Ce lien a déjà servi. Ouvre la page sans la fin du lien et entre ton mot de passe.";return}act.fait=1;history.replaceState(null,"",location.pathname)}
+  moi=[n,m];await charge();localStorage.setItem("lsc32_resultats",JSON.stringify(n));$("mdp").value=$("mdp2").value="";$("porte").hidden=true;$("vue").hidden=false}catch(x){dit(x)}finally{$("ok").disabled=false}};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
+const ligne=(t,cs,tag)=>{const r=el("tr");cs.forEach(([x,c])=>r.append(el(tag||"td",x,c)));t.append(r)};
+const quand=d=>new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+const pc=(a,b)=>b>0?Math.round(100*a/b)+" %":"–";
+const choix=(s,l)=>{const v=s.value;s.textContent="";l.forEach(([k,x])=>{const o=el("option",x);o.value=k;s.append(o)});if(l.some(x=>x[0]===v))s.value=v};
+const filtre=()=>R.filter(r=>(!$("qui").value||r.eleve===+$("qui").value)&&(!$("quoi").value||r.jeu===$("quoi").value));
+function montre(){const es=[...new Set(R.map(r=>r.eleve))].sort((a,b)=>a-b);choix($("qui"),[["","Tous"],...es.map(n=>[String(n),nom(n)])]);choix($("quoi"),[["","Tous"],...[...new Set(R.map(r=>r.jeu))].sort().map(j=>[j,j])]);dessine()}
+function dessine(){const l=filtre();$("etat").textContent=R.length?l.length+" résultat"+(l.length>1?"s":"")+". Dernier reçu : "+quand(R.reduce((a,r)=>r.recu>a?r.recu:a,""))+".":"Aucun résultat pour l’instant. Ils arrivent quand un élève joue avec le QR code de la classe.";
+ const t=$("resume"),m={};t.textContent="";ligne(t,[["Élève"],["Parties","n"],["Points","n"],["Réussite","n"],["Boss vaincus","n"],["Dernière fois"]],"th");
+ for(const r of l){const q=m[r.eleve]||(m[r.eleve]={c:0,p:0,s:0,b:0,d:""});q.c++;if(+r.sur>0){q.p+=+r.points;q.s+=+r.sur}if(r.boss==="gagné")q.b++;if(r.date>q.d)q.d=r.date}
+ for(const n of Object.keys(m).map(Number).sort((a,b)=>a-b)){const q=m[n];ligne(t,[[nom(n)],[q.c,"n"],[q.s?q.p+" / "+q.s:"–","n"],[pc(q.p,q.s),"n"],[q.b||"–","n"],[quand(q.d)]])}
+ const d=$("detail");d.textContent="";ligne(d,[["Date"],["Élève"],["Jeu"],["Étape"],["Points","n"],["Réussite","n"],["Boss"]],"th");
+ for(const r of l.slice(0,300))ligne(d,[[quand(r.date)],[nom(r.eleve)],[r.jeu],[r.etape],[+r.sur>0?+r.points+" / "+ +r.sur:"–","n"],[pc(+r.points,+r.sur),"n"],[r.boss]]);
+ $("suite").textContent=l.length>300?"Les 300 derniers sont affichés ici. Le fichier Excel les contient tous.":"";
+ $("noms").textContent=P.length?"Les prénoms viennent de cet appareil. Ils ne sont pas enregistrés en ligne.":"Pour voir les prénoms à la place des numéros, ouvre une fois le lien de ta classe dans ce navigateur, puis actualise."}
+$("qui").onchange=$("quoi").onchange=dessine;
+$("relire").onclick=async()=>{$("etat").textContent="Un instant…";try{await charge()}catch(e){$("etat").textContent="Pas de réponse. Réessaie dans un moment."}};
+$("sortir").onclick=()=>{R=[];moi=null;location.reload()};
+// fichier lu directement par Excel en français ; « = + - @ » au début d'un texte ne devient jamais une formule
+$("excel").onclick=()=>{const q=x=>{let s=String(x??"");if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},N=x=>String(+x).replace(".",",");
+ const z=n=>String(n).padStart(2,"0"),j=d=>{d=new Date(d);return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes())};
+ const s=["Date;N°;Prénom;Jeu;Étape;Mode;Points;Sur;Boss;Complet",...filtre().map(r=>[j(r.date),r.eleve,q(P[r.eleve-1]||""),q(r.jeu),q(r.etape),q(r.mode),N(r.points),N(r.sur),q(r.boss),q(r.complet)].join(";"))].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+s],{type:"text/csv;charset=utf-8"}));a.download="Lernspiele-resultats.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+</script></body></html>
