@@ -80,14 +80,16 @@ let R=[],moi=null,P=[];
 $("nom").value=act?act[1]:L("lsc32_resultats","");
 if(act){$("consigne").textContent="Choisis ton mot de passe (8 caractères au moins). Toi seul le connais : note-le bien.";$("deux").hidden=false;$("mdp").autocomplete="new-password";$("ok").textContent="Enregistrer et ouvrir"}
 // prénoms : seulement ceux gardés sur cet appareil par le lien de la classe
-const prenoms=()=>{const f=L("lsc32_resultats_noms",[]);if(f.length)return f;const c=L("lsc32_class",null);if(!c||!c.k)return L("lsc32_names",[]);let h=5381;for(const x of c.k)h=((h*33)^x.charCodeAt(0))>>>0;return L("lsc32_"+h.toString(36)+"_names",[])};
+const CN=()=>"lsc32_resultats_noms_"+moi[0];
+// une liste par classe ; l'ancienne liste commune ne sert que pour la classe déjà ouverte sur cet appareil
+const prenoms=()=>{const f=L(CN(),[]);if(f.length)return f;if(L("lsc32_resultats","")===moi[0]){const a=L("lsc32_resultats_noms",[]);if(a.length)return a}return L(nsC(cleC)+"names",[])};
 const nom=n=>P[n-1]||"Nr. "+n;
 const dit=(e)=>{$("err").textContent=e.refus?"Le nom de la classe ou le mot de passe ne va pas.":"Pas de réponse. Vérifie Internet et réessaie. Après des vacances, la base de données est peut-être en pause."};
-async function charge(){const t=[];for(let l;;){l=await rpc("lire?order=date.desc,id&limit=1000&offset="+t.length,{nom:moi[0],mdp:moi[1]});t.push(...l);if(l.length<1000||t.length>=20000)break}R=t;P=prenoms();montre()}
+async function charge(){if(!cleC)cleC=await rpc("ma_classe",{nom:moi[0],mdp:moi[1]});const t=[];for(let l;;){l=await rpc("lire?order=date.desc,id&limit=1000&offset="+t.length,{nom:moi[0],mdp:moi[1]});t.push(...l);if(l.length<1000||t.length>=20000)break}R=t;P=prenoms();montre()}
 $("porte").onsubmit=async e=>{e.preventDefault();$("err").textContent="";const n=$("nom").value.trim().toLowerCase(),m=$("mdp").value;
  if(act&&m!==$("mdp2").value){$("err").textContent="Les deux mots de passe sont différents.";return}$("ok").disabled=true;
  try{if(act&&!act.fait){if(!await rpc("choisir_mdp",{nom:n,code:act[2],mdp:m})){$("err").textContent="Ce lien a déjà servi. Ouvre la page sans la fin du lien et entre ton mot de passe.";return}act.fait=1;history.replaceState(null,"",location.pathname)}
-  moi=[n,m];await charge();localStorage.setItem("lsc32_resultats",JSON.stringify(n));$("mdp").value=$("mdp2").value="";$("porte").hidden=true;$("vue").hidden=false;ouvreClasse().catch(()=>{$("classe").hidden=true})}catch(x){dit(x)}finally{$("ok").disabled=false}};
+  moi=[n,m];await charge();localStorage.setItem("lsc32_resultats",JSON.stringify(n));$("mdp").value=$("mdp2").value="";$("porte").hidden=true;$("vue").hidden=false;ouvreClasse()}catch(x){dit(x)}finally{$("ok").disabled=false}};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
 const ligne=(t,cs,tag)=>{const r=el("tr");cs.forEach(([x,c])=>r.append(el(tag||"td",x,c)));t.append(r)};
 const quand=d=>new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
@@ -266,7 +268,7 @@ const pourExcel=()=>R.filter(r=>(!$("du").value||jour(r.date)>=$("du").value)&&(
 const donne=b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Lernspiele-Bilan-"+jour(new Date())+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $("excel").onclick=()=>{donne(classeur(pourExcel()));$("ditx").textContent=""};
 $("maj").onclick=()=>$("fich").click();
-$("fich").onchange=async()=>{const f=$("fich").files[0];if(!f)return;$("ditx").textContent="Un instant…";try{const o=await lisAncien(await f.arrayBuffer());if(o.noms.some(x=>x)){P=Array.from({length:Math.max(o.noms.length,P.length)},(_,i)=>o.noms[i]||P[i]||"");localStorage.setItem("lsc32_resultats_noms",JSON.stringify(P));montre()}donne(classeur(pourExcel(),o));$("ditx").textContent=`C’est fait. Le nouveau fichier contient les derniers résultats des jeux et ${o.nt?`tes ${o.nt} test${o.nt>1?"s":""}`:"aucun test, car tu n’en as pas encore écrit"}. Ton ancien fichier n’a pas changé.`}catch(e){console.error(e);$("ditx").textContent="Je n’arrive pas à lire ce fichier. Choisis celui que tu as téléchargé sur cette page, enregistré en .xlsx."}$("fich").value=""};
+$("fich").onchange=async()=>{const f=$("fich").files[0];if(!f)return;$("ditx").textContent="Un instant…";try{const o=await lisAncien(await f.arrayBuffer());if(o.noms.some(x=>x)){P=Array.from({length:Math.max(o.noms.length,P.length)},(_,i)=>o.noms[i]||P[i]||"");localStorage.setItem(CN(),JSON.stringify(P));montre()}donne(classeur(pourExcel(),o));$("ditx").textContent=`C’est fait. Le nouveau fichier contient les derniers résultats des jeux et ${o.nt?`tes ${o.nt} test${o.nt>1?"s":""}`:"aucun test, car tu n’en as pas encore écrit"}. Ton ancien fichier n’a pas changé.`}catch(e){console.error(e);$("ditx").textContent="Je n’arrive pas à lire ce fichier. Choisis celui que tu as téléchargé sur cette page, enregistré en .xlsx."}$("fich").value=""};
 
 /* ---------- Ma classe : prénoms, animaux, code QR à imprimer ----------
    Les prénoms ne sont jamais envoyés : ils sont dans le lien (après #) et sur cet appareil. */
@@ -283,7 +285,7 @@ function rangee(n,a){const z=$("eleves"),i=z.children.length+1,d=el("div",undefi
  d.append(b,p,choixAnimal(a,i));z.append(d);$("plusun").hidden=i>=40;return d}
 const change=()=>{$("carte").hidden=true};
 function remplit(c){$("eleves").textContent="";const l=c&&c.l||[];for(let i=0;i<Math.max(l.length,l.length?0:17);i++)rangee(...(l[i]||[]));const t=c&&c.t||[];$("pnom").value=t[0]?t[0][0]:"";hP=t[0]?t[0][2]||"":"";autreProf=t[1]||null;const s=choixAnimal(t[0]?t[0][1]:"",0);s.id="panimal";$("panimal").replaceWith(s);$("pcode").value="";$("pcode").placeholder=hP?"déjà choisi":"";change()}
-async function ouvreClasse(){cleC=await rpc("ma_classe",{nom:moi[0],mdp:moi[1]});let c=L(MC(),null);const k=nsC(cleC)+"names";
+function ouvreClasse(){let c=L(MC(),null);const k=nsC(cleC)+"names";
  if(!c){const n=L(k,[]),a=L(k+"_a",[]);if(n.length)c={l:n.map((x,i)=>[x,a[i]||""]),t:L(k+"_t",[])}}
  const neuf=!c;if(!c&&P.length)c={l:P.map(x=>[x,""]),t:[]};remplit(c);$("classe").open=neuf}
 $("plusun").onclick=()=>{rangee().querySelector("input").focus();change()};
@@ -299,7 +301,7 @@ $("fairecode").onclick=()=>{const dire=x=>{$("ditc").textContent=x};
  if(pc)hP=empC(pc);const t=[[pn,$("panimal").value,hP],...(autreProf?[autreProf]:[])],nc=(L("lsc32_classes",[]).find(x=>x&&x.k===cleC)||{}).c||pn;
  const txt=[...l.map(x=>x[0]?x[0]+" "+x[1]:""),...t.map(x=>"@"+x[0]+(x[1]?" "+x[1]:"")+(x[2]?"\t"+x[2]:""))].join("\n");
  const u=new URL("./",location.href);u.search=new URLSearchParams({k:cleC,n:l.length,c:nc});u.hash="";lienC=u.toString()+"#e="+btoa(String.fromCharCode(...new TextEncoder().encode(txt))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
- try{localStorage.setItem(MC(),JSON.stringify({l,t}));localStorage.setItem("lsc32_resultats_noms",JSON.stringify(l.map(x=>x[0])))}catch(e){}P=prenoms();montre();
+ try{localStorage.setItem(MC(),JSON.stringify({l,t}));localStorage.setItem(CN(),JSON.stringify(l.map(x=>x[0])))}catch(e){}P=prenoms();montre();
  const q=qrcode(0,"M");q.addData(lienC);q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true});$("qtitre").textContent="Klasse "+nc;$("vers").href=lienC;
  $("pcode").value="";$("pcode").placeholder="déjà choisi";const vides=l.filter(x=>!x[0]).length;dire(vides?"Attention : "+(vides>1?vides+" lignes sont vides, ces élèves verront":"une ligne est vide, cet élève verra")+" un numéro.":"");$("carte").hidden=false;$("carte").scrollIntoView({block:"start"})};
 $("imprime").onclick=()=>window.print();
