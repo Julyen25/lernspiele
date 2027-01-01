@@ -33,9 +33,12 @@ tr:last-child td{border:0}.bilan th,.bilan td{text-align:center;padding:8px 6px;
  <div class="barre"><label for="qui">Élève</label><select id="qui"></select><label for="quoi">Jeu</label><select id="quoi"></select><label for="du">Du</label><input type="date" id="du"><label for="au">au</label><input type="date" id="au">
   <button class="clair" id="relire">Actualiser</button><button class="clair" id="sortir">Fermer</button></div>
  <h2>Fichier Excel</h2>
- <p>Le fichier contient tous les élèves, avec une page par compétence. Il tient compte des dates choisies en haut. Tu peux y écrire tes propres tests : la moyenne globale se calcule toute seule.</p>
- <div class="barre"><button id="excel">Télécharger pour Excel</button><button class="clair" id="maj">Mettre à jour mon fichier</button><input type="file" id="fich" accept=".xlsx" hidden></div>
- <p class="petit">« Mettre à jour mon fichier » : choisis le fichier où tu as écrit tes tests. Tu en reçois un nouveau, avec tes tests et les derniers résultats des jeux.</p><p id="ditx" role="status"></p>
+ <p>Une page par compétence, avec les résultats des jeux et la place pour trois tests à toi. La moyenne globale se calcule toute seule. Les dates choisies en haut comptent aussi ici.</p>
+ <p><b>La première fois</b>, crée ton fichier et écris tes tests dedans.</p>
+ <div class="barre"><button id="excel">Créer mon fichier Excel</button></div>
+ <p><b>Ensuite</b>, pour avoir les nouveaux résultats des jeux, clique ici et choisis ton fichier. Tu reçois un nouveau fichier avec tes tests et les derniers résultats.</p>
+ <div class="barre"><button id="maj">Mettre à jour mon fichier</button><input type="file" id="fich" accept=".xlsx" hidden></div>
+ <p id="ditx" role="status"></p>
  <h2>Bilan par compétence (jeux seulement)</h2><div class="cadre"><table id="bilan" class="bilan"></table></div>
  <p class="petit" style="margin-top:8px">Notes selon ton fichier : A+ dès 91,8 %, A dès 83,32 %, B+ dès 74,99 %, B dès 66,66 %, C+ dès 58,33 %, C dès 50 %, D en dessous. « / » : moins de 10 exercices, c’est trop peu pour une note. Les jeux n’évaluent pas la production orale.</p>
  <h2>Par élève</h2><div class="cadre"><table id="resume"></table></div>
@@ -52,7 +55,7 @@ let R=[],moi=null,P=[];
 $("nom").value=act?act[1]:L("lsc32_resultats","");
 if(act){$("consigne").textContent="Choisis ton mot de passe (8 caractères au moins). Toi seul le connais : note-le bien.";$("deux").hidden=false;$("mdp").autocomplete="new-password";$("ok").textContent="Enregistrer et ouvrir"}
 // prénoms : seulement ceux gardés sur cet appareil par le lien de la classe
-const prenoms=()=>{const c=L("lsc32_class",null);if(!c||!c.k)return L("lsc32_names",[]);let h=5381;for(const x of c.k)h=((h*33)^x.charCodeAt(0))>>>0;return L("lsc32_"+h.toString(36)+"_names",[])};
+const prenoms=()=>{const f=L("lsc32_resultats_noms",[]);if(f.length)return f;const c=L("lsc32_class",null);if(!c||!c.k)return L("lsc32_names",[]);let h=5381;for(const x of c.k)h=((h*33)^x.charCodeAt(0))>>>0;return L("lsc32_"+h.toString(36)+"_names",[])};
 const nom=n=>P[n-1]||"Nr. "+n;
 const dit=(e)=>{$("err").textContent=e.refus?"Le nom de la classe ou le mot de passe ne va pas.":"Pas de réponse. Vérifie Internet et réessaie. Après des vacances, la base de données est peut-être en pause."};
 async function charge(){const t=[];for(let l;;){l=await rpc("lire?order=date.desc,id&limit=1000&offset="+t.length,{nom:moi[0],mdp:moi[1]});t.push(...l);if(l.length<1000||t.length>=20000)break}R=t;P=prenoms();montre()}
@@ -76,7 +79,7 @@ function dessine(){const l=filtre();$("etat").textContent=R.length?l.length+" r�
  const d=$("detail");d.textContent="";ligne(d,[["Date"],["Élève"],["Jeu"],["Étape"],["Compétence"],["Points","n"],["Réussite","n"],["Boss"]],"th");
  for(const r of l.slice(0,300))ligne(d,[[quand(r.date)],[nom(r.eleve)],[r.jeu],[r.etape],[comp(r)?COMP[comp(r)]+" ("+nomS(sous(r))+")":"–"],[+r.sur>0?+r.points+" / "+ +r.sur:"–","n"],[pc(+r.points,+r.sur),"n"],[r.boss]]);
  $("suite").textContent=l.length>300?"Les 300 derniers sont affichés ici. Le fichier Excel les contient tous.":"";
- $("noms").textContent=P.length?"Les prénoms viennent de cet appareil. Ils ne sont pas enregistrés en ligne.":"Pour voir les prénoms à la place des numéros, ouvre une fois le lien de ta classe dans ce navigateur, puis actualise."}
+ $("noms").textContent=P.length?"Les prénoms viennent de cet appareil. Ils ne sont pas enregistrés en ligne.":"Pour voir les prénoms à la place des numéros, mets à jour une fois ton fichier Excel ci-dessus, avec les prénoms dans la page Klass."}
 $("qui").onchange=$("quoi").onchange=$("du").onchange=$("au").onchange=dessine;
 $("relire").onclick=async()=>{$("etat").textContent="Un instant…";try{await charge()}catch(e){$("etat").textContent="Pas de réponse. Réessaie dans un moment."}};
 $("sortir").onclick=()=>{R=[];moi=null;location.reload()};
@@ -128,7 +131,7 @@ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns="h
 function classeur(l,old){
  l=l.filter(r=>r.eleve>0);const B=bilan(l),O=old||{noms:[],seuils:[],tests:{},mains:{}},fin=Math.max(l.length+1,2);
  const N=Math.max(20,P.length,O.noms.length,...l.map(r=>r.eleve)),es=Array.from({length:N},(_,i)=>i+1);
- const noms=es.map(n=>P[n-1]||O.noms[n-1]||"Schüler "+n),S=SEUILS.map(([g,v],i)=>[g,typeof O.seuils[i]==="number"?O.seuils[i]:v]),mini=O.mini??MINI,poids=O.poids??POIDS;
+ const noms=es.map(n=>O.noms[n-1]||P[n-1]||"Schüler "+n),S=SEUILS.map(([g,v],i)=>[g,typeof O.seuils[i]==="number"?O.seuils[i]:v]),mini=O.mini??MINI,poids=O.poids??POIDS;
  const lettre=x=>x===""?"":(S.slice(0,6).find(s=>x>=s[1])||["D"])[0];
  // --- styles à la demande
  const fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],bords=["<border><left/><right/><top/><bottom/><diagonal/></border>"],xfs=["<xf/>"],nfs={"0.0":165,"dd/mm/yyyy\\ hh:mm":164,";;;":166},memo={};
@@ -145,7 +148,7 @@ function classeur(l,old){
   xml(actif){const R={};for(const x of c.values())(R[x.r]||(R[x.r]=[])).push(x);for(const r in f.haut)R[r]||(R[r]=[]);
    const cel=x=>{const a=`r="${col(x.k)+x.r}" s="${x.s}"`;if(x.fx)return typeof x.v==="number"?`<c ${a}><f>${X(x.fx)}</f><v>${x.v}</v></c>`:`<c ${a} t="str"><f>${X(x.fx)}</f><v>${X(x.v)}</v></c>`;return x.v===""||x.v==null?`<c ${a}/>`:typeof x.v==="number"?`<c ${a}><v>${x.v}</v></c>`:`<c ${a} t="inlineStr"><is><t xml:space="preserve">${X(x.v)}</t></is></c>`};
    const w=[];let u=1;for(const[k1,k2,b]of f.larg){if(k1>u)w.push([u,k1-1,9]);w.push([k1,k2,b]);u=k2+1}if(f.fond)w.push([u,16384,9.5]);const fo=f.fond?st({r:f.fond}):0;
-   return H+`<worksheet ${NS}><sheetPr>${f.tab?`<tabColor rgb="FF${f.tab}"/>`:""}<pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView ${f.fond?'showGridLines="0" ':""}${actif?'tabSelected="1" ':""}${f.zoom?`zoomScale="${f.zoom}" `:""}workbookViewId="0">${f.fige?`<pane ${f.fige[0]?`xSplit="${f.fige[0]}" `:""}ySplit="${f.fige[1]}" topLeftCell="${col(f.fige[0]+1)+(f.fige[1]+1)}" activePane="${f.fige[0]?"bottomRight":"bottomLeft"}" state="frozen"/>`:""}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${w.map(([a,b,x])=>`<col min="${a}" max="${b}" width="${x}" style="${fo}" customWidth="1"/>`).join("")}</cols><sheetData>${Object.keys(R).map(Number).sort((a,b)=>a-b).map(r=>`<row r="${r}"${f.haut[r]?` ht="${f.haut[r]}" customHeight="1"`:""}>${R[r].sort((a,b)=>a.k-b.k).map(cel).join("")}</row>`).join("")}</sheetData>${f.filtre?`<autoFilter ref="${f.filtre}"/>`:""}${f.fus.length?`<mergeCells count="${f.fus.length}">${f.fus.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}${f.cf.length?`<conditionalFormatting sqref="${f.cf.join(" ")}">${coul.map(([g],i)=>`<cfRule type="cellIs" dxfId="${i}" priority="${i+1}" operator="equal"><formula>"${g}"</formula></cfRule>`).join("")}</conditionalFormatting>`:""}${f.dv.length?`<dataValidations count="${f.dv.length}">${f.dv.join("")}</dataValidations>`:""}${f.liens?`<hyperlinks>${f.liens.map(([a,b])=>`<hyperlink ref="${a}" location="'${X(f.nom)}'!${b}"/>`).join("")}</hyperlinks>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`}};F.push(f);return f};
+   return H+`<worksheet ${NS}><sheetPr>${f.tab?`<tabColor rgb="FF${f.tab}"/>`:""}<pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView ${f.fond?'showGridLines="0" ':""}${actif?'tabSelected="1" ':""}${f.zoom?`zoomScale="${f.zoom}" `:""}workbookViewId="0">${f.fige?`<pane ${f.fige[0]?`xSplit="${f.fige[0]}" `:""}ySplit="${f.fige[1]}" topLeftCell="${col(f.fige[0]+1)+(f.fige[1]+1)}" activePane="${f.fige[0]?"bottomRight":"bottomLeft"}" state="frozen"/>`:""}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>${w.length?`<cols>${w.map(([a,b,x])=>`<col min="${a}" max="${b}" width="${x}" style="${fo}" customWidth="1"/>`).join("")}</cols>`:""}<sheetData>${Object.keys(R).map(Number).sort((a,b)=>a-b).map(r=>`<row r="${r}"${f.haut[r]?` ht="${f.haut[r]}" customHeight="1"`:""}>${R[r].sort((a,b)=>a.k-b.k).map(cel).join("")}</row>`).join("")}</sheetData>${f.filtre?`<autoFilter ref="${f.filtre}"/>`:""}${f.fus.length?`<mergeCells count="${f.fus.length}">${f.fus.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}${f.cf.length?`<conditionalFormatting sqref="${f.cf.join(" ")}">${coul.map(([g],i)=>`<cfRule type="cellIs" dxfId="${i}" priority="${i+1}" operator="equal"><formula>"${g}"</formula></cfRule>`).join("")}</conditionalFormatting>`:""}${f.dv.length?`<dataValidations count="${f.dv.length}">${f.dv.join("")}</dataValidations>`:""}${f.liens?`<hyperlinks>${f.liens.map(([a,b])=>`<hyperlink ref="${a}" location="'${X(f.nom)}'!${b}"/>`).join("")}</hyperlinks>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`}};F.push(f);return f};
  const coul=Object.entries({...COUL,D:"FF0000"});
  // --- Klass
  const kl=feuille("Klass",{tab:"92D050",fond:K.marine}),ec=(r,k,t)=>kl.p(r,k,t,{f:[14,1,"FFFFFF"],a:"left",r:K.marine});
@@ -168,21 +171,21 @@ function classeur(l,old){
  // --- une page par compétence
  const pages={},ligneE=i=>i%2?K.bleu:K.creme,G0={f:[11,1,"000000","Century Gothic"],r:K.orangeC,b:"kmmm"},der=N+NL;
  const fNote=a=>`IF(${a}="","",IFERROR(INDEX(Klass!$I$5:$I$10,MATCH(TRUE,INDEX(${a}>=Klass!$J$5:$J$10,0),0)),"D"))`;
- for(const c of CK){const m=MAT[c[0]],f=pages[c]=feuille(ONG[c],{tab:m[3],fond:K.fond,fige:[1,NL],zoom:85}),ns=SOUS[c].length,tv=(O.tests[c]||[]),nt=Math.max(10,tv.length+3),t0=2+3*ns,g0=t0+3*nt,rs=es.map((_,i)=>i+NL+1);
+ for(const c of CK){const m=MAT[c[0]],f=pages[c]=feuille(ONG[c],{tab:m[3],fond:K.fond,fige:[1,NL],zoom:85}),ns=SOUS[c].length,tv=(O.tests[c]||[]),nt=Math.max(3,tv.length),t0=2+3*ns,g0=t0+3*nt,rs=es.map((_,i)=>i+NL+1);
   f.larg=[[1,1,15]];f.haut={1:22,2:36,3:25,4:40.5,5:25};rs.forEach(r=>f.haut[r]=30);
   const V={f:[11,1],r:K.vert,b:"mmmm",w:1},Or={f:[11,1],r:K.orange,b:"mmmm"};
   f.p(1,1,"",{r:m[1],b:"mmmm"}).p(2,1,NOMC[c],{f:[9,1],r:K.vert,b:"mmmm",w:1}).p(3,1,"Mes tests →",{...V,f:[11,1,"0563C1"]}).p(4,1,"Items\npro Kompetenz",{f:[8,1],r:K.orange,b:"mmmm",w:1}).p(5,1,"Total →",{...Or,f:[11,1,"0563C1"]});
   rs.forEach((r,i)=>f.p(r,1,noms[i],{f:[11,1],r:ligneE(i),b:"mmmm",a:"left"},"Klass!$C$"+(i+4)));
   if(ns)f.m(1,2,1,t0-1,TJ,{f:[13,1,m[2]],r:m[1],b:"kkmm"});f.m(1,t0,1,g0-1,TT,{f:[13,1],r:K.test,b:"kkmm"});
   const bloc=k=>{f.larg.push([k,k,5.5],[k+1,k+1,2.5],[k+2,k+2,14.5]);f.m(5,k,5,k+1,"Note",{...Or,b:"kmmm"}).p(5,k+2,"Items/Elève",{f:[9,1],r:K.orange,b:"mkmm"});f.cf.push(`${col(k)}6:${col(k)}${der}`)};
-  const Q=es.map(()=>({t:[]}));
+  const Q=es.map(()=>({t:[],n:[]}));f.t0=t0;f.Q=Q;f.tv=tv;
   SOUS[c].forEach((x,i)=>{const k=2+3*i,d=pos[c+"."+(i+1)],[pp,ss]=[col(d),col(d+1)];bloc(k);f.m(2,k,2,k+2,x,{...V,b:"kkmm"}).m(3,k,3,k+2,"Jeux",{...V,f:[10],b:"kkmm"});
    f.m(4,k,4,k+2,es.reduce((a,n)=>a+((B[n]||{})[c+"."+(i+1)]||[0,0])[1],0),{f:[14,1],r:K.orange,b:"kkmm"},`SUM(Daten!$${ss}$4:$${ss}$${N+3})`);
    rs.forEach((r,j)=>{const[u,s]=(B[j+1]||{})[c+"."+(i+1)]||[0,0],q=j+4,a=col(k+1)+r,pc=s<mini||!s?"":100*u/s;
     f.p(r,k,!s?"":pc===""?"/":lettre(pc),G0,`IF(Daten!$${ss}$${q}=0,"",IF(${a}="","/",${fNote(a)}))`).p(r,k+1,pc,{f:[8],r:K.orangeC,b:"..mm",n:";;;"},`IF(OR(Daten!$${ss}$${q}=0,Daten!$${ss}$${q}<${seuil(15)}),"",100*Daten!$${pp}$${q}/Daten!$${ss}$${q})`)
      .p(r,k+2,s?u+" / "+s:"",{f:[13],r:ligneE(j),b:"tkmm"},`IF(Daten!$${ss}$${q}=0,"",Daten!$${pp}$${q}&" / "&Daten!$${ss}$${q})`)})});
   for(let i=0;i<nt;i++){const k=t0+3*i,o=tv[i]||{},y={r:K.test};bloc(k);f.m(2,k,2,k+2,o.c||KA,{f:[11,1],...y,b:"kkmm",w:1}).m(3,k,3,k+2,o.t??"",{f:[11,1],...y,b:"kkmm",w:1}).m(4,k,4,k+2,o.n??"",{f:[14,1],...y,b:"kkmm"});
-   const M=`$${col(k)}$4`;rs.forEach((r,j)=>{const v=o.p?o.p[j]??"":"",it=col(k+2)+r,a=col(k+1)+r,pc=typeof v==="number"&&o.n>0?100*v/o.n:"";if(pc!=="")Q[j].t.push(pc);
+   const M=`$${col(k)}$4`;rs.forEach((r,j)=>{const v=o.p?o.p[j]??"":"",it=col(k+2)+r,a=col(k+1)+r,pc=typeof v==="number"&&o.n>0?100*v/o.n:"";if(pc!=="")Q[j].t.push(pc);Q[j].n.push(lettre(pc));
     f.p(r,k,lettre(pc),G0,fNote(a)).p(r,k+1,pc,{f:[8],r:K.orangeC,b:"..mm",n:";;;"},`IF(AND(ISNUMBER(${it}),N(${M})>0),100*${it}/${M},"")`).p(r,k+2,v,{f:[14],r:ligneE(j),b:"tkmm"})})}
   f.liens=[["A3",col(t0)+2],["A5",col(g0)+2]];f.dv.push(`<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="${Array.from({length:nt},(_,i)=>col(t0+3*i)+2).join(" ")}"><formula1>${listes[c]}</formula1></dataValidation>`);
   f.m(1,g0,1,g0+5,"Total",{f:[13,1],r:K.total,b:"kkmm"});["Jeux","Mes tests","Moyenne globale"].forEach((x,i)=>{const k=g0+2*i;f.larg.push([k,k,7],[k+1,k+1,9]);f.m(2,k,4,k+1,x,{f:[12,1],r:K.total,b:"kkmm",w:1}).p(5,k,"Note",{f:[11,1],r:K.total,b:"kmmm"}).p(5,k+1,"%",{f:[11,1],r:K.total,b:"mkmm"});f.cf.push(`${col(k)}6:${col(k)}${der}`)});
@@ -197,13 +200,14 @@ function classeur(l,old){
   S.forEach(([g,v],i)=>f.p(7+i,z,g,{r:({...COUL,D:"FF0000"})[g],b:"kkkk"}).p(7+i,z+1,i<6?v:"<"+S[5][1],{r:"FFFFFF",b:"kkkk",a:"right"},`Klass!$J$${5+i}`));
   f.m(15,z,15,z+1,"Moyenne de la classe:",{f:[12,1],r:K.creme,b:"kkkk"}).p(16,z,lettre(mc),{f:[18,1],r:K.creme,b:"kkkk"},fNote(col(z+1)+16)).p(16,z+1,mc,{f:[12,1],r:K.creme,b:"kkkk",n:"0.0"},`IF(COUNT(${ma}6:${ma}${der})=0,"",AVERAGE(${ma}6:${ma}${der}))`);f.cf.push(col(z)+16);f.g0=g0}
  // --- Bilan
- const bi=feuille("Bilan",{tab:"92D050",fond:K.orange,fige:[1,4],zoom:85}),pb=c=>{const i=CK.indexOf(c);return 2+3*i+Math.floor(i/4)};F.splice(1,0,F.pop());
- bi.larg=[[1,1,16]];bi.haut={1:42,2:30,3:30,4:48};bi.m(1,2,1,39,"Résultats bilan intermédiaire",{f:[28,1],r:K.orange}).m(2,1,4,1,"Nimm vun de Schüler",{f:[11,1],r:"FFFF00",b:"kkkk",w:1});
+ const bi=feuille("Bilan",{tab:"92D050",fond:K.orange,fige:[1,4],zoom:85}),pb=c=>{const i=CK.indexOf(c);return 2+5*i+Math.floor(i/4)};F.splice(1,0,F.pop());
+ bi.larg=[[1,1,16]];bi.haut={1:42,2:30,3:30,4:48};bi.m(1,2,1,63,"Résultats bilan intermédiaire",{f:[28,1],r:K.orange}).m(2,1,4,1,"Nimm vun de Schüler",{f:[11,1],r:"FFFF00",b:"kkkk",w:1});
  es.forEach((n,i)=>{bi.haut[i+5]=24;bi.p(i+5,1,noms[i],{f:[11,1],r:ligneE(i),b:"mkmm"},"Klass!$C$"+(i+4))});
- CK.forEach((c,i)=>{const k=pb(c),m=MAT[c[0]],f=pages[c];if(i%4===0){bi.m(2,k,2,k+11,m[0],{f:[20,1,m[2]],r:m[1],b:"ddkk"});if(i)bi.larg.push([k-1,k-1,7])}
-  bi.m(3,k,3,k+2,NOMC[c],{f:[11,1,m[2]],r:m[1],b:"kkmm"}).p(4,k,"Resultater aus de Spiller",{r:K.entete,b:"kmmk",w:1}).p(4,k+1,"Resultater aus den Tester",{r:K.entete,b:"mmmk",w:1}).p(4,k+2,"Note fir de Bilan",{f:[11,1],r:K.vif,b:"mkmk",w:1});bi.larg.push([k,k+2,12]);
+ CK.forEach((c,i)=>{const k=pb(c),m=MAT[c[0]],f=pages[c];if(i%4===0){bi.m(2,k,2,k+19,m[0],{f:[20,1,m[2]],r:m[1],b:"ddkk"});if(i)bi.larg.push([k-1,k-1,7])}
+  bi.m(3,k,3,k+4,NOMC[c],{f:[11,1,m[2]],r:m[1],b:"kkmm"}).p(4,k,"Resultater aus de Spiller",{r:K.entete,b:"kmmk",w:1}).p(4,k+4,"Note fir de Bilan",{f:[11,1],r:K.vif,b:"mkmk",w:1});bi.larg.push([k,k,12],[k+1,k+3,10],[k+4,k+4,12]);const ong=`'${ONG[c]}'!$`;
+  for(let i=0;i<3;i++){const a=ong+col(f.t0+3*i)+"$3";bi.p(4,k+1+i,(f.tv[i]||{}).t||"Test "+(i+1),{r:K.test,b:"mmmk",w:1},`IF(${a}="","Test ${i+1}",${a})`)}
   es.forEach((n,j)=>{const r=j+5,q=`'${ONG[c]}'!$`,a=r+1,y=ligneE(j),[g,t,w]=f.res[j],main=(O.mains[c]||[])[j],s={f:[12,1],r:y,b:"kmmm"},zg=b=>q+col(f.g0+b)+"$"+a;
-   bi.p(r,k,g,s,`IF(${zg(0)}="","",${zg(0)})`).p(r,k+1,t,{...s,b:"mmmm"},zg(2)).p(r,k+2,main||lettre(w),{f:[12,1],r:K.orangeC,b:"mkmm"},main?0:zg(4))});bi.cf.push(`${col(k+2)}5:${col(k+2)}${N+4}`)});
+   bi.p(r,k,g,s,`IF(${zg(0)}="","",${zg(0)})`).p(r,k+4,main||lettre(w),{f:[12,1],r:K.orangeC,b:"mkmm"},main?0:zg(4));for(let i=0;i<3;i++){const v=ong+col(f.t0+3*i)+"$"+a;bi.p(r,k+1+i,f.Q[j].n[i],{...s,b:"mmmm"},`IF(${v}="","",${v})`)}});bi.cf.push(`${col(k+4)}5:${col(k+4)}${N+4}`)});
  // --- Résultats
  const re2=feuille("Résultats",{fige:[0,1],filtre:`A1:K${fin}`}),he={f:[11,1],r:K.entete,b:"mmmm"};re2.larg=[17,6,16,26,48,32,30,9,9,10,8].map((w,i)=>[i+1,i+1,w]);
  ["Date","N°","Élève","Jeu","Étape","Compétence","Sous-catégorie","Points","Sur","Boss","Code"].forEach((x,i)=>re2.p(1,i+1,x,he));
@@ -237,6 +241,6 @@ const pourExcel=()=>R.filter(r=>(!$("du").value||jour(r.date)>=$("du").value)&&(
 const donne=b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Lernspiele-Bilan-"+jour(new Date())+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $("excel").onclick=()=>{donne(classeur(pourExcel()));$("ditx").textContent=""};
 $("maj").onclick=()=>$("fich").click();
-$("fich").onchange=async()=>{const f=$("fich").files[0];if(!f)return;$("ditx").textContent="Un instant…";try{const o=await lisAncien(await f.arrayBuffer());donne(classeur(pourExcel(),o));$("ditx").textContent=`C’est fait. Le nouveau fichier contient les derniers résultats des jeux et ${o.nt?`tes ${o.nt} test${o.nt>1?"s":""}`:"aucun test, car tu n’en as pas encore écrit"}. Ton ancien fichier n’a pas changé.`}catch(e){console.error(e);$("ditx").textContent="Je n’arrive pas à lire ce fichier. Choisis celui que tu as téléchargé sur cette page, enregistré en .xlsx."}$("fich").value=""};
+$("fich").onchange=async()=>{const f=$("fich").files[0];if(!f)return;$("ditx").textContent="Un instant…";try{const o=await lisAncien(await f.arrayBuffer());if(o.noms.some(x=>x)){localStorage.setItem("lsc32_resultats_noms",JSON.stringify(o.noms));P=o.noms.slice();montre()}donne(classeur(pourExcel(),o));$("ditx").textContent=`C’est fait. Le nouveau fichier contient les derniers résultats des jeux et ${o.nt?`tes ${o.nt} test${o.nt>1?"s":""}`:"aucun test, car tu n’en as pas encore écrit"}. Ton ancien fichier n’a pas changé.`}catch(e){console.error(e);$("ditx").textContent="Je n’arrive pas à lire ce fichier. Choisis celui que tu as téléchargé sur cette page, enregistré en .xlsx."}$("fich").value=""};
 
 </script></body></html>
