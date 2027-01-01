@@ -137,7 +137,7 @@ const AVANCE={tower:d=>somme({...(d.stars||[])})*1e5+somme({...(d.pts||[])}),gri
 function fusion(j,a,b){const[p,s]=AVANCE[j](b)>AVANCE[j](a)?[b,a]:[a,b],o={...s,...p};
  if(j==="tower"){o.pts=rang(p.pts,s.pts);o.stars=rang(p.stars,s.stars);o.combos=plus(p.combos,s.combos);o.seen=Math.max(+p.seen||0,+s.seen||0);o.met=p.met&&s.met?plus(p.met,s.met):null;o.tally={}}
  if(j==="grimoire"){for(const k of["ouv","et"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.mots=plus(p.mots,s.mots);o.chaps=liste(p.chaps,s.chaps);if(p.lus||s.lus)o.lus=plus(p.lus,s.lus);o.m={...obj(s.m),...obj(p.m)};for(const n in o.m){const x=obj(p.m)[n],y=obj(s.m)[n];if(x&&y)o.m[n]={...x,done:plus(x.done,y.done)}}o.done=(o.m[o.dernier]||{}).done||{}}
- if(j==="detektei"){for(const k of["k","t","fin","alles"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.f=plus(p.f,s.f);o.b=liste(p.b,s.b);o.sachen=liste(p.sachen,s.sachen);o.r={...obj(s.r),...obj(p.r)};o.det=p.det||s.det||null}
+ if(j==="detektei"){for(const k of["k","t","fin","alles"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.f=plus(p.f,s.f);o.b=liste(p.b,s.b);o.sachen=liste(p.sachen,s.sachen);if(p.lager||s.lager)o.lager=liste(p.lager,(s.lager||[]).filter(x=>!(p.sachen||[]).includes(x)));o.r={...obj(s.r),...obj(p.r)};o.det=p.det||s.det||null}
  if(j==="lernspiele"){o.s=[...new Map([...(s.s||[]),...(p.s||[])].map(x=>[x.id,x])).values()].sort((x,y)=>x.t-y.t).slice(-3000);o.w=plus(p.w,s.w)}
  return o}
 async function rpc(f,c,vite){const body=JSON.stringify(c),a=new AbortController(),t=setTimeout(()=>a.abort(),8000);try{const r=await fetch(SB[0]+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SB[1],"Content-Type":"application/json"},body,signal:a.signal,keepalive:!!vite&&body.length<30000});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -173,7 +173,7 @@ function chiffre(k){if(k==="x"){saisi=saisi.slice(0,-1);return points()}if(saisi
 function choix(g){ferme();moi=g;garde();$("#partie").hidden=g.id!=="p";$("#pmsg").textContent="";$("#salut").textContent="Hallo "+g.n+"! "+g.a;montre("choix");dit("");if(!encours[g.id+"/"+dernierJeu])demande(g.id)}
 /* les jeux arrivent déjà pendant que l'enfant choisit ; Tower Defense, le plus lourd à ouvrir, en premier */
 /* numéro de version de chaque jeu (versions.json, jamais gardé en mémoire) : une mise à jour arrive tout de suite sur les appareils */
-let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "a146c3c1", "lernspiele.html": "86665704"};const adr=f=>V[f]?f+"?v="+V[f]:f;
+let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "55373548", "lernspiele.html": "86665704"};const adr=f=>V[f]?f+"?v="+V[f]:f;
 const versions=()=>{const a=new AbortController();setTimeout(()=>a.abort(),4000);return fetch("versions.json?"+Date.now(),{cache:"no-store",signal:a.signal}).then(r=>r.ok?r.json():{}).then(v=>{V={...V,...v}}).catch(()=>{})};
 const pret=versions();addEventListener("pageshow",e=>{if(e.persisted)versions()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)versions()});
 const pris=new Set(),avance=n=>{const f=adr(n);if(!pris.has(f)){pris.add(f);return fetch(f).then(r=>r.blob()).catch(()=>pris.delete(f))}};
