@@ -1,0 +1,32 @@
+# Réveil de la base des résultats : la version gratuite se met en pause après 7 jours sans activité.
+# Aucune donnée d'élève n'est lue : la fonction « reveil » répond seulement « true ».
+name: Réveil de la base
+on:
+  schedule:
+    - cron: "17 5,11,17 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/reveil.yml"]
+permissions:
+  actions: write
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Appeler la base
+        run: |
+          for i in 1 2 3; do
+            r=$(curl -fsS --retry 5 --retry-delay 20 --retry-all-errors --max-time 30 -X POST \
+              "https://rhssvzhucatauxeezryz.supabase.co/rest/v1/rpc/reveil" \
+              -H "apikey: sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB" -H "Content-Type: application/json" -d '{}')
+            echo "réponse $i : $r"
+            [ "$r" = "true" ]
+            sleep 5
+          done
+      # GitHub arrête les tâches programmées après 60 jours sans changement dans le dépôt : on la réactive à chaque passage.
+      - name: Rester actif
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/reveil.yml/enable"
