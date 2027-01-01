@@ -1581,7 +1581,7 @@ async function srvSync(){if(!SRV||syncing)return;const sent=store.get("lsc32_srv
 async function srvPing(){if(!SRV)return;try{const r=await fetch("/ping",{cache:"no-store"});SRVOK=r.ok&&(await r.text()).trim()==="ok"}catch(e){SRVOK=false}render()}
 async function fetchMine(){if(!SRV||!S.stu)return;const n=S.stu;try{const r=await fetch("/api/student/"+n,{cache:"no-store"});if(r.ok){REMOTE[n]=await r.json();render()}}catch(e){}}
 if(SRV){srvPing().then(srvSync);setInterval(srvSync,30000)}
-const mySess=()=>{const m=new Map();for(const x of (REMOTE[S.stu]||[]))if(x&&x.s===S.stu)m.set(x.id,x);for(const x of SESS)if(x.s===S.stu)m.set(x.id,x);return[...m.values()]};
+const mySess=()=>{const m=new Map();for(const x of [...(REMOTE[S.stu]||[]),...store.get("lsc32_fern_"+S.stu,[])])if(x&&x.s===S.stu)m.set(x.id,x);for(const x of SESS)if(x.s===S.stu)m.set(x.id,x);return[...m.values()].sort((a,b)=>a.t-b.t)};
 
 /* ===================== state ===================== */
 const ROUND=5,BOSS=8;
