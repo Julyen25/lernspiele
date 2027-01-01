@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Unsere Lernspiele</title>
-<meta name="claude:search" content="Startseite für die Lernspiele einer Klasse: Das Kind tippt auf seinen Namen und wählt dann eines von vier Spielen, Tower Defense für Mathematik, Le Grimoire magique für Französisch, Detektei Dachs für Deutsch oder die Lernspiele zum Üben. Bunte Hügellandschaft, große Knöpfe, für iPads gemacht.">
+<meta name="claude:search" content="Startseite für die Lernspiele einer Klasse: Das Kind tippt auf seinen Namen und wählt dann eines der Spiele, Tower Defense für Mathematik, Le Grimoire magique für Französisch, Detektei Dachs für Deutsch oder die Lernspiele zum Üben. Bunte Hügellandschaft, große Knöpfe, für iPads gemacht.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lernspiele">
@@ -50,7 +50,7 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800}
 iframe{flex:1;width:100%;border:0;position:relative}#attente{position:absolute;inset:45% 0 auto;text-align:center;color:#fff;font-size:22px;margin:0}
 @media(max-width:960px){#jeux{grid-template-columns:repeat(2,minmax(0,1fr))}.jeu b{font-size:25px}}
 @media(max-width:620px){#jeux{grid-template-columns:1fr}.jeu{display:grid;grid-template-columns:40% 1fr;padding:0;align-content:center}.jeu img{grid-row:1/5;height:100%;aspect-ratio:1/1}#noms{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#noms button{font-size:17px}}
-</style>
+@media(min-width:961px){#jeux{grid-template-columns:repeat(5,minmax(0,1fr))}}</style>
 </head>
 <body>
 <main class="ecran" id="qui">
@@ -96,6 +96,7 @@ const JEUX=[
  {k:"tower",f:"tower.html",h:i=>"#p"+(i==="g"?99:i==="p"?0:i==="q"?98:i),t:"Tower Defense",d:"Mathematik",r:"Mathématiques"},
  {k:"grimoire",f:"grimoire.html",h:i=>"#g"+i,t:"Le Grimoire magique",d:"Französisch",r:"Français"},
  {k:"detektei",f:"detektei.html",h:i=>"#g"+i,t:"Detektei Dachs",d:"Deutsch",r:"Allemand"},
+/*BOSS*/ {k:"boss",f:"boss.html",h:i=>"#g"+i,t:"Alle gegen den Boss",d:"Alle zusammen, mit der Tafel",r:"Toute la classe ensemble, avec le tableau"},/*FIN*/
  {k:"lernspiele",f:"lernspiele.html",h:i=>"#s"+String(i==="g"?N+1:i==="p"?99:i==="q"?N+2:i).padStart(2,"0"),t:"Lernspiele",d:"Üben mit Erklärungen",r:"S’entraîner avec des explications"}];
 let moi=null,jeu=null,cadre=null;
 const garde=()=>{try{sessionStorage.setItem("lsc32_ici",JSON.stringify({m:moi&&moi.id,j:jeu&&jeu.k}))}catch(e){}};
@@ -112,11 +113,12 @@ const SB=["https://rhssvzhucatauxeezryz.supabase.co", "sb_publishable_D4tTvA7cy_
 const marque=(c,r,h)=>{etats[c]=[r,h];ecris(SK,etats)};
 const emp=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return s.length+"."+h.toString(36)},h_=d=>emp(JSON.stringify(d));
 const nLS=i=>i==="q"?N+2:+i;
-const CLEP={tower:i=>NS+"td_"+(i==="p"?0:i==="q"?98:i),grimoire:i=>"sjf_grimoire_"+NS+i+"_1",detektei:i=>"detektei_"+NS+"p"+i};
-const suivi=(j,i)=>SY&&i!=="g"&&!(j==="lernspiele"&&i==="p");
+const CLEP={tower:i=>NS+"td_"+(i==="p"?0:i==="q"?98:i),grimoire:i=>"sjf_grimoire_"+NS+i+"_1",detektei:i=>"detektei_"+NS+"p"+i,schloss:i=>"erfinder_"+NS+"p"+i};
+const suivi=(j,i)=>SY&&i!=="g"&&j!=="boss"&&!(j==="lernspiele"&&i==="p");
 const poids=i=>{const o={},a=NS+"weak_",z="_"+nLS(i);try{for(let k=0;k<localStorage.length;k++){const c=localStorage.key(k);if(c.startsWith(a)&&c.endsWith(z))o[c.slice(a.length,-z.length)]=lis(c,{})}}catch(e){}return Object.fromEntries(Object.entries(o).sort((x,y)=>x[0]<y[0]?-1:1))};
 /* lire une partie sur cet appareil, sous la forme envoyée en ligne ; null = pas de partie */
 function lit(j,i){
+ if(j==="boss")return null; /* combat en direct : rien à garder d'un iPad à l'autre */
  if(j!=="lernspiele"){const d=lis(CLEP[j](i),null);if(!d||typeof d!=="object")return null;if(j==="tower")d.tally={};return d}
  const n=nLS(i),m=new Map(),w=poids(i);for(const x of[...lis(NS+"fern_"+n,[]),...lis(NS+"sessions",[])])if(x&&x.s===n){const{row,q,s,...r}=x;m.set(x.id,r)}
  return m.size||Object.keys(w).length?{s:[...m.values()].sort((a,b)=>a.t-b.t).slice(-3000),w}:null}
@@ -133,11 +135,14 @@ const plus=(p,s)=>{p=obj(p);s=obj(s);const o={...s,...p};for(const k in s)if(k i
 const liste=(p,s)=>[...new Set([...(p||[]),...(s||[])])],rang=(p,s)=>Array.from({length:Math.max((p||[]).length,(s||[]).length)},(_,k)=>Math.max(+(p||[])[k]||0,+(s||[])[k]||0));
 const somme=o=>Object.values(obj(o)).reduce((a,b)=>a+(+b||0),0);
 const fini=d=>Object.values(obj(d.m)).reduce((a,w)=>a+Object.keys(obj(w&&w.done)).length,0);
-const AVANCE={tower:d=>somme({...(d.stars||[])})*1e5+somme({...(d.pts||[])}),grimoire:d=>fini(d)*1e4+(+d.et||0),detektei:d=>somme(d.f)*1e4+(+d.t||0),lernspiele:d=>(d.s||[]).length};
+const AVANCE={tower:d=>somme({...(d.stars||[])})*1e5+somme({...(d.pts||[])}),grimoire:d=>fini(d)*1e4+(+d.et||0),detektei:d=>somme(d.f)*1e4+(+d.t||0),schloss:d=>(+d.t||0)*1e3+(d.hab||[]).length,lernspiele:d=>(d.s||[]).length};
 function fusion(j,a,b){const[p,s]=AVANCE[j](b)>AVANCE[j](a)?[b,a]:[a,b],o={...s,...p};
  if(j==="tower"){o.pts=rang(p.pts,s.pts);o.stars=rang(p.stars,s.stars);o.combos=plus(p.combos,s.combos);o.seen=Math.max(+p.seen||0,+s.seen||0);o.met=p.met&&s.met?plus(p.met,s.met):null;o.tally={}}
  if(j==="grimoire"){for(const k of["ouv","et"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.mots=plus(p.mots,s.mots);o.chaps=liste(p.chaps,s.chaps);if(p.lus||s.lus)o.lus=plus(p.lus,s.lus);o.m={...obj(s.m),...obj(p.m)};for(const n in o.m){const x=obj(p.m)[n],y=obj(s.m)[n];if(x&&y)o.m[n]={...x,done:plus(x.done,y.done)}}o.done=(o.m[o.dernier]||{}).done||{}}
  if(j==="detektei"){for(const k of["k","t","fin","alles"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.f=plus(p.f,s.f);o.b=liste(p.b,s.b);o.sachen=liste(p.sachen,s.sachen);if(p.lager||s.lager)o.lager=liste(p.lager,(s.lager||[]).filter(x=>!(p.sachen||[]).includes(x)));o.r={...obj(s.r),...obj(p.r)};o.det=p.det||s.det||null}
+ /* Escape Game : une salle refaite en plus difficile (lv) remplace l'ancienne ; à égalité, on réunit ; l'argent suit la partie la plus avancée */
+ if(j==="schloss"){for(const k of["t","intro","fin"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.hab=liste(p.hab,s.hab);o.st={...obj(s.st),...obj(p.st)};for(const k in o.st)o.st[k]=rang(obj(p.st)[k],obj(s.st)[k]);
+  o.r={...obj(s.r),...obj(p.r)};for(const n in o.r){const x=obj(p.r)[n],y=obj(s.r)[n];if(!x||!y)continue;const lx=+x.lv||0,ly=+y.lv||0;o.r[n]=lx!==ly?(lx>ly?x:y):{...y,...x,...Object.fromEntries(["auf","f","war"].filter(k=>k in x||k in y).map(k=>[k,Math.max(+x[k]||0,+y[k]||0)])),g:rang(x.g,y.g),c:plus(x.c,y.c)}}}
  if(j==="lernspiele"){o.s=[...new Map([...(s.s||[]),...(p.s||[])].map(x=>[x.id,x])).values()].sort((x,y)=>x.t-y.t).slice(-3000);o.w=plus(p.w,s.w)}
  return o}
 async function rpc(f,c,vite){const body=JSON.stringify(c),a=new AbortController(),t=setTimeout(()=>a.abort(),8000);try{const r=await fetch(SB[0]+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SB[1],"Content-Type":"application/json"},body,signal:a.signal,keepalive:!!vite&&body.length<30000});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -164,7 +169,9 @@ async function prend(j,i){if(!suivi(j,i))return true;
  else if(e&&h_(loc)===e[1]){pose(j,i,x.donnees);marque(c,x.rev,h_(lit(j,i)))}
  else{pose(j,i,fusion(j,loc,x.donnees));marque(c,x.rev,"")}
  return true}
-const pousseIci=vite=>{if(cadre&&jeu&&moi)pousse(jeu.k,moi.id,vite)};
+/* Escape Game à deux : la partie du 2e joueur est chargée quand il arrive, puis enregistrée comme celle du 1er */
+const zweite=new Set();window.__zweiter=async i=>{i=String(i);if(!cadre||!jeu||jeu.k!=="schloss"||i==="g"||!gens().some(g=>g.id===i))return;zweite.add(i);await prend("schloss",i)};
+const pousseIci=vite=>{if(cadre&&jeu&&moi){pousse(jeu.k,moi.id,vite);for(const z of zweite)pousse("schloss",z,vite)}};
 let tour=false;async function pousseTout(){if(!SY||cadre||tour)return;tour=true;try{for(const g of gens())for(const j of JEUX){if(cadre)return;await pousse(j.k,g.id)}}finally{tour=false}}
 if(SY){setInterval(()=>cadre?pousseIci():0,15000);setInterval(pousseTout,60000);setTimeout(pousseTout,4000);addEventListener("online",()=>cadre?pousseIci():pousseTout());document.addEventListener("visibilitychange",()=>{if(document.hidden)setTimeout(pousseIci,60,true)});addEventListener("pagehide",()=>pousseIci(true))}
 
@@ -173,7 +180,7 @@ function chiffre(k){if(k==="x"){saisi=saisi.slice(0,-1);return points()}if(saisi
 function choix(g){ferme();moi=g;garde();$("#partie").hidden=g.id!=="p";$("#pmsg").textContent="";$("#salut").textContent="Hallo "+g.n+"! "+g.a;montre("choix");dit("");if(!encours[g.id+"/"+dernierJeu])demande(g.id)}
 /* les jeux arrivent déjà pendant que l'enfant choisit ; Tower Defense, le plus lourd à ouvrir, en premier */
 /* numéro de version de chaque jeu (versions.json, jamais gardé en mémoire) : une mise à jour arrive tout de suite sur les appareils */
-let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "55373548", "lernspiele.html": "86665704"};const adr=f=>V[f]?f+"?v="+V[f]:f;
+let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "55373548", "lernspiele.html": "86665704", "boss.html": "96d54030"};const adr=f=>V[f]?f+"?v="+V[f]:f;
 const versions=()=>{const a=new AbortController();setTimeout(()=>a.abort(),4000);return fetch("versions.json?"+Date.now(),{cache:"no-store",signal:a.signal}).then(r=>r.ok?r.json():{}).then(v=>{V={...V,...v}}).catch(()=>{})};
 const pret=versions();addEventListener("pageshow",e=>{if(e.persisted)versions()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)versions()});
 const pris=new Set(),avance=n=>{const f=adr(n);if(!pris.has(f)){pris.add(f);return fetch(f).then(r=>r.blob()).catch(()=>pris.delete(f))}};
@@ -186,7 +193,7 @@ async function ouvre(j){ferme();const m=moi,n=++essai,c=m.id+"/"+j.k;dit("Dein S
  if(!ok&&!lit(j.k,m.id)&&forcer!==c){forcer=c;return dit("Dein Spielstand konnte nicht geladen werden. Ist das Internet an? Tippe noch einmal auf das Spiel, um es zu versuchen oder ohne deinen Spielstand zu spielen. <span lang=\"fr\">Ta partie n’a pas pu être chargée. Touche encore une fois le jeu pour réessayer ou pour jouer sans elle.</span>")}
  forcer="";dit("");jeu=j;dernierJeu=j.k;garde();$("#qui2").textContent=moi.a+" "+moi.n;cadre=document.createElement("iframe");cadre.title=j.t;cadre.allow="autoplay; fullscreen";cadre.src=adr(j.f)+j.h(moi.id);$("#jeu").append(cadre);montre("jeu");cadre.focus()}
 /* avant de fermer un jeu, il enregistre la partie et prépare ses résultats */
-function ferme(){if(cadre){try{cadre.contentWindow.__bye&&cadre.contentWindow.__bye()}catch(e){}cadre.remove();cadre=null;if(jeu&&moi){const j=jeu.k,i=moi.id;if(SY)referme(j,i);pousse(j,i)}setTimeout(vide,400)}jeu=null}
+function ferme(){if(cadre){try{cadre.contentWindow.__bye&&cadre.contentWindow.__bye()}catch(e){}cadre.remove();cadre=null;if(jeu&&moi){const j=jeu.k,i=moi.id;if(SY)referme(j,i);pousse(j,i);for(const z of zweite)pousse("schloss",z);zweite.clear()}setTimeout(vide,400)}jeu=null}
 $("#jeux").innerHTML=JEUX.map(j=>`<button class="jeu" data-j="${j.k}"><img src="img/${j.k}.jpg" alt=""><b>${j.t}</b><span>${j.d}</span><small lang="fr">${j.r}</small></button>`).join("");
 $("#jeux").onclick=e=>{const b=e.target.closest("[data-j]");if(b)ouvre(JEUX.find(j=>j.k===b.dataset.j))};
 $("#changer").onclick=$("#cretour").onclick=qui;$("#pave").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"x"].map(k=>k===""?"<span></span>":`<button data-k="${k}"${k==="x"?' aria-label="Löschen"':""}>${k==="x"?"⌫":k}</button>`).join("");$("#pave").onclick=e=>{const b=e.target.closest("[data-k]");if(b)chiffre(b.dataset.k)};addEventListener("keydown",e=>{if($("#code").hidden)return;if(/^\d$/.test(e.key))chiffre(e.key);else if(e.key==="Backspace")chiffre("x")});$("#retour").onclick=()=>choix(moi);
@@ -199,7 +206,7 @@ $("#pcopie").onclick=async()=>{const s=localStorage.getItem(TD);if(!s){$("#pmsg"
 /* résultats : vers la base de la classe (clé « sb- ») ou vers un Google Sheet ; en cas d'échec, le jeu garde la ligne et réessaie */
 window.__envoi=async(k,o)=>{if(k.slice(0,3)!=="sb-")return fetch(`https://script.google.com/macros/s/${k}/exec`,o);const r=await fetch("https://rhssvzhucatauxeezryz.supabase.co/rest/v1/rpc/recevoir",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_D4tTvA7cy_FBsshmGmCb5w_6fQKmYEB","Content-Type":"application/json"},body:JSON.stringify({classe:k,lignes:JSON.parse(o.body).rows})});if(!r.ok)throw Error("envoi "+r.status);return r};
 let part=false;async function vide(){if(!CL||cadre||part||!window.__envoi)return;part=true;const va=rows=>__envoi(CL.k,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows})});
- try{for(const f of["td_queue","gr_queue","dd_queue"])for(let q;(q=lis(NS+f,[]).slice(0,100)).length;){await va(q);const d=new Set(q.map(x=>x.id));ecris(NS+f,lis(NS+f,[]).filter(x=>!d.has(x.id)))}
+ try{for(const f of["td_queue","gr_queue","dd_queue","ef_queue","bo_queue"])for(let q;(q=lis(NS+f,[]).slice(0,100)).length;){await va(q);const d=new Set(q.map(x=>x.id));ecris(NS+f,lis(NS+f,[]).filter(x=>!d.has(x.id)))}
   for(let q;(q=lis(NS+"sessions",[]).filter(x=>x.q>lis(NS+"sheetseq",0)&&x.row&&x.s<=N).sort((a,b)=>a.q-b.q).slice(0,100)).length;){await va(q.map(x=>x.row));ecris(NS+"sheetseq",Math.max(...q.map(x=>x.q)))}}catch(e){}part=false}
 setTimeout(vide,1500);setInterval(vide,60000);addEventListener("online",vide);
 /* carte QR d'un élève : #s05 ouvre directement ses jeux */

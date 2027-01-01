@@ -128,6 +128,7 @@ const COUL={"D":"FF6B6B","C":"FB8C39","C+":"F1DF59","B":"FFFF00","B+":"CAD050","
 const note=(p,s)=>s<MINI?"/":SEUILS.find(x=>100*p/s>=x[1])[0];
 const DRG={"Wortschatz":1,"Artikel":5,"Wortarten":8,"Mehrzahl":5,"Präsens":2,"Präsens: unregelmäßige Verben":2,"Satzbau":8,"Gegenteil":6,"Adjektive":6,"Präpositionen":7,"Groß oder klein?":9,"Wem gehört es?":7,"i oder ie?":9,"Ableiten: ä und äu":9,"Satzzeichen":8,"W-Fragen":8,"Nomen ordnen":5,"Verben mit Vorsilben":2,"Wort verlängern":9,"Adjektive vor dem Nomen":6,"Perfekt":3,"Doppellaute":9,"Wörtliche Rede":8,"Wortfeld „sagen“":1,"Subjekt und Prädikat":8,"Zusammengesetzte Nomen":5,"Imperativ":4,"Dehnungs-h":9,"Warum? – weil":8,"kein oder nicht?":7,"haben und sein":2,"Pronomen":7,"Gefühle mit weil":8,"Satzglieder":8,"Modalverben":4,"Präteritum: regelmäßige Verben":3,"Silben schwingen":9,"Merkwörter mit V":9,"Wortbausteine":1,"Steigerung":6,"Präteritum: unregelmäßige Verben":3,"ck und tz":9,"Mein Körper":1};
 const FRG=[[3,/passé composé|^avoir ou être/],[4,/impératif|^Interdit/],[5,/^(le, la|un ou une|un cahier|du, de la|faire du|jouer à ou)/],[6,/adjectif|^Comparer|^Décrire/i],[7,/^(au, à|mon, ma|notre|je, tu|avoir mal)/],[9,/phrase|^Dire non|question|^C.est, ce sont|^Où, combien|^Où \? Quand/],[8,/^Le son|^(é ou è|on ou om|en ou an|o, au|s, ss|eu ou|c, qu|ouille)|^Bien écrire/],[2,/verbe|^(attendre|vouloir|lire|finir|dormir|se laver|courir) ?(et|,)/i],[10,/^Exercices$/]];
+const ESC={"Das Spiegelfenster":"M1.5","Die Musterorgel":"M4.5","Der Parkettboden":"M1.3","Das Regal der Körper":"M4.5","Die Formentafel":"M4.5","Der geheime Plan":"M1.6","Das große Räderwerk":"M4.5","Die Drehscheibe":"M1.4","Der Lichtstrahl":"M1.4","Die Würfelnetze":"M1.1","Das Würfelgebäude":"M1.2","Die Zauberkrüge":"M3.4","Die goldene Waage":"M3.3","Die Wasserleitung":"M4.5","Das Gemüsebeet":"M3.6","Das Sternbild":"M4.5"};
 /* code de la sous-catégorie, par ex. M2.6 ; "" = ne compte pas */
 function sous(r){const e=String(r.etape);if(!(+r.sur>0))return"";
  if(r.jeu==="Tower Defense"){const[o,s,w]=e.split(" – "),i=["Addition","Soustraction","Multiplication","Division"].indexOf(o);
@@ -136,6 +137,8 @@ function sous(r){const e=String(r.etape);if(!(+r.sur>0))return"";
   const m=["Argent","Longueurs","Masses","Litres","Heures"].indexOf(o);return m<0?"":"M3."+(m+1)}
  if(r.jeu==="Le Grimoire magique"){const t=e.replace(/^Livre \d+ – /,"");return/^Lecture : /.test(t)?"F4.1":"F3."+(FRG.find(x=>x[1].test(t))||[1])[0]}
  if(r.jeu==="Detektei Dachs"){const t=e.replace(/^Kapitel \d+ – /,"");return/^Fall \d/.test(t)?"":t==="Lesen wie ein Detektiv"?"D4.1":t==="Gut zuhören"?"D2.1":"D3."+(DRG[t]||10)}
+ if(r.jeu==="Alle gegen den Boss"){const m=/^(Mathe|Deutsch|Französisch): (.*)$/.exec(e);return m?sous({...r,etape:m[2],jeu:{Mathe:"Tower Defense",Deutsch:"Detektei Dachs","Französisch":"Le Grimoire magique"}[m[1]]}):""}
+ if(r.jeu==="Escape Game")return ESC[e]||"";
  const t=TABLE[r.jeu];return t?t[1][e]||t[0]:""}
 const comp=r=>sous(r).slice(0,2),nomS=c=>c?(SOUS[c.slice(0,2)][c.slice(3)-1]||""):"";
 const jour=d=>{d=new Date(d);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
