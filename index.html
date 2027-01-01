@@ -106,9 +106,13 @@ function code(g){pour=g;saisi="";points();$("#cmsg").textContent="";$("#cqui").t
 function chiffre(k){if(k==="x"){saisi=saisi.slice(0,-1);return points()}if(saisi.length>3)return;$("#cmsg").textContent="";saisi+=k;points();if(saisi.length===4){if(empreinte(saisi)===pour.h)choix(pour);else{saisi="";$("#cmsg").textContent="Falscher Code. / Mauvais code.";points()}}}
 function choix(g){ferme();moi=g;garde();$("#partie").hidden=g.id!=="p";$("#pmsg").textContent="";$("#salut").textContent="Hallo "+g.n+"! "+g.a;montre("choix")}
 /* les jeux arrivent déjà pendant que l'enfant choisit ; Tower Defense, le plus lourd à ouvrir, en premier */
-const pris=new Set(),avance=f=>{if(!pris.has(f)){pris.add(f);return fetch(f).then(r=>r.blob()).catch(()=>pris.delete(f))}};
-setTimeout(async()=>{for(const j of JEUX)await avance(j.f)},600);
-function ouvre(j){ferme();jeu=j;garde();$("#qui2").textContent=moi.a+" "+moi.n;cadre=document.createElement("iframe");cadre.title=j.t;cadre.allow="autoplay; fullscreen";cadre.src=j.f+j.h(moi.id);$("#jeu").append(cadre);montre("jeu");cadre.focus()}
+/* numéro de version de chaque jeu (versions.json, jamais gardé en mémoire) : une mise à jour arrive tout de suite sur les appareils */
+let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "a146c3c1", "lernspiele.html": "ca423381"};const adr=f=>V[f]?f+"?v="+V[f]:f;
+const versions=()=>{const a=new AbortController();setTimeout(()=>a.abort(),4000);return fetch("versions.json?"+Date.now(),{cache:"no-store",signal:a.signal}).then(r=>r.ok?r.json():{}).then(v=>{V={...V,...v}}).catch(()=>{})};
+const pret=versions();addEventListener("pageshow",e=>{if(e.persisted)versions()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)versions()});
+const pris=new Set(),avance=n=>{const f=adr(n);if(!pris.has(f)){pris.add(f);return fetch(f).then(r=>r.blob()).catch(()=>pris.delete(f))}};
+setTimeout(async()=>{await pret;for(const j of JEUX)await avance(j.f)},600);
+function ouvre(j){ferme();jeu=j;garde();$("#qui2").textContent=moi.a+" "+moi.n;cadre=document.createElement("iframe");cadre.title=j.t;cadre.allow="autoplay; fullscreen";cadre.src=adr(j.f)+j.h(moi.id);$("#jeu").append(cadre);montre("jeu");cadre.focus()}
 /* avant de fermer un jeu, il enregistre la partie et prépare ses résultats */
 function ferme(){if(cadre){try{cadre.contentWindow.__bye&&cadre.contentWindow.__bye()}catch(e){}cadre.remove();cadre=null;setTimeout(vide,400)}jeu=null}
 $("#jeux").innerHTML=JEUX.map(j=>`<button class="jeu" data-j="${j.k}"><img src="img/${j.k}.jpg" alt=""><b>${j.t}</b><span>${j.d}</span><small lang="fr">${j.r}</small></button>`).join("");
