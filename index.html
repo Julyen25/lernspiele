@@ -98,7 +98,7 @@ const JEUX=[
 let moi=null,jeu=null,cadre=null;
 const garde=()=>{try{sessionStorage.setItem("lsc32_ici",JSON.stringify({m:moi&&moi.id,j:jeu&&jeu.k}))}catch(e){}};
 const montre=v=>{for(const s of["qui","code","choix","jeu"])$("#"+s).hidden=s!==v;scrollTo(0,0)};
-function qui(){ferme();moi=null;garde();$("#avis").hidden=!PUBLIC||!!CL;const b=$("#noms");b.textContent="";for(const g of gens()){const e=document.createElement("button"),i=document.createElement("i");e.dataset.id=g.id;if(g.x)e.className="autre";i.textContent=g.a;i.setAttribute("aria-hidden","true");e.append(i,g.n);if(g.r){const r=document.createElement("small");r.textContent=g.r;e.append(r)}e.onclick=()=>g.h?code(g):choix(g);b.append(e)}montre("qui")}
+function qui(){ferme();moi=null;garde();$("#avis").hidden=!PUBLIC||!!CL||P.length>0;const b=$("#noms");b.textContent="";for(const g of gens()){const e=document.createElement("button"),i=document.createElement("i");e.dataset.id=g.id;if(g.x)e.className="autre";i.textContent=g.a;i.setAttribute("aria-hidden","true");e.append(i,g.n);if(g.r){const r=document.createElement("small");r.textContent=g.r;e.append(r)}e.onclick=()=>g.h?code(g):choix(g);b.append(e)}montre("qui")}
 /* code d'un enseignant : petite barrière pour les enfants, pas une vraie sécurité ; seule son empreinte est dans la page */
 const empreinte=c=>{let h=5381;for(const x of"lernspiele:"+c)h=((h*33)^x.charCodeAt(0))>>>0;return h.toString(36)};
 let saisi="",pour=null;const points=()=>{$("#points").textContent="●".repeat(saisi.length)+"○".repeat(4-saisi.length)};
