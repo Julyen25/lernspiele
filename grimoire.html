@@ -13,12 +13,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 h1,h2,h3{font-family:'Berkshire Swash',Georgia,serif;font-weight:400;line-height:1.1;margin:0}p{margin:0}
 #jeu{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
-#haut{position:absolute;left:12px;top:12px;max-width:min(60vw,560px);background:var(--papier);border:3px solid var(--encre);border-radius:16px;padding:8px 16px;pointer-events:none!important}
+#haut{position:absolute;left:12px;top:12px;max-width:min(50vw,560px);background:var(--papier);border:3px solid var(--encre);border-radius:16px;padding:8px 16px;pointer-events:none!important}
 #haut h2{font-size:24px;display:inline-block;margin-right:12px}#but{font-weight:700;font-size:16px}#haut.duel h2,#haut.duel .et{display:none}
-#vie{display:inline-flex;gap:3px;vertical-align:-3px}#vie i{width:22px;height:20px;background:#e2335a;clip-path:path('M11 19C4 13 0 10 0 5.500C0 2 2.500 0 5.500 0C8 0 10 1.500 11 3.500C12 1.500 14 0 16.500 0C19.500 0 22 2 22 5.500C22 10 18 13 11 19Z')}#vie .vide{background:#d5cbd9}#vie .demi{background:linear-gradient(90deg,#e2335a 50%,#d5cbd9 50%)}
+#vie{display:inline-flex;gap:3px;vertical-align:-3px}#vie i{width:22px;height:20px;background:#e2335a;clip-path:path('M11 19C4 13 0 10 0 5.500C0 2 2.500 0 5.500 0C8 0 10 1.500 11 3.500C12 1.500 14 0 16.500 0C19.500 0 22 2 22 5.500C22 10 18 13 11 19Z')}#vie .moit{width:11px}#vie .vide{background:#d5cbd9}#vie .demi{background:linear-gradient(90deg,#e2335a 50%,#d5cbd9 50%)}
 .et{font-weight:700;margin-left:12px;white-space:nowrap}.et svg{vertical-align:-3px}
 #menu{position:absolute;right:12px;top:12px;display:flex;gap:8px}#menu button{width:54px;height:54px;border-radius:16px;background:var(--papier);border:3px solid var(--encre);display:grid;place-items:center}#menu .actif{background:var(--or)}#menu #livre{background:var(--violet);color:#fff}
-#agir{position:absolute;right:26px;bottom:30px;width:96px;height:96px;border-radius:50%;background:rgba(255,250,240,.6);border:4px solid var(--encre);font:700 40px Andika,sans-serif;opacity:.55}#agir.pret{background:var(--or);opacity:1}
+#agir{position:absolute;right:26px;bottom:30px;width:96px;height:96px;border-radius:50%;background:rgba(255,250,240,.6);border:4px solid var(--encre);font:700 40px Andika,sans-serif;opacity:.55}#potion{position:absolute;right:36px;bottom:142px;width:76px;height:76px;border-radius:50%;background:rgba(255,232,238,.95);border:4px solid var(--encre);display:grid;place-items:center}#potion[hidden]{display:none}#potion:disabled{opacity:.5}#potion canvas{width:52px;height:52px}#potion b{position:absolute;right:-6px;top:-6px;min-width:28px;height:28px;line-height:24px;border-radius:14px;background:var(--violet);color:#fff;border:2px solid var(--encre);font-size:16px}#vie em{font-style:normal;font-weight:700;margin-left:4px}#mission .defi{font-size:21px;font-weight:700;line-height:1.3}#mission .defm{font-size:24px;font-weight:700;letter-spacing:1px;color:var(--violet)}.corps h3{margin:20px 0 8px}
+#agir.pret{background:var(--or);opacity:1}#agir.bag{opacity:.9;background:#e6d6ff}
 #joy{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.3);border:3px solid rgba(51,36,61,.5);pointer-events:none!important}#joy i{position:absolute;left:32px;top:32px;width:50px;height:50px;border-radius:50%;background:var(--papier);border:3px solid var(--encre)}
 #mission{position:absolute;left:12px;top:104px;width:min(330px,64vw);background:#fff3c4;border:3px solid var(--encre);border-radius:14px;padding:10px 14px}#mission p{margin-top:4px}
 #dlg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(860px,calc(100% - 24px));display:flex;gap:14px;align-items:flex-end;z-index:5}.port canvas{display:block;width:112px;height:112px;background:#cfe6ff;border:3px solid var(--encre);border-radius:18px}
@@ -48,17 +49,19 @@ h1,h2,h3{font-family:'Berkshire Swash',Georgia,serif;font-weight:400;line-height
 .onglets{display:flex;flex-wrap:wrap;gap:8px}.onglets button{min-height:46px;padding:0 16px;border-radius:14px;background:#ecdcff}.onglets .ici{background:var(--violet);color:#fff}.onglets .fermer{margin-left:auto;width:46px;padding:0;background:#ffdce1}.livre{height:100%}.corps{margin-top:14px}.corps>p{text-align:center}
 .mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.fiche{display:grid;justify-items:center;border-radius:14px;padding:10px 6px;background:#fff;border:3px solid #cdbde0;align-content:start}.fiche .emo{font-size:34px}.fiche.m{border-color:#7fa9ea;color:var(--m)}.fiche.f{border-color:#eb95a2;color:var(--f)}.fiche.l{border-color:#bd94e4;color:var(--l)}.fiche small{color:#5c4b66;font-size:14px}.cache{opacity:.45}.chap canvas{width:96px;height:96px}.chap.ici{background:#fff0c0;border-color:var(--encre)}.chap:disabled{opacity:.5}
 .sort{background:#fff;border:3px solid #cdbde0;border-radius:14px;margin-bottom:10px;padding:10px 16px}.sort summary{font-weight:700;min-height:34px;cursor:pointer}.plan{width:100%;border:3px solid var(--encre);border-radius:14px;margin-bottom:14px}.mondes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.mondes div{border-radius:12px;padding:8px;background:#e6dff0;color:#6b5b7a;display:grid}.mondes .ici{background:var(--or);color:var(--encre)}
+.pouvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}.pouv{display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;border-radius:18px;background:#fff;border:3px solid var(--encre);padding:12px 10px}.pouv canvas{width:76px;height:76px}.pouv small{font-size:17px;line-height:1.35}.pouv:disabled{opacity:.35}.pouv.cache{border-color:#cdbde0}.roue .tete{justify-content:flex-start;gap:20px}.roue .tete canvas{width:118px;height:118px;flex:none;background:#efe6ff;border:3px solid var(--encre);border-radius:18px}.bag{display:flex;gap:18px;align-items:center;background:#fff3c4;border:3px solid var(--encre);border-radius:18px;padding:12px 18px}.bag canvas{width:96px;height:96px;flex:none}.trouve canvas{width:170px;height:170px;animation:trouve .7s}@keyframes trouve{0%{transform:scale(.2) rotate(-40deg)}70%{transform:scale(1.15)}}.diplome{width:100%;max-width:680px;height:auto;border-radius:14px}
 .finale{text-align:center;display:grid;justify-items:center;gap:14px}.finale .port canvas{width:130px;height:130px}
 #accueil{position:fixed;inset:0;z-index:4;overflow:auto;background:radial-gradient(ellipse at 50% 118%,#f7a34b 0,#c4508a 28%,#5b35a3 56%,#2c1b4d 86%);display:grid;grid-template-rows:auto 1fr;justify-items:center;padding:5vh 16px 24px;color:#fff;text-align:center}
 #accueil h1{font-size:clamp(42px,8vw,84px);text-shadow:0 5px 0 var(--encre)}#accueil .sous{font-size:21px;margin-top:8px}#cases{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-content:center;align-items:flex-start;color:var(--encre)}.case{display:grid;justify-items:center;background:var(--papier);border:4px solid var(--encre);border-radius:20px;padding:12px 18px;min-width:168px}.case canvas{width:112px;height:112px;background:#cfe6ff;border-radius:16px;margin-bottom:6px}.case small{font-size:15px}.raz{display:block;margin:6px auto 0;color:#fff;min-height:44px;text-decoration:underline}.peaux{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.qui{width:100%;color:#fff;font-size:24px}
-#cases.iles,#cases.livres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(1080px,100%);gap:18px 14px;align-content:center}
+#cases.iles,#cases.livres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(1080px,100%);gap:14px;align-content:center}#accueil:has(.iles){padding-top:16px}#accueil:has(.iles) h1{font-size:clamp(38px,6vw,62px)}#accueil:has(.iles) .sous{margin:2px 0 8px}
 .ile{position:relative;display:grid;justify-items:center;align-content:start;padding:10px 8px;border-radius:26px;background:var(--papier);border:4px solid var(--encre)}.ile b{line-height:1.2;font-size:17px}.ile small{font-size:15px;color:#5c4b66}.ile canvas{width:100%;height:auto;border-radius:16px;border:3px solid var(--encre);margin-bottom:6px}.ile .niv{color:#e09a00;letter-spacing:1px}.ile .niv i{color:#d5cbd9;font-style:normal}.ile.ferme .niv i{color:#a899c4}.ile.ferme{background:#b9a9d6}.ile.ici{box-shadow:0 0 0 6px var(--or)}
 .ile::before{content:'';position:absolute;top:58px;left:-18px;width:18px;border-top:6px dotted #ffd84a}.ile:nth-child(5n+1)::before{display:none}
+.ile.final{grid-column:1/-1;grid-template-columns:auto auto;justify-self:center;column-gap:22px;justify-items:start;text-align:left;align-content:center;padding:10px 26px 10px 10px;background:linear-gradient(100deg,#fff3c4,#ffe0ee 50%,#dfeeff)}.ile.final canvas{width:190px;grid-row:1/5;margin:0}.ile.final::before{display:none}.ile.final b{font-size:24px;align-self:end}.ile.final.ferme{background:#b9a9d6}
 .sousile,.note{grid-column:1/-1;color:#fff}.livreb{display:grid;gap:4px;align-content:center;min-height:104px;border-radius:20px;background:var(--papier);border:4px solid var(--encre);padding:8px}.livreb b{font-size:24px;color:var(--violet)}.livreb small{font-size:16px}
 .sort .sort{border-color:#e6dff0;margin-top:8px}.sort .mots{margin-top:10px}
 .exo .enonce:not(:has(.lettre)){position:sticky;top:-18px;background:var(--papier);z-index:2;padding-top:4px}
 @media(max-width:820px){#cases.iles,#cases.livres{grid-template-columns:repeat(2,minmax(0,1fr))}.ile::before{display:none}}
-@media(max-width:700px){body{font-size:16px}.page{padding:12px}.page h2{font-size:25px}.phrase{font-size:23px}.fr{font-size:18px}.tl{width:44px;height:48px;font-size:23px}.kc{height:46px;font-size:20px}.rang{gap:3px}.cases i{min-width:22px;height:36px}.choix{min-width:84px;font-size:21px;padding:6px 14px}.port canvas{width:76px;height:76px}#dlg{gap:8px}#menu{flex-direction:column}#menu button{width:48px;height:48px}#haut{max-width:calc(100vw - 90px);padding:6px 12px}#but{font-size:14px}#agir{width:80px;height:80px;right:16px;bottom:20px}.expl .port canvas{width:56px;height:56px}.mt{font-size:19px;padding:4px 12px}.case{min-width:100px;padding:8px}.case canvas{width:80px;height:80px}}
+@media(max-width:700px){body{font-size:16px}.page{padding:12px}.page h2{font-size:25px}.phrase{font-size:23px}.fr{font-size:18px}.tl{width:44px;height:48px;font-size:23px}.kc{height:46px;font-size:20px}.rang{gap:3px}.cases i{min-width:22px;height:36px}.choix{min-width:84px;font-size:21px;padding:6px 14px}.port canvas{width:76px;height:76px}#dlg{gap:8px}#menu{flex-direction:column}#menu button{width:48px;height:48px}#haut{max-width:calc(100vw - 90px);padding:6px 12px}#but{font-size:14px}#agir{width:80px;height:80px;right:16px;bottom:20px}#potion{width:62px;height:62px;right:24px;bottom:112px}#potion canvas{width:42px;height:42px}#mission{top:118px;padding:8px 10px}#mission .defi{font-size:18px}.expl .port canvas{width:56px;height:56px}.mt{font-size:19px;padding:4px 12px}.case{min-width:100px;padding:8px}.case canvas{width:80px;height:80px}}
 @media(max-height:760px) and (min-width:701px){.page{padding:10px 22px}.page h2{font-size:26px}.kc{height:46px}.phrase{margin:2px 0}.emo{font-size:40px}.ch{margin:8px 0}}
 @media(prefers-reduced-motion:reduce){.non{animation:none}}
 </style></head><body>
@@ -66,8 +69,8 @@ h1,h2,h3{font-family:'Berkshire Swash',Georgia,serif;font-weight:400;line-height
 <div id="hud" hidden>
  <div id="haut"><h2 id="lieu"></h2><span id="vie" aria-label="Cœurs"></span><span class="et"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 1l3.200 7 7.600.8-5.700 5.100 1.600 7.500L12 17.600l-6.700 3.800 1.600-7.500L1.200 8.800 8.800 8z" fill="#ffc21a" stroke="#33243d" stroke-width="1.500"/></svg> <span id="et">0</span></span><div id="but"></div></div>
  <div id="mission" hidden></div>
- <div id="menu"><button id="livre" type="button" aria-label="Mon grimoire"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></button><button id="son" type="button" aria-label="Musique et sons"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M9 4l11-2v13.500a3.500 3 0 1 1-2-2.700V7l-7 1.300v9.700a3.500 3 0 1 1-2-2.700z"/></svg></button><button id="voix" type="button" aria-label="Lire les textes à voix haute"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18v12H11l-5 5v-5H3zM7 8.500h10M7 12h6"/></svg></button><button id="maison" type="button" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M3 12l9-8 9 8M6 10v10h12V10"/></svg></button></div>
- <button id="agir" type="button" aria-label="Agir">A</button><div id="joy" hidden><i></i></div>
+ <div id="menu"><button id="livre" type="button" aria-label="Mon grimoire"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></button><button id="bout" type="button" aria-label="La boutique"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l1.200 13H3.800zM8.500 8V6a3.500 3.500 0 0 1 7 0v2"/><path d="M12 11l1 2.200 2.400.2-1.800 1.600.5 2.400-2.100-1.300-2.100 1.300.5-2.400-1.800-1.600 2.400-.2z" fill="#ffc22e" stroke-width="1"/></svg></button><button id="son" type="button" aria-label="Musique et sons"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M9 4l11-2v13.500a3.500 3 0 1 1-2-2.700V7l-7 1.300v9.700a3.500 3 0 1 1-2-2.700z"/></svg></button><button id="voix" type="button" aria-label="Lire les textes à voix haute"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18v12H11l-5 5v-5H3zM7 8.500h10M7 12h6"/></svg></button><button id="maison" type="button" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M3 12l9-8 9 8M6 10v10h12V10"/></svg></button></div>
+ <button id="potion" type="button" aria-label="Boire une potion" hidden><canvas width="104" height="104"></canvas><b></b></button><button id="agir" type="button" aria-label="Agir">A</button><div id="joy" hidden><i></i></div>
 </div>
 <div id="dlg" role="dialog" aria-live="polite" hidden></div>
 <div id="voile" hidden><div id="feuille" class="page" role="dialog" aria-modal="true"></div></div>
@@ -259,7 +262,7 @@ const TXT={
  julien9:[['julien','Tu as trouvé mon trésor ! Il est pour toi : quinze étoiles.','Du hast meinen Schatz gefunden! Er ist für dich: fünfzehn Sterne.']],
  somia0:[['somia','Bonjour ! Je suis nouvelle au village. Voici ma lettre pour ma grand-mère.','Hallo! Ich bin neu im Dorf. Hier ist mein Brief an meine Großmutter.']],
  somia9:[['malik','Merci ! Maintenant, Mamie sait tout sur le village.','Danke! Jetzt weiß Oma alles über das Dorf.']],
- grib0:[['gr','Grrr ! Je suis Gribouillon ! Tu ne passes pas mon pont !','Grrr! Ich bin Gribouillon! Du kommst nicht über meine Brücke!'],['ga','Évite l\u2019encre ! Quand il est fatigué, marche sur un cercle magique.','Weiche der Tinte aus! Wenn er müde ist, lauf auf einen magischen Kreis.']],
+ grib0:[['gr','Grrr ! Je suis Gribouillon ! Tu ne passes pas mon pont !','Grrr! Ich bin Gribouillon! Du kommst nicht über meine Brücke!'],['ga','Évite l\u2019encre ! Quand il est fatigué, marche sur un cercle magique et réponds juste. Alors, il est bloqué : attaque-le avec ta baguette !','Weiche der Tinte aus! Wenn er müde ist, lauf auf einen magischen Kreis und antworte richtig. Dann ist er gelähmt: Greif ihn mit deinem Zauberstab an!']],
  grib9:[['gr','Oh non ! Je fonds … Glou, glou …','Oh nein! Ich schmelze ... Gluck, gluck ...'],['jl','Bien joué ! Maintenant, répare le pont avec trois phrases.','Gut gemacht! Repariere jetzt die Brücke mit drei Sätzen.']],
  boss1:['Aïe ! Tu connais les mots. Mais les verbes ? HA !','Aua! Du kennst die Wörter. Aber die Verben? HA!'],
  boss2:['Impossible ! Alors, voici mes phrases les plus difficiles !','Unmöglich! Dann kommen jetzt meine schwierigsten Sätze!'],
@@ -1009,6 +1012,79 @@ q|Ils * descendus de l'arbre.|sont/ont|avet|Sie sind vom Baum heruntergestiegen.
 boss:['effaceur','Le Grand Effaceur','HA ! HA ! HA ! Je suis le Grand Effaceur ! J\u2019efface les mots, j\u2019efface les couleurs … et maintenant, je t\u2019efface, TOI !','HA! HA! HA! Ich bin der Große Radierer! Ich radiere die Wörter aus, ich radiere die Farben aus ... und jetzt radiere ich DICH aus!']};
 DEF[10].z[1].r=['comp','desc','courir'];
 
+// ---------- Monde 11 : le monde final, mélange des dix livres ----------
+Object.assign(REGLES,{
+ mnoms:{t:'Tout sur les petits mots',h:'<table class="vb"><tr><td></td><td><b class="m">masculin</b></td><td><b class="f">féminin</b></td><td>plusieurs</td></tr><tr><td>der, die, das</td><td><b class="m">le</b>, l\u2019</td><td><b class="f">la</b>, l\u2019</td><td>les</td></tr><tr><td>ein, eine</td><td><b class="m">un</b></td><td><b class="f">une</b></td><td>des</td></tr><tr><td>mein, meine</td><td><b class="m">mon</b></td><td><b class="f">ma</b></td><td>mes</td></tr><tr><td>etwas Brot …</td><td><b class="m">du</b>, de l\u2019</td><td><b class="f">de la</b>, de l\u2019</td><td>des</td></tr><tr><td>zum, zur</td><td><b class="m">au</b>, à l\u2019</td><td><b class="f">à la</b>, à l\u2019</td><td>aux</td></tr></table><p>L\u2019adjectif suit le nom : <b class="m">un petit chat gris</b>, <b class="f">une petite souris grise</b>.</p>',de:'Das Geschlecht entscheidet über alle kleinen Wörter. Lerne darum jedes Nomen mit le oder la.'},
+ mverbes:{t:'Tout sur les verbes',h:'<table class="vb"><tr><td></td><td>chanter</td><td>finir</td><td>attendre</td></tr><tr><td>je</td><td>chant<b>e</b></td><td>fin<b>is</b></td><td>attend<b>s</b></td></tr><tr><td>tu</td><td>chant<b>es</b></td><td>fin<b>is</b></td><td>attend<b>s</b></td></tr><tr><td>il, elle</td><td>chant<b>e</b></td><td>fin<b>it</b></td><td>attend</td></tr><tr><td>nous</td><td>chant<b>ons</b></td><td>fin<b>issons</b></td><td>attend<b>ons</b></td></tr><tr><td>vous</td><td>chant<b>ez</b></td><td>fin<b>issez</b></td><td>attend<b>ez</b></td></tr><tr><td>ils, elles</td><td>chant<b>ent</b></td><td>fin<b>issent</b></td><td>attend<b>ent</b></td></tr></table><p>À savoir par cœur : <b>être, avoir, aller, faire</b>, prendre, mettre, venir, pouvoir, vouloir.</p><p>Dire non : je <b>ne</b> chante <b>pas</b>. Donner un ordre : Chante ! Chantons ! Chantez !</p>',de:'nous endet fast immer auf -ons, vous auf -ez, ils auf -ent. être, avoir, aller und faire musst du auswendig können.'},
+ mtemps:{t:'Maintenant ou hier ?',h:'<p><b>Maintenant</b>, <b>aujourd\u2019hui</b>, tous les jours : le présent, un seul mot.</p><p class="ex">Maintenant, je <b>mange</b> une pomme.</p><p><b>Hier</b>, samedi passé : le passé composé, deux mots.</p><p class="ex">Hier, j\u2019<b>ai mangé</b> une pomme. Hier, elle <b>est allée</b> au parc.</p><p>Avec <b>être</b> : aller, venir, monter, descendre, partir, sortir, arriver, entrer, rester, tomber. Les autres : avec <b>avoir</b>.</p>',de:'maintenant = jetzt: Gegenwart, ein Wort. hier = gestern: Vergangenheit, zwei Wörter (avoir oder être + Partizip).'}});
+const PART={chercher:'cherché',jouer:'joué',chanter:'chanté',regarder:'regardé',dessiner:'dessiné',ranger:'rangé',manger:'mangé',couper:'coupé',trouver:'trouvé',boire:'bu',faire:'fait',prendre:'pris',mettre:'mis',attendre:'attendu',lire:'lu',ecrire:'écrit',finir:'fini',choisir:'choisi',remplir:'rempli',voir:'vu',dormir:'dormi',courir:'couru',porter:'porté'};
+const PARTE={aller:'allé',descendre:'descendu',monter:'monté',partir:'parti',sortir:'sorti',venir:'venu'};
+// Questions sur les temps : maintenant ou hier, avec avoir ou être
+FAB.temps=()=>{const et=Math.random()<.35,v=rnd(Object.keys(et?PARTE:PART)),hier=Math.random()<.65,f=VERBES[v].f,[sj,p,ac]=rnd(et?[['Papy',2,''],['Sophie',2,'e'],['les garçons',5,'s'],['les filles',5,'es']]:[['tu',1,''],['Malik',2,''],['nous',3,''],['vous',4,''],['les enfants',5,'']]),pa=(et?PARTE:PART)[v]+ac,A=VERBES.avoir.f[p],E=VERBES.etre.f[p],pc=(et?E:A)+' '+pa,fx=(et?A:E)+' '+pa,ok=hier?pc:f[p];
+ return X.choix((hier?'Hier, ':'Maintenant, ')+sj+' ___ '+rnd(COMPL[v])+'. ('+(VERBES[v].n||v)+')',[ok,hier?f[p]:pc,fx],ok,'mtemps',hier?'hier = gestern':'maintenant = jetzt')};
+
+DEF[11]={titre:'Le grand mélange',verbes:Object.keys(VERBES),mots:'',
+z:[{n:'La place sens dessus dessous',sort:'Sort des Petits Mots',r:['mnoms'],l:['Ici, l\u2019école est tombée dans la fête, et le village est plein de lits ! Remets les mots à leur place.','Hier ist die Schule mitten in das Fest gefallen, und das Dorf ist voller Betten! Bring die Wörter wieder an ihren Platz.'],
+ m:'1.cartable 2.gateau 3.lampe velo 5.fourchette 6.lunettes 7.violon 8.oreille',p:'3.tapis rue 1.gomme',pages:[1,2,3,4],
+ g:{malik:`q|Sur la table, il y a * fourchette.|une/un/des|mnoms|Auf dem Tisch ist eine Gabel.
+q|* lunettes sont dans le sac.|Mes/Mon/Ma|mnoms|Meine Brille ist in der Tasche.
+q|Le matin, je mange * fromage.|du/de la/des|mnoms|Am Morgen esse ich Käse.
+q|Sophie va * pharmacie.|à la/au/à l'|prep|Sophie geht zur Apotheke.
+q|Il y a trois * sur la montagne.|châteaux/château/châteaus|padj|Auf dem Berg sind drei Schlösser.`,camille:`q|Papy joue * guitare.|de la/à la/du|jouera|Opa spielt Gitarre.
+q|Malik joue * foot.|au/du/à la|jouera|Malik spielt Fußball.
+q|J'ai mal * oreille.|à l'/au/à la|mal|Ich habe Ohrenschmerzen.
+q|Nous aimons * chien.|notre/nos/ma|notre|Wir lieben unseren Hund.
+q|Camille a une robe *.|verte/vert/verts|couleur|Camille hat ein grünes Kleid.`},
+ e:{cristal:`o|Le petit chat gris dort sous la chaise rouge.|Die kleine graue Katze schläft unter dem roten Stuhl.|place
+o|Il y a du fromage et de l'eau sur la table.|Auf dem Tisch sind Käse und Wasser.|du
+o|Ma grand-mère porte une belle veste bleue.|Meine Oma trägt eine schöne blaue Jacke.|place`},
+ mi:['cherche','sophie','Tout est mélangé ! Trouve mes affaires.','Alles ist durcheinander! Finde meine Sachen.',[['Le matin, je mets mes livres et ma trousse dedans. Je le porte sur le dos.','Am Morgen lege ich meine Bücher und mein Mäppchen hinein. Ich trage ihn auf dem Rücken.','1.cartable'],['Il a deux roues. Hier, je suis allée au parc avec lui.','Es hat zwei Räder. Gestern bin ich damit in den Park gefahren.','velo'],['Il est plus petit qu\u2019une guitare, et on en joue dans un orchestre.','Sie ist kleiner als eine Gitarre, und man spielt sie im Orchester.','7.violon'],['Tu en as deux. Sans elles, tu n\u2019entends pas ma chanson.','Du hast zwei davon. Ohne sie hörst du mein Lied nicht.','8.oreille']]]},
+ {n:'Le marché des saisons',sort:'Sort des Cent Verbes',r:['mverbes'],l:['Dans ce marché, il neige en été et les verbes courent partout. Attrape-les tous !','Auf diesem Markt schneit es im Sommer, und die Verben laufen überall herum. Fang sie alle!'],
+ m:'9.reveil 10.ecureuil 1.classeur 2.saucisse 3.miroir pharmacie 5.fromage 6.chaussettes',p:'6.gourde 7.promenade 8.genou',pages:[5,6,7],
+ g:{esma:`c|prendre|3|Nous|le train à la gare.|Wir nehmen den Zug am Bahnhof.
+c|boire|5|Les enfants|du jus d'orange.|Die Kinder trinken Orangensaft.
+c|vouloir|1|Tu|un gâteau au chocolat.|Du willst einen Schokoladenkuchen.
+c|finir|4|Vous|les devoirs.|Ihr beendet die Hausaufgaben.
+c|etre|2|La tasse|dans la cuisine.|Die Tasse ist in der Küche.`,andre:`q|Je * regarde pas la télé.|ne/n'/non|neg|Ich schaue nicht fern.
+q|* est-ce que tu habites ? Au village.|Où/Quand/Qui|ques|Wo wohnst du? Im Dorf.
+q|* ta chambre, s'il te plait !|Range/Ranges/Ranger|imp|Räum bitte dein Zimmer auf!
+q|Ne * pas dans le couloir !|cours/courir/courons|impneg|Lauf nicht im Flur! (du)
+q|* est-ce que la fête commence ? À trois heures.|Quand/Où/Qui|ques|Wann beginnt das Fest? Um drei Uhr.`},
+ e:{gardien:`c|aller|5|Les filles|à la piscine.|Die Mädchen gehen ins Schwimmbad.
+c|faire|4|Vous|du vélo.|Ihr fahrt Fahrrad.
+c|dormir|2|Le chat|dans le fauteuil.|Die Katze schläft im Sessel.
+c|pouvoir|3|Nous|nager dans le lac.|Wir können im See schwimmen.
+c|venir|0|Je|à la maison.|Ich komme nach Hause.`},
+ mi:['cherche','boucher','J\u2019ai perdu quatre choses dans mon marché.','Ich habe vier Dinge auf meinem Markt verloren.',[['Il sonne à sept heures. Alors, je me lève, mais je ne suis pas content !','Er klingelt um sieben Uhr. Dann stehe ich auf, aber ich bin nicht froh!','9.reveil'],['Il a une longue queue rousse et il cache des noix.','Es hat einen langen roten Schwanz und versteckt Nüsse.','10.ecureuil'],['Tu as mal à la tête ? Va là-bas et prends un médicament.','Hast du Kopfweh? Geh dorthin und hol ein Medikament.','pharmacie'],['Les souris l\u2019aiment beaucoup. Il y a des trous dedans.','Die Mäuse lieben ihn. Er hat Löcher.','5.fromage']]]},
+ {n:'La bibliothèque infinie',sort:'Grand Sort du Temps',r:['mtemps','avet'],l:['Ici, hier et aujourd\u2019hui sont mélangés. Écoute bien les petits mots : hier, maintenant …','Hier sind gestern und heute durcheinander. Achte auf die kleinen Wörter: hier, maintenant ...'],
+ m:'7.medaille 8.bequille 9.escalier 10.papillon 1.fenetre 3.poupee 5.bouteille 6.chateau',p:'9.peigne 10.queue 5.lait',pages:[8,9,10],
+ g:{somia:`q|Hier, Sophie * une pomme. (manger)|a mangé/mange/est mangée|mtemps|Gestern hat Sophie einen Apfel gegessen.
+q|Maintenant, nous * la télé. (regarder)|regardons/avons regardé/sommes regardés|mtemps|Jetzt schauen wir fern.
+q|Hier, les filles * à la piscine. (aller)|sont allées/ont allé/vont|pcet|Gestern sind die Mädchen ins Schwimmbad gegangen.
+q|Hier, tu * tes devoirs. (finir)|as fini/as finu/finis|pcer|Gestern hast du deine Hausaufgaben beendet.
+q|Hier, Papy * du bus. (descendre)|est descendu/a descendu/descend|pcet|Gestern ist Opa aus dem Bus gestiegen.`,papy:`q|La girafe est * grande que le chat.|plus/moins/aussi|comp|Die Giraffe ist größer als die Katze.
+q|Il est 3 h 30 : il est trois heures et *.|demie/quart/moins|heure|Es ist halb vier.
+q|Le matin, je me * à sept heures.|lève/lèves/lever|laver|Am Morgen stehe ich um sieben Uhr auf.
+q|La sorcière est vieille, mais *.|gentille/gentil/gentils|fem|Die Hexe ist alt, aber nett.
+q|J'ai * un lion au zoo. (voir)|vu/voi/voyé|pcer|Ich habe im Zoo einen Löwen gesehen.`},
+ e:{marmite:`o|Hier, nous avons joué au foot avec nos amis.|Gestern haben wir mit unseren Freunden Fußball gespielt.|pcer
+o|Le renard est parti dans la forêt à minuit.|Der Fuchs ist um Mitternacht in den Wald gegangen.|pcet
+o|Le lapin est plus rapide que la tortue.|Das Kaninchen ist schneller als die Schildkröte.|comp`},
+ mi:['cherche','zoe','Aide-moi à ranger les histoires. De quoi est-ce que je parle ?','Hilf mir, die Geschichten zu ordnen. Wovon spreche ich?',[['Hier, mon équipe a gagné le match. Je l\u2019ai reçue, et elle brille.','Gestern hat meine Mannschaft das Spiel gewonnen. Ich habe sie bekommen, und sie glänzt.','7.medaille'],['Le roi est monté dans la plus haute tour. Il habite ici.','Der König ist in den höchsten Turm gestiegen. Er wohnt hier.','6.chateau'],['Je suis tombé et j\u2019ai mal à la jambe. Avec elle, je peux marcher.','Ich bin gefallen, und mein Bein tut weh. Mit ihr kann ich gehen.','8.bequille'],['D\u2019abord, il a mangé des feuilles. Puis, il a dormi. Maintenant, il vole de fleur en fleur.','Zuerst hat er Blätter gefressen. Dann hat er geschlafen. Jetzt fliegt er von Blume zu Blume.','10.papillon']]]}],
+boss:['melimelo','Méli-Mélo','GROAAAR ! Je suis Méli-Mélo, le dragon du grand mélange ! Hier, je mange les poissons sur la montagne ! Demain, j\u2019ai dormi ! Tu ne comprends rien ? Parfait !','GROAAAR! Ich bin Méli-Mélo, der Drache des großen Durcheinanders! Gestern esse ich die Fische auf dem Berg! Morgen habe ich geschlafen! Du verstehst nichts? Perfekt!']};
+// Les questions d'une page déchirée : le livre n en cinq questions, jamais les mêmes
+function pageQ(n){const ids=MOTS_M[n].filter(i=>MOTS[i][5]),l=[X.mot(rnd(ids),2),FAB.sens(ids),FAB.verbe(rnd(n===4?['faire','aller','prendre','mettre']:DEF[n].verbes))];for(const e of mel(toutM(n).slice())){if(l.length>4)break;if(!l.some(x=>x.q&&x.q===e.q))l.push(e)}return l.map(e=>Object.assign({},e,{rev:n}))}
+Object.assign(TXT,{
+ intro11:[['ef','Apprenti ! Je ne suis plus méchant, j\u2019ai besoin de toi ! J\u2019ai voulu ranger tous les mots que j\u2019ai volés …','Lehrling! Ich bin nicht mehr böse, ich brauche dich! Ich wollte alle gestohlenen Wörter aufräumen ...'],
+  ['ef','Mais un dragon est sorti de mon sac de lettres. Il a déchiré le grand livre et il a tout mélangé : les dix mondes sont tombés ici !','Aber ein Drache ist aus meinem Buchstabensack gekommen. Er hat das große Buch zerrissen und alles vermischt: Die zehn Welten sind hierher gefallen!'],
+  ['jl','Dix pages sont cachées dans ce monde, une page pour chaque livre. Retrouve-les ! Tu as besoin de tout ce que tu as appris.','Zehn Seiten sind in dieser Welt versteckt, eine für jedes Buch. Finde sie! Du brauchst alles, was du gelernt hast.']],
+ boss5:['Tu connais aussi le passé ? Alors, voici mon dernier feu : le GRAND MÉLANGE !','Du kennst auch die Vergangenheit? Dann kommt hier mein letztes Feuer: das GROSSE DURCHEINANDER!'],
+ boss9b:['Oh … Les mots sont rangés … Et je suis tout léger ! Merci. Le bruit dans ma tête est parti.','Oh ... Die Wörter sind geordnet ... Und ich bin ganz leicht! Danke. Der Lärm in meinem Kopf ist weg.'],
+ fin11:[['jl','Les dix pages sont recollées. Regarde, chaque monde retourne dans son livre !','Die zehn Seiten sind wieder zusammengeklebt. Schau, jede Welt kehrt in ihr Buch zurück!'],
+  ['ef','Maintenant, je sais lire. Hier, j\u2019ai lu ma première histoire. C\u2019était la tienne !','Jetzt kann ich lesen. Gestern habe ich meine erste Geschichte gelesen. Es war deine!'],
+  ['ga','Et le dragon ? Il garde la bibliothèque. Il range les livres par couleur, comme moi !','Und der Drache? Er bewacht die Bibliothek. Er ordnet die Bücher nach Farben, so wie ich!'],
+  ['jl','Tu as commencé avec un seul mot. Maintenant, tu les as tous. Voici ton diplôme !','Du hast mit einem einzigen Wort begonnen. Jetzt hast du sie alle. Hier ist dein Diplom!']]});
+
 // ---------- Dessins (tous originaux). Unité : 100 = une case ----------
 const INK='#33243d';
 const TAU=Math.PI*2;
@@ -1384,6 +1460,64 @@ tapisR:[3.6,2.6,2.4,0,0,(c,o)=>{const f=[['#e0527a','#ffe08a'],['#5b6fc4','#cfe6
 sceau:[9,7,6.4,0,0,(c,o)=>{const f=o.c;c.save();c.translate(0,-290);c.scale(1,.72);c.globalAlpha=.75;for(const[r,w]of[[400,10],[356,5],[210,8]]){c.beginPath();c.arc(0,0,r,0,TAU);c.strokeStyle=f;c.lineWidth=w;c.stroke()}c.beginPath();const N=o.n||8,pas=N===6?1:N%2?(N-1)/2:N/2-1;for(let i=0;i<=N;i++){const a=i*TAU*pas/N-Math.PI/2;c.lineTo(Math.cos(a)*350,Math.sin(a)*350)}c.lineWidth=6;c.stroke();const t='abcdéèêfghijlmnopqrstu';c.font='bold 38px Andika';c.textAlign='center';c.fillStyle=f;for(let i=0;i<24;i++){c.save();c.rotate(i*TAU/24);c.fillText(t[i%22],0,-365);c.restore()}c.globalAlpha=.25;c.beginPath();c.arc(0,0,206,0,TAU);c.fill();c.globalAlpha=.9;c.font='190px '+EM;c.fillText(o.e,0,66);c.restore()}],
 flaque:[1.6,.8,.6,0,0,(c,o)=>{ell(c,0,-20,60,22,o.c||'#7fd0ee',0);ell(c,-14,-26,20,5,'rgba(255,255,255,.6)',0)}]
 };
+
+// ---------- Dessins du monde 11, des obstacles et des pouvoirs ----------
+const LIV=['#e2433f','#3f86d8','#ffd84a','#5cc26a','#b05ad0','#ff9440','#2f9e9a','#ff7aa8'];
+function livreC(c,x,y,w,h,col,a){c.save();c.translate(x,y);c.rotate(a||0);rr(c,-w/2,-h,w,h,5,col,INK,4);c.fillStyle='#fff6df';c.fillRect(w/2-9,-h+5,6,h-10);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-w/2+8,-h+4,7,h-8);line(c,[-w/2+22,-h/2,w/2-20,-h/2],'#ffe9a0',5);c.restore()}
+Object.assign(PIECE,{
+ pileL:[1.9,2.5,2.3,1,1,(c,o)=>{ombre(c,64,18);let y=-4;for(let i=0;i<6;i++){const h=26+(i*7+o.v)%12;livreC(c,(i%2?6:-6)+(i*5)%7,y,118-i*9,h,LIV[(i+o.v)%8],(i%2?.04:-.03));y-=h}ell(c,6,y-10,13,13,'#fff3a0',INK,3);line(c,[6,y-10,6,y+1],INK,4)}],
+ livreG:[3.6,2.2,1.9,3,1,c=>{ombre(c,150,30);poly(c,[0,-20,-160,-44,-160,-150,0,-120,160,-150,160,-44],'#8a3b52',INK,5);for(const s of[-1,1]){c.beginPath();c.moveTo(0,-32);c.quadraticCurveTo(s*70,-74,s*148,-54);c.lineTo(s*148,-162);c.quadraticCurveTo(s*70,-178,0,-132);c.closePath();fs(c,s<0?'#fffdf3':'#fff3d6',INK,4);for(let i=0;i<4;i++)line(c,[s*22,-122+i*22,s*130,-142+i*22],'#b39ad0',4)}line(c,[0,-132,0,-30],INK,4);poly(c,[96,-158,118,-162,118,-90,107,-102,96,-88],'#e2433f',INK,3)}],
+ crayonG:[1,3,2.85,1,1,(c,o)=>{const k=LIV[o.v%8];ombre(c,36,12);rr(c,-24,-196,48,192,3,k,INK,5);c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-16,-194,12,188);c.fillStyle='rgba(30,20,50,.18)';c.fillRect(8,-194,13,188);poly(c,[-24,-196,24,-196,0,-270],'#f2d2a0',INK,5);poly(c,[-9,-242,9,-242,0,-270],k,INK,3);rr(c,-27,-24,54,20,4,'#cfd4e2',INK,4)}],
+ lettreG:[1.4,1.8,1.6,1,1,(c,o)=>{ombre(c,54,15);rr(c,-46,-110,92,106,14,LIV[o.v%8],INK,5);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-36,-102,72,9);c.font='bold 92px Andika,sans-serif';c.textAlign='center';c.lineWidth=12;c.lineJoin='round';c.strokeStyle=INK;const l='ÉÀÇÊÙÔÏŒ'[o.v%8];c.strokeText(l,0,-24);c.fillStyle='#fff';c.fillText(l,0,-24)}],
+ portail:[3,3.5,3.2,3,1,(c,o)=>{ombre(c,126,30);const f=o.fr||0;for(let i=0;i<8;i++){const a=i*TAU/8+f*.2;c.fillStyle=LIV[i];c.beginPath();c.moveTo(0,-160);c.arc(0,-160,104,a,a+TAU/8);c.fill()}const g=c.createRadialGradient(0,-160,8,0,-160,104);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.6,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(40,20,90,.35)');c.fillStyle=g;c.beginPath();c.arc(0,-160,104,0,TAU);c.fill();c.lineWidth=26;c.strokeStyle=INK;c.beginPath();c.arc(0,-160,112,0,TAU);c.stroke();c.lineWidth=17;c.strokeStyle='#e9e3f2';c.stroke();for(let i=0;i<10;i++){const a=i*TAU/10;ell(c,Math.cos(a)*112,-160+Math.sin(a)*112,9,9,LIV[i%8],INK,3)}rr(c,-96,-36,192,32,8,'#b9b3c9',INK,5);rr(c,-76,-54,152,22,6,'#e2dcec',INK,4)},{n:4,v:5,lum:4}]});
+
+// Une page déchirée du grand livre
+function pageD(c,n,e,ok){ombre(c,46,14);c.save();c.rotate(-.04);c.beginPath();c.moveTo(-50,-20);c.lineTo(-50,-142);c.quadraticCurveTo(0,-154,48,-140);c.lineTo(52,-96);c.lineTo(42,-84);c.lineTo(54,-66);c.lineTo(44,-48);c.lineTo(52,-22);c.lineTo(34,-14);c.lineTo(20,-26);c.lineTo(0,-12);c.lineTo(-20,-24);c.closePath();fs(c,ok?'#fff6d2':'#dcd5e8',INK,4.5);emo(c,e,58,-70);c.font='bold 26px Andika,sans-serif';c.textAlign='center';c.fillStyle=ok?'#7a4fc0':'#6f6489';c.fillText(ok?'✓':'Livre '+n,0,-38);c.restore()}
+
+// Coffre des pouvoirs
+function tresor(c,ok,f){ombre(c,86,26);for(const[y,w,k]of[[-6,84,'#8f86ab'],[-22,70,'#b9b3c9']]){c.beginPath();c.ellipse(0,y,w,24,0,0,TAU);fs(c,k,INK,4)}
+ if(!ok){const g=c.createLinearGradient(0,-210,0,-40);g.addColorStop(0,'rgba(255,240,150,0)');g.addColorStop(1,'rgba(255,240,150,.75)');c.fillStyle=g;c.beginPath();c.moveTo(-40,-40);c.lineTo(-74,-212);c.lineTo(74,-212);c.lineTo(40,-40);c.fill()}
+ rr(c,-52,-78,104,54,7,'#7a4fc0',INK,5);rr(c,-58,-36,116,14,4,'#ffd84a',INK,3.5);for(const x of[-44,34])rr(c,x,-78,11,44,2,'#ffd84a',INK,3);
+ if(ok){c.beginPath();c.moveTo(-54,-78);c.quadraticCurveTo(-58,-124,-40,-130);c.lineTo(40,-130);c.quadraticCurveTo(58,-124,54,-78);c.closePath();fs(c,'#3a2458',INK,5)}else{c.beginPath();c.moveTo(-54,-76);c.quadraticCurveTo(-52,-122,0,-122);c.quadraticCurveTo(52,-122,54,-76);c.closePath();fs(c,'#9a6be0',INK,5);rr(c,-58,-82,116,12,4,'#ffd84a',INK,3.5);c.save();c.translate(0,-76+(f?-3:0));etoile(c,23,'#fff3a0');c.restore()}}
+
+// Les onze obstacles (chacun cède à un seul pouvoir) ; dessinés par-dessus la chose cachée
+function obst(c,p){const r=seed(p*97+1);
+ if(p===1){for(let i=0;i<9;i++){const a=i*TAU/9;ell(c,Math.cos(a)*46,-64+Math.sin(a)*44,30,28,'rgba(38,22,66,.93)',0)}ell(c,0,-62,58,54,'#261642',0);for(const s of[-1,1]){ell(c,s*22,-74,13,16,'#fff3a0',0);ell(c,s*19,-70,5,9,'#261642',0)}c.beginPath();c.moveTo(-24,-38);for(let i=0;i<7;i++)c.lineTo(-24+i*8,-38+(i%2?9:0));c.strokeStyle='#fff3a0';c.lineWidth=4;c.stroke()}
+ else if(p===2){for(const[x,y,a,b]of[[-44,-40,38,28],[42,-38,40,28],[0,-34,52,30],[-26,-78,36,30],[28,-82,38,32],[0,-58,50,36]])ell(c,x,y,a,b,'#eef2fb',INK,4);for(const[x,y,a,b]of[[-36,-44,34,24],[34,-42,36,24],[0,-52,54,34],[-24,-78,30,25],[26,-82,32,26]])ell(c,x,y,a,b,'#eef2fb',0);for(const[x,y]of[[-30,-58],[22,-72],[6,-34]]){c.beginPath();c.arc(x,y,13,.3,4.4);c.strokeStyle='#9fb0d6';c.lineWidth=4.5;c.stroke()}}
+ else if(p===3){ombre(c,66,18);poly(c,[-64,-10,-70,-58,-44,-112,6,-126,52,-104,70,-52,60,-8],'#9a93ad',INK,5.5);poly(c,[-44,-112,6,-126,52,-104,20,-88,-22,-90],'#c6c0d6',0);poly(c,[20,-88,52,-104,70,-52,60,-8,34,-10],'#7e7794',0);line(c,[-22,-90,-34,-52,-18,-28],INK,4);line(c,[20,-88,26,-50],INK,3.5);ell(c,-44,-14,14,7,'#62b35c',0)}
+ else if(p===4){c.lineCap='round';for(const q of[[-62,-112,62,-10],[62,-112,-62,-10],[-68,-62,68,-62]]){const n=9;for(let i=0;i<n;i++){const t=(i+.5)/n,x=q[0]+(q[2]-q[0])*t,y=q[1]+(q[3]-q[1])*t,a=Math.atan2(q[3]-q[1],q[2]-q[0]);c.beginPath();c.ellipse(x,y,10,i%2?4:7,a,0,TAU);c.lineWidth=9;c.strokeStyle=INK;c.stroke();c.lineWidth=4.5;c.strokeStyle='#c4cbdc';c.stroke()}}c.lineCap='butt';c.beginPath();c.arc(0,-82,19,Math.PI,0);c.lineWidth=15;c.strokeStyle=INK;c.stroke();c.lineWidth=7;c.strokeStyle='#c4cbdc';c.stroke();rr(c,-30,-82,60,48,9,'#ffc93c',INK,5);ell(c,0,-62,7,7,INK,0);poly(c,[-4,-60,4,-60,7,-44,-7,-44],INK,0)}
+ else if(p===5){ombre(c,62,16);poly(c,[-60,-8,-64,-92,-34,-126,36,-130,64,-96,60,-8],'rgba(150,222,255,.72)','#2c6a9a',5.5);poly(c,[-34,-126,36,-130,64,-96,14,-86,-64,-92],'rgba(235,252,255,.85)',0);line(c,[-64,-92,14,-86,64,-96],'#fff',4);line(c,[14,-86,12,-10],'#fff',4);poly(c,[-48,-76,-34,-76,-44,-22,-54,-22],'rgba(255,255,255,.75)',0);for(const[x,h]of[[-44,26],[-20,16],[30,24],[50,14]])poly(c,[x-8,-10,x+8,-10,x,-10+h],'#d9f5ff','#2c6a9a',3)}
+ else if(p===6){c.lineCap='round';for(let i=0;i<7;i++){const x=-60+i*20;c.beginPath();c.moveTo(x,-4);c.bezierCurveTo(x-46+r()*92,-40,x-46+r()*92,-84,x-30+r()*60,-122);c.lineWidth=15;c.strokeStyle=INK;c.stroke();c.lineWidth=8;c.strokeStyle=i%2?'#3f8a44':'#5aa84c';c.stroke()}c.lineCap='butt';for(let i=0;i<20;i++){const x=-60+r()*120,y=-118+r()*108,a=r()*TAU;poly(c,[x+Math.cos(a)*15,y+Math.sin(a)*15,x+Math.cos(a+2)*6,y+Math.sin(a+2)*6,x+Math.cos(a-2)*6,y+Math.sin(a-2)*6],'#f4ecd0',INK,2.5)}for(const[x,y]of[[-34,-90],[30,-70],[-6,-34]])ell(c,x,y,11,11,'#c94a9a',INK,3)}
+ else if(p===7){ombre(c,62,16);rr(c,-58,-122,116,116,12,'#6c7590',INK,5.5);rr(c,-44,-108,88,48,7,'#2b2f44',INK,4);for(const x of[-20,20]){line(c,[x-8,-92,x+8,-76],'#ff6a6a',5);line(c,[x+8,-92,x-8,-76],'#ff6a6a',5)}line(c,[-14,-68,14,-68],'#ff6a6a',4);for(let i=0;i<3;i++)ell(c,-32+i*22,-42,8,8,'#4a5068',INK,3);poly(c,[30,-52,44,-52,38,-38,48,-38,28,-14,34,-30,24,-30],'#8a90a8',INK,3);for(const x of[-46,-16,14,44])ell(c,x,-15,4,4,'#c4cbdc',0)}
+ else if(p===8){for(const[x,h,w]of[[-44,80,26],[44,86,26],[0,134,40],[-22,106,28],[24,112,28]]){c.beginPath();c.moveTo(x-w,-6);c.bezierCurveTo(x-w*1.3,-h*.5,x-4,-h*.6,x+4,-h);c.bezierCurveTo(x+w*.5,-h*.6,x+w*1.3,-h*.4,x+w,-6);c.closePath();fs(c,'#f2622c',INK,4.5)}for(const[x,h,w]of[[-40,46,15],[40,50,15],[0,88,24]]){c.beginPath();c.moveTo(x-w,-6);c.quadraticCurveTo(x-w,-h*.6,x+2,-h);c.quadraticCurveTo(x+w,-h*.5,x+w,-6);c.closePath();fs(c,'#ffd84a',0)}ell(c,0,-16,14,18,'#fff6c8',0)}
+ else if(p===9){for(let i=0;i<5;i++){c.beginPath();c.ellipse(0,-18-i*25,26+i*11,9+i*2.5,0,.4+i,5.9+i);c.lineWidth=12;c.strokeStyle=INK;c.stroke();c.lineWidth=6.5;c.strokeStyle=i%2?'#e8bd52':'#b48cff';c.stroke()}for(const[x,y,s,a]of[[-40,-86,20,1],[38,-106,22,3],[18,-48,17,5]]){ell(c,x,y,s,s,'#fffaf0',INK,4);line(c,[x,y,x+Math.cos(a)*s*.65,y+Math.sin(a)*s*.65],INK,3.5);line(c,[x,y,x+Math.cos(a+2)*s*.45,y+Math.sin(a+2)*s*.45],'#e2433f',3.5)}}
+ else if(p===10){ombre(c,70,20);for(const s of[-1,1])ell(c,s*40,-116,18,18,'#7a5234',INK,5);ell(c,0,-50,68,50,'#8a5f3e',INK,5.5);ell(c,0,-84,54,44,'#9a6c48',INK,5);ell(c,0,-66,27,20,'#e8cfa8',INK,4);ell(c,0,-76,10,7,INK,0);for(const s of[-1,1]){line(c,[s*34,-108,s*14,-98],INK,7);ell(c,s*22,-90,6,7,INK,0);poly(c,[s*16,-58,s*8,-58,s*12,-46],'#fff',INK,2.5);ell(c,s*52,-16,20,15,'#7a5234',INK,4.5)}c.beginPath();c.moveTo(-16,-58);c.quadraticCurveTo(0,-66,16,-58);c.strokeStyle=INK;c.lineWidth=4.5;c.stroke()}
+ else if(p===11){c.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,q=1+Math.sin(a*5)*.1+Math.sin(a*3+1)*.07;c.lineTo(Math.cos(a)*64*q,-62+Math.sin(a)*60*q)}c.closePath();c.fillStyle='#fff';c.fill();c.setLineDash([12,10]);c.lineWidth=4.5;c.strokeStyle='#b9aecb';c.stroke();c.setLineDash([]);c.font='bold 54px Andika';c.textAlign='center';c.fillStyle='#d8cfe2';c.fillText('…',0,-50)}}
+
+// Méli-Mélo, le dragon du grand mélange : ailes en livres, écailles en lettres, cornes en crayons
+BOSS.melimelo=(c,o)=>{const f=o.fat,a=o.fr?1:0,K=['#ff7aa8','#ffb13c','#ffe45c','#7fd66a','#56b9ee','#b07cf0'];ombre(c,150,34);
+ for(const s of[-1,1]){c.save();c.scale(s,1);c.translate(58,-196);c.rotate((f?.5:a?-.1:.06));// aile = livre ouvert
+  c.beginPath();c.moveTo(0,0);c.lineTo(140,-150);c.lineTo(176,-20);c.lineTo(132,-34);c.lineTo(120,26);c.lineTo(80,4);c.lineTo(58,56);c.lineTo(0,62);c.closePath();fs(c,'#8a3b52',INK,7);
+  c.beginPath();c.moveTo(6,4);c.lineTo(132,-132);c.lineTo(158,-38);c.lineTo(122,-48);c.lineTo(110,6);c.lineTo(74,-14);c.lineTo(50,42);c.lineTo(6,50);c.closePath();fs(c,'#fff6df',INK,3.5);
+  for(let i=0;i<6;i++)line(c,[20+i*4,34-i*18,64+i*13,-2-i*22],'#b39ad0',5);poly(c,[96,-96,110,-110,122,-70,112,-76,106,-62],'#e2433f',INK,3);c.restore()}
+ // queue : suite de blocs
+ for(let i=0;i<5;i++){const x=78+i*21,y=-26-Math.sin(i*.9+a*.5)*20-i*6,q=21-i*2.6;ell(c,x,y,q,q,K[i%6],INK,5)}c.save();c.translate(184,-62);c.rotate(.9);poly(c,[-13,10,13,10,13,-22,0,-46,-13,-22],'#ffd84a',INK,5);poly(c,[-5,-34,5,-34,0,-46],INK,0);c.restore();
+ for(const s of[-1,1]){ell(c,s*62,-24,36,22,K[s<0?4:3],INK,6);for(let i=-1;i<2;i++)poly(c,[s*62+i*18-7,-12,s*62+i*18+7,-12,s*62+i*18,2],'#fff',INK,3)}
+ c.beginPath();c.ellipse(0,-108,88,94,0,0,TAU);fs(c,'#56b9ee',INK,7);c.save();c.beginPath();c.ellipse(0,-108,84,90,0,0,TAU);c.clip();const T2=[...'aèbzéçmuotàr'];for(let j=0;j<5;j++)for(let i=0;i<5;i++){const x=-88+i*40+(j%2)*18,y=-190+j*40;rr(c,x,y,38,38,6,K[(i*2+j*5)%6],'rgba(40,20,70,.55)',3.5);c.font='bold 27px Andika,sans-serif';c.textAlign='center';c.fillStyle='rgba(255,255,255,.95)';c.save();c.translate(x+19,y+19);c.rotate(((i*3+j)%5-2)*.22);c.fillText(T2[(i+j*5)%12],0,9);c.restore()}c.restore();
+ c.beginPath();c.ellipse(0,-88,45,60,0,0,TAU);fs(c,'#fff3d0',INK,5);for(let i=0;i<4;i++)line(c,[-34+i*2,-122+i*22,34-i*2,-122+i*22],'#e0b878',5);
+ for(const s of[-1,1]){c.save();c.translate(s*82,-122);c.rotate(s*(f?.9:a?-.55:-.25));ell(c,0,18,18,34,K[s<0?0:5],INK,6);for(let i=-1;i<2;i++)poly(c,[i*10-5,44,i*10+5,44,i*10,62],'#fff',INK,3);c.restore()}
+ // tête
+ c.save();c.translate(0,f?-196:-214+a*4);if(f)c.rotate(.1);
+ for(const s of[-1,1]){c.save();c.translate(s*46,-76);c.rotate(s*.42);rr(c,-12,-64,24,66,3,s<0?'#e2433f':'#3f86d8',INK,5);poly(c,[-12,-64,12,-64,0,-98],'#f2d2a0',INK,5);poly(c,[-5,-84,5,-84,0,-98],INK,0);c.restore();poly(c,[s*70,-44,s*112,-70,s*104,-22,s*74,-16],K[s<0?5:1],INK,5.5)}
+ for(let i=0;i<5;i++)poly(c,[-26+i*13-9,-84,-26+i*13+9,-84,-26+i*13,-112+Math.abs(i-2)*7],K[i],INK,4);
+ c.beginPath();c.moveTo(-80,-46);c.bezierCurveTo(-76,-104,76,-104,80,-46);c.bezierCurveTo(84,-6,60,34,0,36);c.bezierCurveTo(-60,34,-84,-6,-80,-46);c.closePath();fs(c,'#b07cf0',INK,7);
+ c.save();c.clip();c.fillStyle='#ff7aa8';c.fillRect(-90,-110,58,90);c.fillStyle='#7fd66a';c.fillRect(38,-110,60,70);c.fillStyle='rgba(255,255,255,.18)';c.fillRect(-90,-110,180,26);for(const q of[[-32,-110,-32,-20],[-90,-20,-32,-20],[38,-110,38,-40],[38,-40,98,-40]]){c.setLineDash([9,8]);line(c,q,INK,4)}c.setLineDash([]);c.restore();
+ ell(c,0,6,58,30,'#ffe45c',INK,6);for(const s of[-1,1])ell(c,s*20,-6,6,8,INK,0);
+ if(f){for(const s of[-1,1]){line(c,[s*36-13,-50,s*36+13,-50],INK,7);c.beginPath();c.arc(s*36,-44,15,.3,Math.PI-.3);c.strokeStyle=INK;c.lineWidth=4;c.stroke()}ell(c,0,20,16,9,'#a03048',INK,4.5);ell(c,26,40,8,18,'#ff8fa8',INK,4)}
+ else{for(const s of[-1,1]){ell(c,s*36,-48,21,24,'#fff',INK,5.5);ell(c,s*32,-44,9,13,s<0?'#e2433f':'#2b7fd0',0);ell(c,s*32,-42,4,8,INK,0);line(c,[s*62,-82,s*16,-64],INK,9)}
+  c.beginPath();c.moveTo(-46,10);c.quadraticCurveTo(0,(a?50:38),46,10);c.closePath();fs(c,'#7a1f3c',INK,5);for(let i=0;i<5;i++)poly(c,[-36+i*16,12,-24+i*16,12,-30+i*16,25],'#fff',INK,2.5)}
+ c.restore()};
+BOSS.taille={melimelo:[4.7,4.5,4.05,.74]};
 
 // ---------- Sons et musiques (originaux, synthétisés) ----------
 const OPT={son:false,voix:false};
@@ -1862,6 +1996,63 @@ C|Pourquoi est-ce que le singe aide le zèbre ?|Le zèbre l'a aidé avant./Le li
 C|Pourquoi est-ce que le zèbre est unique ?|Ses rayures sont différentes des autres zèbres./Il est doré./Il est le plus rapide.|Aucun autre zèbre
 V|Le perroquet aime ses couleurs.|Le perroquet
 T|Choisis un animal et invente : pourquoi est-il comme ça ?
+# 11.1 | La lettre du Grand Effaceur | lettre | salle | tableauN 🧽 bureauM @papy ✉️
+Cher apprenti, chère apprentie,
+Je ne sais pas encore très bien écrire, alors [excuse=entschuldige] mes fautes. Papy m'a aidé.
+Quand j'étais petit, j'habitais dans une trousse, à côté d'un crayon très bavard. Tous les enfants savaient lire, mais moi, je ne savais pas. Un jour, j'ai demandé de l'aide. Tout le monde a ri. J'étais si triste que j'ai effacé un mot. Puis une page. Puis un livre entier.
+Après, j'ai effacé le gouter des enfants, les panneaux du village et même le nom de ma propre rue. Ce soir-là, je me suis perdu. J'ai cherché ma maison pendant trois heures sous la pluie !
+Et puis, tu es venu. Tu as gagné tous les combats, mais tu ne t'es pas [moqué=lustig gemacht] de moi. Tu as dit : « On peut apprendre ensemble. »
+Depuis, je vais à l'école tous les matins. Je suis le plus grand de la classe, et ma chaise est trop petite. Hier, j'ai lu mon premier livre jusqu'à la fin. Il avait douze pages, et j'ai pleuré à la page onze.
+Je voudrais rendre tous les mots volés. Ils sont dans un grand sac, derrière l'armoire. Mais ce matin, le sac a bougé. J'ai entendu un [grognement=Knurren]. Est-ce que tu peux venir vite ?
+Ton ami, le Grand Effaceur
+PS : Apporte du fromage. Les dragons aiment peut-être ça.
+C|Pourquoi est-ce que le Grand Effaceur écrit cette lettre ?|Il demande de l'aide./Il invite à une fête./Il vend un sac.|venir vite
+C|Pourquoi est-ce qu'il a effacé le premier mot ?|Il était triste, parce que tout le monde a ri./Il n'aimait pas le crayon./Il voulait jouer.|J'étais si triste
+O|Il demande de l'aide et on rit de lui./Il efface un livre entier./Il se perd sous la pluie./Il va à l'école./Il entend un grognement.
+F|L'apprenti s'est moqué du Grand Effaceur.|Tu as gagné
+C|Pourquoi est-ce qu'il s'est perdu ?|Il avait effacé le nom de sa rue./Il faisait nuit./Son sac était trop lourd.|ma propre rue
+V|Il est plus grand que les autres élèves.|le plus grand de la classe
+P|Trouve la phrase qui montre que le livre était triste ou très beau.|douze pages
+C|Qu'est-ce qu'il y a sans doute dans le sac ?|un dragon/du fromage/un crayon|Les dragons
+T|Réponds au Grand Effaceur. Est-ce que tu viens ? Qu'est-ce que tu apportes ?
+# 11.2 | Le jour où tout s'est mélangé | article de journal | jour | chateauF 🐟 @celestine facadeE 🛏️
+DERNIÈRE MINUTE. Depuis mardi matin, rien n'est à sa place. Notre journaliste Zoé a visité la région et elle raconte.
+À 7 heures, le boulanger du village a ouvert son four. Dans le four, il n'y avait pas de pain, mais douze paires de chaussettes bien chaudes. « Elles sentent meilleur que d'habitude », a-t-il dit.
+À 9 heures, les élèves sont entrés dans leur classe. Le tableau était un [toboggan=Rutschbahn], et la maitresse donnait sa leçon depuis une baignoire. Les enfants ont appris beaucoup de mots et ils ont fait beaucoup de bulles.
+À midi, au restaurant, Tante Célestine a commandé une soupe. Le serveur lui a apporté un hamster dans un casque de vélo. « Il est très gentil, mais il n'est pas assez salé », a expliqué Tante Célestine. Le hamster habite maintenant chez elle.
+Au stade, le match a duré quatre heures, parce que le ballon était un hérisson. Il s'arrêtait souvent pour manger. Score final : 0 à 0, et trois [limaces=Nacktschnecken] pour le hérisson.
+Le soir, à l'hôpital, le médecin a soigné une horloge qui avait mal au ventre. Elle avait avalé minuit.
+Qui est le [coupable=Schuldige] ? Une fourmi a vu un dragon qui volait avec un livre déchiré dans la gueule. La police cherche des témoins plus grands.
+Si vous trouvez une page de livre dans votre frigo, ne la mangez pas ! Donnez-la à un apprenti magicien.
+C|Quel jour est-ce que tout a commencé ?|mardi/lundi/dimanche|Depuis mardi
+R|Qu'est-ce qui est bizarre ?|dans le four=des chaussettes/dans la classe=un toboggan/au restaurant=un hamster/au stade=un hérisson/à l'hôpital=une horloge
+C|Que pense le boulanger des chaussettes ?|Elles sentent bon./Elles sont sales./Elles sont trop petites.|Elles sentent
+F|Tante Célestine a mangé le hamster.|habite maintenant chez elle
+C|Pourquoi est-ce que le match a duré si longtemps ?|Le ballon s'arrêtait pour manger./Il pleuvait./Les joueurs dormaient.|Il s'arrêtait
+C|Pourquoi est-ce que l'horloge avait mal au ventre ?|Elle avait avalé minuit./Elle avait mangé une page./Elle était tombée.|avalé minuit
+P|Trouve la phrase qui dit qui a tout mélangé.|Une fourmi
+C|Pourquoi est-ce que la police veut des témoins plus grands ?|Une fourmi est toute petite : c'est une blague./La fourmi est partie./La fourmi ne sait pas parler.|plus grands
+V|Si on trouve une page, il faut la donner à un apprenti.|Donnez-la
+T|Et chez toi ? Raconte ce qui était mélangé mardi.
+# 11.3 | Le livre qui n'avait pas de fin | conte | nuit | lanterne 📖 @andre 🐉 escalierG
+Au fond de la plus vieille bibliothèque du monde, il y avait un livre qui pleurait. Il s'appelait Léon. Il avait une belle couverture rouge, trois cents pages et une grande tristesse : il n'avait pas de fin. À la dernière page, on lisait seulement : « Alors, la princesse ouvrit la porte et … »
+Les lecteurs étaient toujours fâchés. « Et quoi ? » criaient-ils. Puis ils le [jetaient=warfen] sur l'étagère. Un soir, Léon a pris une décision. Il est descendu par l'échelle et il est parti chercher sa fin.
+D'abord, il a demandé à un livre de cuisine. « C'est facile, a répondu celui-ci. Derrière la porte, il y a un gâteau. On mange, et c'est fini. » Léon a réfléchi. Non, ce n'était pas ça.
+Ensuite, il a demandé à un [dictionnaire=Wörterbuch]. « Après A, B, C, il y a Z, a dit le gros livre. C'est toujours pareil. » Et il s'est rendormi.
+Un roman policier a parlé tout bas : « Derrière la porte, il y a un voleur. » Un livre de poèmes a proposé la lune. Un atlas a proposé la mer. Chacun avait une fin différente, et Léon était encore plus perdu qu'avant.
+À minuit, il s'est assis par terre, au milieu de l'allée. Une petite fille s'était cachée là pour lire plus longtemps que les autres. Elle s'appelait Nour. Elle a ouvert Léon, et elle l'a lu d'un seul coup, jusqu'au dernier mot.
+« Et ? … » a-t-elle murmuré. Ses yeux brillaient. « C'est génial ! Je peux choisir ! » Elle a pris son crayon, mais Léon a [tremblé=gezittert]. Alors, elle n'a pas écrit sur la page. Elle a raconté la fin à voix haute. Le lendemain, elle est revenue avec trois amis, et ils ont trouvé trois autres fins.
+Aujourd'hui, Léon est le livre le plus [emprunté=ausgeliehen] de la bibliothèque. Il ne pleure plus. Il a compris quelque chose d'important : il ne lui manquait pas une fin. Il en avait mille, et elles étaient dans la tête de ses lecteurs.
+C|Pourquoi est-ce que Léon est triste ?|Il n'a pas de fin./Il a perdu sa couverture./Personne ne sait lire.|une grande tristesse
+C|Que font les lecteurs fâchés ?|Ils jettent le livre sur l'étagère./Ils écrivent dans le livre./Ils pleurent.|sur l'étagère
+R|Quelle fin est-ce qu'ils proposent ?|le livre de cuisine=un gâteau/le roman policier=un voleur/le livre de poèmes=la lune/l'atlas=la mer
+O|Léon descend par l'échelle./Léon parle au livre de cuisine./Léon s'assoit par terre./Nour lit tout le livre./Nour revient avec trois amis.
+F|Nour a écrit une fin dans le livre.|n'a pas écrit
+C|Pourquoi est-ce que Nour trouve le livre génial ?|Elle peut choisir la fin./Il est très court./Il parle d'elle.|Je peux choisir
+P|Trouve la phrase qui montre que beaucoup de gens lisent Léon aujourd'hui.|le plus emprunté
+C|Où sont les mille fins de Léon ?|dans la tête des lecteurs/à la dernière page/dans le dictionnaire|Il en avait mille
+V|Les autres livres n'étaient pas d'accord entre eux.|une fin différente
+T|« Alors, la princesse ouvrit la porte et … » Invente la fin de Léon !
 `;
 const LEC={};for(const b of LECTURES.split('\n# ').slice(1)){const l=b.split('\n').map(x=>x.trim()).filter(Boolean),h=l[0].split('|').map(x=>x.trim()),o=LEC[h[0]]={id:h[0],n:+h[0].split('.')[0],z:+h[0].split('.')[1],titre:h[1],genre:h[2],fond:h[3],img:h[4].split(' '),par:[],q:[],toi:'',de:[]};
  for(const x of l.slice(1)){const m=x.match(/^([VFCPORT])\|(.*)$/);if(!m){o.par.push(x);for(const g of x.matchAll(/\[([^=\]]+)=([^\]]+)\]/g))o.de.push([g[1],g[2]]);continue}const a=m[2].split('|');
@@ -1883,7 +2074,7 @@ const bDe=(box,de)=>{const b=el('button','de','Deutsch');b.type='button';b.setAt
 
 function portrait(w,s){const c=document.createElement('canvas');c.width=c.height=(s||112)*2;const x=c.getContext('2d'),k=(s||112)*2/100;x.lineJoin='round';
  if(w==='jl'){x.setTransform(k*.84,0,0,k*.84,50*k,98*k);hibou(x)}else if(w==='ga'){x.setTransform(k,0,0,k,50*k,88*k);cameleon(x,'#5cc26a')}
- else if(w==='ef'){x.setTransform(k*.4,0,0,k*.4,50*k,98*k);effaceur(x,{fr:0})}else if(w==='bo'){x.setTransform(k*.36,0,0,k*.36,50*k,97*k);BOSS[M.boss[0]](x,{fr:0})}else if(w==='gr'){x.setTransform(k*.42,0,0,k*.42,50*k,90*k);gribouillon(x,{})}
+ else if(w==='ef'){x.setTransform(k*.4,0,0,k*.4,50*k,98*k);effaceur(x,{fr:0})}else if(w==='bo'){const q=NW===11?.265:.36;x.setTransform(k*q,0,0,k*q,50*k,97*k);BOSS[M.boss[0]](x,{fr:0})}else if(w==='gr'){x.setTransform(k*.42,0,0,k*.42,50*k,90*k);gribouillon(x,{})}
  else{x.setTransform(k*.95,0,0,k*.95,50*k,136*k);gens(x,GENS[w],0,0)}return c}
 
 // Dialogue : liste de [qui, fr, de]
@@ -1963,16 +2154,18 @@ let KH=null;
 // ---------- Grimoire ----------
 let onglet='mots';
 function grimoire(o){if(o)onglet=o;const f=$('#feuille');f.className='page livre';f.innerHTML='';$('#voile').hidden=false;if(!grimoire.on){grimoire.on=true;pause++}
- const t=el('div','onglets');for(const[k,n]of[['mots','Mes mots'],['sorts','Mes sorts'],['livres','Mes livres'],['carte','La carte'],['chap','Mon chapeau']]){const b=el('button',k===onglet?'ici':'',n);b.type='button';b.dataset.o=k;b.onclick=()=>{SON.fx('page');grimoire(k)};t.append(b)}
+ const t=el('div','onglets');for(const[k,n]of[['mots','Mes mots'],['sorts','Mes sorts'],['pouv','Mes pouvoirs'],['livres','Mes livres'],['carte','La carte'],['chap','Ma boutique']]){const b=el('button',k===onglet?'ici':'',n);b.type='button';b.dataset.o=k;b.onclick=()=>{SON.fx('page');grimoire(k)};t.append(b)}
  const x=el('button','fermer','✕');x.type='button';x.setAttribute('aria-label','Fermer');x.onclick=()=>{SON.fx('clic');$('#voile').hidden=true;grimoire.on=false;pause--};t.append(x);f.append(t);const c=el('div','corps');f.append(c);
  const tiroir=(n,t)=>{const d=el('details','sort');if(n===NW)d.open=true;d.append(el('summary','',n+'. '+titreM(n)+' <small>'+t+'</small>'));c.append(d);return d};
  if(onglet==='mots'){const nb=Object.keys(S.mots).filter(k=>MOTS[k]).length,phr=el('p','modele','');c.append(el('p','','Tu as '+nb+' mots sur '+Object.keys(MOTS).length+'. Touche un mot pour l\u2019écouter.'),phr);
   const remplit=(d,ids)=>{const g=el('div','mots');for(const i of ids){const m=MOTS[i],su=S.mots[i]!=null;const b=el('button','fiche '+(su?({le:'m',la:'f'}[m[0]]||'l'):'cache'),su?'<span class="emo">'+(m[5]||'✦')+'</span><b>'+ap(mot(i))+'</b><small lang="de">'+m[2]+'</small><small>'+'★'.repeat(Math.min(3,Math.floor(S.mots[i])))+'☆'.repeat(3-Math.min(3,Math.floor(S.mots[i])))+'</small>':'<span class="emo">?</span><b>…</b>');b.type='button';b.disabled=!su;b.onclick=()=>{lire(m[4]);phr.textContent=ap(m[4])};g.append(b)}d.append(g)};
   for(let n=1;n<=10;n++){const ids=MOTS_M[n],k=ids.filter(i=>S.mots[i]!=null).length;if(!k&&n!==NW)continue;const d=tiroir(n,k+'/'+ids.length+' mots');let fait=0;const f2=()=>{if(d.open&&!fait){fait=1;remplit(d,ids)}};d.addEventListener('toggle',f2);f2()}}
- if(onglet==='sorts'){let tot=0;for(let n=1;n<=10;n++){const dn=n===NW?S.done:(S.m[n]||{done:{}}).done,zs=ZONES_M(n),l=zs.map((z,i)=>z&&dn['jl'+i]&&z.r.length?z:0).filter(Boolean);if(!l.length)continue;tot++;const w=tiroir(n,l.length>1?l.length+' sorts':'1 sort');for(const z of l){const d=el('details','sort');d.append(el('summary','',z.sort));for(const r of z.r){const g=el('p','de-t',REGLES[r].de);g.lang='de';d.append(el('div','regle',regleHTML(r)),g)}w.append(d)}}if(!tot)c.append(el('p','','Va voir Jean-Lou pour apprendre ton premier sort.'))}
- if(onglet==='livres'){const lu=Object.keys(LEC).filter(k=>LUS()[k]);c.append(el('p','','Tu as lu '+lu.length+' livre'+(lu.length>1?'s':'')+' sur '+Object.keys(LEC).length+'. Tu peux les relire ici. Les autres sont cachés dans les bibliothèques des mondes.'));for(let n=1;n<=10;n++){const l=Object.values(LEC).filter(o=>o.n===n),k=l.filter(o=>LUS()[o.id]);if(!k.length)continue;const d=tiroir(n,k.length+'/'+l.length+' livres'),g=el('div','mots');for(const o of k){const b=el('button','fiche l','<b>'+ap(o.titre)+'</b><small>'+o.genre+'</small><small>'+'★'.repeat(LUS()[o.id])+'☆'.repeat(3-LUS()[o.id])+'</small>');b.type='button';b.onclick=()=>{x.onclick();void lecture(o.id)};g.append(b)}d.append(g)}}
+ if(onglet==='sorts'){let tot=0;for(let n=1;n<=11;n++){const dn=n===NW?S.done:(S.m[n]||{done:{}}).done,zs=ZONES_M(n),l=zs.map((z,i)=>z&&dn['jl'+i]&&z.r.length?z:0).filter(Boolean);if(!l.length)continue;tot++;const w=tiroir(n,l.length>1?l.length+' sorts':'1 sort');for(const z of l){const d=el('details','sort');d.append(el('summary','',z.sort));for(const r of z.r){const g=el('p','de-t',REGLES[r].de);g.lang='de';d.append(el('div','regle',regleHTML(r)),g)}w.append(d)}}if(!tot)c.append(el('p','','Va voir Jean-Lou pour apprendre ton premier sort.'))}
+ if(onglet==='pouv'){const l=nivB(),h=el('div','bag'),t=el('div','');h.append(orbe({k:'#fff6df',d:baguetteD(l)},60),t);t.append(el('h3','',BAG[l][0]),el('p','','Chaque coup fait <b>'+force()+' dégâts</b>.'+(l<4?' Bats d\u2019autres boss : ta baguette devient plus forte !':' Elle est à son maximum !')),el('p','','Boss battus : <b>'+nbBoss()+'/11</b>. Tu as <b>'+String(vmax()).replace('.',',')+' cœurs</b>.'));c.append(h);
+  const g=el('div','pouvs');POUV.forEach((p,i)=>{if(!p)return;const a=aPouv(i),b=el('div','pouv'+(a?'':' cache'));b.append(a?orbe(p,40):el('span','emo','?'),el('b','',a?p.n:'Monde '+i),el('small','',a?ap(p.t):'Un coffre magique t\u2019attend.'));g.append(b)});c.append(g)}
+ if(onglet==='livres'){const lu=Object.keys(LEC).filter(k=>LUS()[k]);c.append(el('p','','Tu as lu '+lu.length+' livre'+(lu.length>1?'s':'')+' sur '+Object.keys(LEC).length+'. Tu peux les relire ici. Les autres sont cachés dans les bibliothèques des mondes.'));for(let n=1;n<=11;n++){const l=Object.values(LEC).filter(o=>o.n===n),k=l.filter(o=>LUS()[o.id]);if(!k.length)continue;const d=tiroir(n,k.length+'/'+l.length+' livres'),g=el('div','mots');for(const o of k){const b=el('button','fiche l','<b>'+ap(o.titre)+'</b><small>'+o.genre+'</small><small>'+'★'.repeat(LUS()[o.id])+'☆'.repeat(3-LUS()[o.id])+'</small>');b.type='button';b.onclick=()=>{x.onclick();void lecture(o.id)};g.append(b)}d.append(g)}}
  if(onglet==='carte'){const cv=el('canvas','plan'),b=el('button','ok','La carte des mondes'),l=el('div','barre');b.type='button';b.onclick=()=>{x.onclick();sauve();mondes()};l.append(b);c.append(cv,l);dessinePlan(cv)}
- if(onglet==='chap'){c.append(el('p','','Tu as '+S.et+' étoiles. Gagne des étoiles avec tes bonnes réponses.'));const g=el('div','mots');CHAPEAUX.forEach(([n,col,p],i)=>{const a=S.chaps.includes(i),b=el('button','fiche chap'+(S.chap===i?' ici':''));b.type='button';const cv=document.createElement('canvas');cv.width=cv.height=150;const q=cv.getContext('2d');q.lineJoin='round';q.setTransform(1.05,0,0,1.05,75,170);gens(q,hero(i),0,0);b.append(cv,el('b','',n),el('small','',S.chap===i?'Tu le portes':a?'Porter':p+' étoiles'));b.disabled=!a&&S.et<p;b.onclick=()=>{if(!a){S.et-=p;S.chaps.push(i)}S.chap=i;SON.fx('juste');sauve();hud();grimoire()};g.append(b)});c.append(g)}
+ if(onglet==='chap')boutique(c);
 }
 
 // ---------- Lire un livre de la bibliothèque magique ----------
@@ -2042,9 +2235,10 @@ function ouvrir(sx,sy,trous,garde){const plein=SOL.slice();for(const[x0,y0,x1,y1
 // ---------- Contenu des mondes écrits en texte ----------
 const TITRE4='Au village',titreM=n=>n===4?TITRE4:DEF[n].titre;
 const BOSSM=n=>n===4?['stop','Baron Stop']:DEF[n].boss;
-const EMBL=[0,'🎒','🎂','🛏️','🏘️','🧀','⛺','⚽','🩺','⏰','🦊'];
+const EMBL=[0,'🎒','🎂','🛏️','🏘️','🧀','⛺','⚽','🩺','⏰','🦊','🌈'];
 const MOTS_M={4:Object.keys(MOTS)};
-for(const n in DEF){MOTS_M[n]=[];for(const l of DEF[n].mots.split('\n')){const a=l.trim().split('|'),id=n+'.'+a[0];MOTS[id]=[a[1],a[2],a[3],a[1]==='la'?'f':'m',a[5],a[4]];MOTS_M[n].push(id)}}
+for(const n in DEF){MOTS_M[n]=[];if(DEF[n].mots)for(const l of DEF[n].mots.split('\n')){const a=l.trim().split('|'),id=n+'.'+a[0];MOTS[id]=[a[1],a[2],a[3],a[1]==='la'?'f':'m',a[5],a[4]];MOTS_M[n].push(id)}}
+MOTS_M[11]=Object.keys(MOTS);
 for(const v in VERBES)if(!REGLES[v]){const o=VERBES[v],p={descendre:'attendre',choisir:'finir',remplir:'finir',partir:'dormir',sortir:'dormir'}[v];
  REGLES[v]={t:'Le verbe « '+(o.n||v)+' »',v,h:o.er?'<p>C\u2019est un verbe en <b>-er</b> : -e, -es, -e, -ons, -ez, -ent.</p>':p?'<p>Il se conjugue comme <b>'+p+'</b>.</p>':'<p>Regarde bien ce tableau.</p>',de:o.er?'Das ist ein <b>-er</b>-Verb. Die Endungen sind immer gleich: -e, -es, -e, -ons, -ez, -ent.':p?'Man konjugiert es wie <b>'+p+'</b>.':'Schau dir die Tabelle genau an und merke dir die Formen.'}}
 const lireEx=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const a=l.replace(/'/g,'\u2019').split('|');
@@ -2054,7 +2248,7 @@ const lireEx=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const a=l
 const motsM=()=>MOTS_M[NW],connusM=()=>motsM().filter(k=>S.mots[k]!=null);
 function questionM(z){const k=connusM(),ids=k.length>3?k:motsM().filter(i=>MOTS[i][5]);return rnd([()=>FAB.genre(ids),()=>FAB.sens(ids),()=>FAB.sens(ids),()=>rnd(M.pool[z]),()=>rnd(M.pool[z]),z>1?()=>FAB.verbe(rnd(M.verbes)):()=>FAB.genre(ids)])()}
 const texteZone=z=>{if(NW===4)return TXT['l'+z];if(z===NZ)return [['jl','Attention ! '+M.boss[1]+' est derrière cette porte. Reste calme et souviens-toi de tes sorts.','Achtung! '+M.boss[1]+' ist hinter dieser Tür. Bleib ruhig und denk an deine Zauber.']];
- const q=DEF[NW].z[z-1];return [['jl',q.l[0],q.l[1]],['jl','Voici ton nouveau sort : le '+q.sort+'. Lis bien !','Hier ist dein neuer Zauber: '+q.sort+'. Lies gut!']]};
+ const q=DEF[NW].z[z-1];return [...(NW===11&&z===1?TXT.intro11:[]),['jl',q.l[0],q.l[1]],['jl','Voici ton nouveau sort : le '+q.sort+'. Lis bien !','Hier ist dein neuer Zauber: '+q.sort+'. Lies gut!']]};
 // Mission : trouver des objets, ou lire un texte
 const objetM=(e,i)=>{const q=e.mi[4][i];recherche={t:'objet',e,i,a:'en_'+q[2],l:[q[0]],de:q[1],titre:'Devinette '+(i+1)+'/'+e.mi[4].length};hud()};
 async function mission(e){const m=e.mi,ok=S.done[e.id];if(ok)return say([[e.q,'Merci ! Tu es formidable.','Danke! Du bist großartig.']]);
@@ -2145,8 +2339,8 @@ const LOOK={
  {s:'sable',p:['#f6d694','#eecb84'],t:'d',m:['falaise','#c98a50','#e8b478'],h:['rocherL','termite','baobab'],l:['acacia','termite','herbeH'],b:['herbeH','rocherS'],i:['acacia','hutte','jeep'],d:['herbeH','termite','🦓','🌵','rocherS'],f:['pierre','🌾'],c:'baobab',eau:1,a:'poussiere'}]};
 // Le repaire de chaque boss : sol, mur, décors autour, emblème, air
 const ANTRE={
-1:{s:'carreau',n:5,k:['cubes', 'planteP'],p:['#5f8a78','#547d6c'],m:['lambris','#8fc0a8','#2f6b57','#24523f'],d:['tableauN','cubes','bureauM','armoire','cubes'],c:'#e8f7ee',e:'✏️',a:'craie'},
-2:{s:'losanges',n:5,k:['cupcakeG', 'bouquetB'],p:['#a8527c','#994870'],m:['rayures','#e88ab0','#c9608c','#ffd84a'],d:['bouquetB','cupcakeG','bouquetB','🎁'],c:'#ffd84a',e:'🎈',a:'confetti'},
+1:{s:'carreau',n:7,k:['cubes', 'planteP'],p:['#5f8a78','#547d6c'],m:['lambris','#8fc0a8','#2f6b57','#24523f'],d:['tableauN','cubes','bureauM','armoire','cubes'],c:'#e8f7ee',e:'✏️',a:'craie'},
+2:{s:'losanges',n:8,k:['cupcakeG', 'bouquetB'],p:['#a8527c','#994870'],m:['rayures','#e88ab0','#c9608c','#ffd84a'],d:['bouquetB','cupcakeG','bouquetB','🎁'],c:'#ffd84a',e:'🎈',a:'confetti'},
 3:{s:'tapis',n:7,k:['malle', 'litG'],p:['#7a7290','#6d6582'],m:['pois','#a79fc0','#857da0','#4a4460'],d:['litG','malle','🧹','🧦','armoire'],c:'#e6dff5',e:'🧹',a:'poussiere'},
 5:{s:'damier',n:6,k:['chaudronD', 'tonneaux'],p:['#8a5a3c','#7d5034'],m:['carreaux','#c98d5c','#8a5230','#4a2c1c'],d:['tonneaux','bocaux','chaudronD','tonneaux'],c:'#ffd84a',e:'🍲',a:'vapeur'},
 6:{s:'herbe',n:9,k:['champiG', 'souche'],p:['#5a7f58','#4f734e'],m:['foret'],d:['souche','champiG','feuCamp','souche'],c:'#d9f0a8',e:'🦟',a:'pollen'},
@@ -2160,6 +2354,7 @@ const PLATS=['champi','fleurs','marelle','tapisR','toile','flaque','pierre','nei
 
 function mondeAuto(n){
  const d=DEF[n],L=LOOK[n],AN=ANTRE[n],r=seed(n*977+5),ent=a=>a[r()*a.length|0],bat=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const idM=w=>n===11?w:n+'.'+w;
  const ZL=28,ZHt=23;monde(57,47);NZ=4;ZONES=[null,...d.z.map(z=>({n:z.n,sort:z.sort,r:z.r})),{n:'L\u2019antre '+deB(d.boss[1]),sort:'',r:[]}];
  const P=[[[0,1],[1,1],[1,0],[0,0]],[[1,1],[0,1],[0,0],[1,0]],[[1,0],[1,1],[0,1],[0,0]],[[0,0],[0,1],[1,1],[1,0]]][(n*3+1)%4];
  const org=P.map(([c,l])=>[c*ZL,l*ZHt]);zone=(x,y)=>{const c=x<ZL+.5?0:1,l=y<ZHt+.05?0:1;return P.findIndex(p=>p[0]===c&&p[1]===l)+1};
@@ -2168,7 +2363,7 @@ function mondeAuto(n){
  const portes=[];for(let i=0;i<3;i++){const a=P[i],b=P[i+1],cs=[];if(a[1]===b[1]){const y=(i===2?20:12)+a[1]*ZHt;for(let q=-1;q<2;q++)cs.push([ZL,y+q])}else{const x=14+a[0]*ZL;for(let q=-1;q<2;q++)cs.push([x+q,ZHt])}portes.push(cs)}
  const enPorte=(x,y,m)=>portes.some(p=>p.some(([a,b])=>Math.abs(a-x)<=m&&y>=b-m&&y<=b+m+(p[0][1]===p[1][1]?1:0)));
  const [ax,ay]=org[3],arc=[[ax+13,ay+16],[ax+14,ay+16],[ax+15,ay+16]];
- passages=()=>{portes.forEach((p,i)=>p.forEach(([x,y])=>dur(x,y,x,y,S.done['fin'+(i+1)]?0:1)));arc.forEach(([x,y])=>dur(x,y,x,y,S.done.jl4?0:1))};
+ passages=()=>{portes.forEach((p,i)=>p.forEach(([x,y])=>dur(x,y,x,y,S.done['fin'+(i+1)]&&!(i===1&&porteF())?0:1)));arc.forEach(([x,y])=>dur(x,y,x,y,S.done.jl4?0:1))};
  brumes=()=>{const l=[];portes.forEach((p,i)=>{if(!S.done['fin'+(i+1)])p.forEach(([x,y])=>l.push([x+.5,y+.7]))});if(!S.done.jl4)arc.forEach(([x,y])=>l.push([x+.5,y+.7]));return l};
  // Murs
  const st=z=>z===4?AN.m:L[z-1].m,DEH=['haie','foret','sombre','gateau','falaise','cloture'],dehors=z=>DEH.includes(st(z)[0]);
@@ -2182,7 +2377,7 @@ function mondeAuto(n){
   if(dehors(z)&&m[0]!=='falaise')arbreMur(m[0],x+.5,y+.95,v);else D('capM',x+.5,y+1,{c:m.slice(1).join(),mur:1})};
  for(let x=0;x<57;x++)for(const y of[0,ZHt,46])haut(x,y);for(let y=1;y<46;y++)if(y!==ZHt)for(const x of[0,ZL,56]){if(y===1||y===ZHt+1){dur(x,y);if(!dehors(zone(x-(x===56?1:0)+.2,y+.4)))continue}cote(x,y)}
  for(const p of portes)if(p[0][1]===p[1][1])for(const s of[-1,1])D('pilier',p[1][0]+.5+s*2,p[1][1]+2.05,{mur:1});else for(const s of[-1.1,2.75])D('pilier',p[1][0]+.5,p[1][1]+s+.2,{mur:1});
- M={n,titre:d.titre,verbes:d.verbes,boss:d.boss,pool:{},dur:[],pal:z=>z===4?AN.p:L[z-1].p,sol:z=>z===4?AN.s:L[z-1].s,tapis:z=>z<4&&Array.isArray(L[z-1].t)?L[z-1].t:null,nuit:z=>z<4&&L[z-1].nuit,air:()=>n<4?n+7:n+6,ambi:z=>z===4?AN.a:L[z-1].a,lignes:L.map((K,i)=>K.lignes?org[i]:0).filter(Boolean),
+ M={n,titre:d.titre,verbes:d.verbes,boss:d.boss,pool:{},dur:[],pal:z=>z===4?AN.p:L[z-1].p,sol:z=>z===4?AN.s:L[z-1].s,tapis:z=>z<4&&Array.isArray(L[z-1].t)?L[z-1].t:null,nuit:z=>z<4&&L[z-1].nuit,air:()=>n===11?18:n<4?n+7:n+6,ambi:z=>z===4?AN.a:L[z-1].a,lignes:L.map((K,i)=>K.lignes?org[i]:0).filter(Boolean),
   arene:{x0:ax+3.2,x1:ax+25.8,y0:ay+4,y1:ay+15.7,cx:ax+14.5,cy:ay+9.2,ax:6,ay:1.2,entree:()=>zone(hr.x,hr.y)===4&&hr.y<ay+14.6},rep:[ax+14.5,ay+19.4]};
  const pose1=(k,x,y,o)=>{const v=r()*99|0,q={v,...o};// x,y : pied du décor, au centre
   if(k==='banc')q.c=['#e2433f','#3f9a52','#3f86d8'][v%3];if(k==='rocherS'){k='rocher';q.c='sable'}if(k==='tapisLit'){D('tapisR',x,y,{...q,bas:1});k='litG'}
@@ -2200,7 +2395,7 @@ function mondeAuto(n){
   else{D('monument',cx+.5,cy+.7,{e:C});dur(cx-1,cy,cx+1,cy)}
   // eau, dans un coin loin des portes
   const tuile=K.champ?'c':K.choc?'W':'w';if(K.eau||K.champ){const co=[[ox+1,oy+4],[ox+20,oy+4],[ox+1,oy+18],[ox+20,oy+18]].filter(c=>!portes.some(p=>Math.abs(p[1][0]-c[0]-3)<7&&Math.abs(p[1][1]-c[1]-2)<6)),bas=co.filter(c=>c[1]>oy+10),[a,b]=(bas[0]||co[0]||[ox+20,oy+18]);for(let y=b;y<b+5;y++)for(let x=a;x<a+8;x++)if(!((x===a||x===a+7)&&(y===b||y===b+4))){rect(tuile,x,y,x,y);if(!K.champ)dur(x,y)}
-   if(K.champ)D('epouvantail',a+4,b+2.9,{bas:0});else if(n===6)D('ponton',a<ox+10?a+6.5:a+1.5,b+3,{bas:1});else if(n===10&&z===1)D('pontR',a+4,b+3.2,{bas:1});else if(n===8)D('emo',a+4,b+2.8,{e:'🦆',s:80});else if(n===10)D('emo',a+4,b+2.8,{e:'🦛',s:110});else if(n===5)D('emo',a+4,b+2.8,{e:'🍓',s:70});else D('emo',a+4,b+2.6,{e:'🦢',s:80})}
+   if(K.champ)D('epouvantail',a+4,b+2.9,{bas:0});else if(n===6)D('ponton',a<ox+10?a+6.5:a+1.5,b+3,{bas:1});else if(n===10&&z===1)D('pontR',a+4,b+3.2,{bas:1});else if(n===8)D('emo',a+4,b+2.8,{e:'🦆',s:80});else if(n===10)D('emo',a+4,b+2.8,{e:'🦛',s:110});else if(n===11)D('emo',a+4,b+2.8,{e:'🐟',s:90});else if(n===5)D('emo',a+4,b+2.8,{e:'🍓',s:70});else D('emo',a+4,b+2.6,{e:'🦢',s:80})}
   // emplacements : cinq colonnes, quatre lignes, sans le centre
   let pl=[];for(let j=0;j<4;j++)for(let i=0;i<5;i++)if(!(i===2&&(j===1||j===2))){const x=Math.floor(ox+4+4.2*(i+.5)+(r()-.5)*1.3),y=Math.floor(oy+4.6+4.05*(j+.5)+(r()-.5)*1.1);if(!enPorte(x,y,2)&&!pris(x-1,y,x+1,y+1))pl.push([x,y])}
   const de=z===1?[cx,cy+3]:portes[z-2][1];pl.sort((a,b)=>Math.hypot(a[0]-de[0],a[1]-de[1])-Math.hypot(b[0]-de[0],b[1]-de[1]));
@@ -2208,16 +2403,17 @@ function mondeAuto(n){
   const J1=prend();dur(...J1);E('jl'+z,'jl',z,J1[0]+.5,J1[1]+.8);
   if(z===1){const F=prend();D('fontaine',F[0]+.5,F[1]+.9);dur(F[0]-1,F[1],F[0]+1,F[1]);M.soin=[F[0]+.5,F[1]+1];M.dep=[cx+.5,cy+2.6]}
   pl=bat(pl);
-  for(const w of q.m.split(' ')){const[x,y]=prend(),id=n+'.'+w,m=MOTS[id];dur(x,y);E('en_'+w,'enseigne',z,x+.5,y+1.5,{w:id,bx:x+.5,by:y+.8,obj:{e:m[5],nom:m[1]}})}
+  for(const w of q.m.split(' ')){const[x,y]=prend(),id=idM(w),m=MOTS[id];dur(x,y);E('en_'+w,'enseigne',z,x+.5,y+1.5,{w:id,bx:x+.5,by:y+.8,obj:{e:m[5],nom:m[1]}})}
   for(const g in q.g){const[x,y]=prend(),ex=lireEx(q.g[g]);pool.push(...ex);dur(x,y);E('st_'+z+g,'statue',z,x+.5,y+.8,{q:g.replace(/\d/,''),ex})}
   for(const s in q.e){const[x,y]=prend(),ex=lireEx(q.e[s]);pool.push(...ex);dur(x,y);E('ep_'+z+s,s,z,x+.5,y+.8,{ex,h:[0,45,130,205,285][(n+z)%5]})}
   {const[x,y]=prend();dur(x,y);const mi=q.mi.slice();E('mi_'+z,'mission',z,x+.5,y+.8,{q:mi[1],mi})}
+  for(const k of q.pages||[]){const[x,y]=prend();dur(x,y);E('pa_'+k,'page',z,x+.5,y+.8,{pn:k})}
   {const[x,y]=prend();dur(x,y);E('b'+z,'bonus',z,x+.5,y+.8)}
   {const[x,y]=prend();dur(x-1,y,x+1,y);E('li_'+z,'livre',z,x+.5,y+1.5,{bx:x+.5,by:y+.9,li:n+'.'+z})}
   M.pool[z]=pool;M.dur.push(...pool.filter(e=>e.k!=='conj'));
   for(const e of bat(ENT.filter(e=>e.z===z&&['statue','mission','cristal','valise','gardien','marmite'].includes(e.t))).slice(0,3)){const x=Math.floor(e.x),y=Math.floor(e.y)+1;for(const[a,b]of[...Array(Math.abs(cx-x)+1).keys()].map(i=>[x+Math.sign(cx-x)*i,y]).concat([...Array(Math.abs(cy-y)+1).keys()].map(i=>[cx,y+Math.sign(cy-y)*i])))if(at(a,b)==='g')rect(ch,a,b,a,b)}
   // mots qui brillent : cases libres, loin des autres choses
-  for(const w of(q.p||'').split(' ').filter(Boolean)){for(let k=0;k<400;k++){const x=ox+4+(r()*21|0),y=oy+5+(r()*15|0);if(SOL[y*W+x]||'wWc'.includes(at(x,y))||enPorte(x,y,1)||[...ENT,...DEC].some(e=>!e.bas&&Math.hypot(e.x-x-.5,e.y-y-.6)<(k<200?2.1:1.5)))continue;E('mo_'+w,'mot',z,x+.5,y+.6,{w:n+'.'+w});break}}
+  for(const w of(q.p||'').split(' ').filter(Boolean)){for(let k=0;k<400;k++){const x=ox+4+(r()*21|0),y=oy+5+(r()*15|0);if(SOL[y*W+x]||'wWc'.includes(at(x,y))||enPorte(x,y,1)||[...ENT,...DEC].some(e=>!e.bas&&Math.hypot(e.x-x-.5,e.y-y-.6)<(k<200?2.1:1.5)))continue;E('mo_'+w,'mot',z,x+.5,y+.6,{w:idM(w)});break}}
   // grands décors contre le mur du fond : on remplit la ligne de gauche à droite
   {let i=0,x=ox+1,ech=0;const fin=ox+27;while(x<fin&&ech<40){const k=K.h[i%K.h.length],w=large(k),f=PIECE[k]?PIECE[k][4]:1,y=oy+1+f;if(x+w<=fin&&bloc(k,x,y,{gros:1})){x+=w+(r()<.45?1:0);i++}else{const p=K.h.concat(K.l).find(k=>x+large(k)<=fin&&!pris(x,oy+2,x+large(k)-1,oy+2+(PIECE[k]?PIECE[k][4]:1)-1));if(p&&!enPorte(x,oy+1,2)&&r()<.75&&bloc(p,x,oy+1+(PIECE[p]?PIECE[p][4]:1),{gros:1}))x+=large(p);else x++}ech++}}
   // sur le mur
@@ -2230,6 +2426,7 @@ function mondeAuto(n){
   // petit décor
   for(let y=oy+3;y<oy+22;y++)for(let x=ox+1;x<ox+28;x++){const a=r();if(SOL[y*W+x]||at(x,y)!=='g'||enPorte(x,y,2)||ENT.some(e=>Math.abs(e.x-x-.5)<1.6&&Math.abs(e.y-y-.5)<1.9))continue;
    const bord=x<ox+3||x>ox+25||y>oy+19;if(a<(bord?.2:.055)&&!SOL[y*W+x-1]){const k=ent(K.d);if(large(k)===1&&(!PIECE[k]||PIECE[k][1]<2.8||bord))bloc(k,x,y)}else if(a>.89){const k=ent(K.f);if(!['marelle','tapisR'].includes(k)||r()<.12)pose1(k,x+.25+r()*.5,y+.5+r()*.45,{bas:1})}}}
+ {const p=portes[1];E('pg','porte',2,p[1][0]+.5,p[1][1]+.6,{cs:p,ob:n,vert:p[0][0]===p[1][0]})}
  // Le repaire du boss
  for(let x=1;x<28;x++)if(Math.abs(x-14)>1){dur(ax+x,ay+16,ax+x,ay+17);if(dehors(4)){D('sapin',ax+x+.5,ay+16.95,{v:x,mur:1});D(x%3?'sapin':'arbre',ax+x+.5,ay+17.9,{v:x%6,mur:1})}else D('murF',ax+x+.5,ay+18,{c:AN.m.join(),v:x%4,mur:1})}
  for(const x of[12,16])D('pilier',ax+x+.5,ay+18.05,{mur:1});
@@ -2239,13 +2436,13 @@ function mondeAuto(n){
   for(const cX of[ax+1,ax+26])for(let y=ay+5;y<ay+15;y+=3){D('torche',cX+.5,y+.9);dur(cX,y);const k=AN.d.find(k=>large(k)===1);if(y+1<ay+15&&k)bloc(k,cX,y+2,{gros:1})}
   for(const x of[ax+10,ax+18]){D('torche',x+.5,ay+18.9);dur(x,ay+18)}}
  const pz=portes[2][1],jx=pz[0]===ZL?(ax?ax+6:ax+21):ax+10;dur(jx,ay+19);E('jl4','jl',4,jx+.5,ay+19.8);const bx=jx>ax+14?ax+4:ax+24;dur(bx,ay+19);E('b4','bonus',4,bx+.5,ay+19.8);
- for(let i=0;i<14;i++)D('emo',ax+4+r()*21,ay+(r()<.6?4+r()*11:19+r()*3),{e:MOTS[n+'.'+ent(d.z[2].m.split(' '))][5]||'✨',s:42,bas:1});
+ for(let i=0;i<14;i++)D('emo',ax+4+r()*21,ay+(r()<.6?4+r()*11:19+r()*3),{e:MOTS[idM(ent(d.z[2].m.split(' ')))][5]||'✨',s:42,bas:1});
  ouvrir(Math.floor(M.dep[0]),Math.floor(M.dep[1]),[...portes.map(p=>[p[0][0],p[0][1],p[2][0],p[2][1]]),[ax+13,ay+16,ax+15,ay+17]],x=>x.mur||x.bas||['monument','fontaine','torche'].includes(x.k));
 }
 const ZONES_M=n=>n===4?ZONES4:[null,...DEF[n].z];
 function charger(n){NW=n;ART.m.clear();n===4?monde4():mondeAuto(n);
  if(n===4)for(const e of ENT)if(['jl','statue','sophie','somia','julien','valise','cristal','gardien','coffre','bonus','cachette'].includes(e.t))dur(Math.floor(e.x),Math.floor(e.y));
- GENS.bo.n=M.boss[1]}
+ pouvoirs(n);GENS.bo.n=M.boss[1]}
 
 // Terrain de sport : lignes blanches
 function lignesSol(g){if(!M.lignes)return;for(const[a,b]of M.lignes){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=9;g.strokeRect((a+3.3)*100,(b+4.6)*100,2240,1620);g.beginPath();g.moveTo((a+14.5)*100,(b+4.6)*100);g.lineTo((a+14.5)*100,(b+20.8)*100);g.stroke();for(const x of[a+3.3,a+22.2])g.strokeRect(x*100,(b+9.4)*100,350,640)}}
@@ -2275,7 +2472,7 @@ function lueurs(){const c=cx,nu=M.nu||0,f=.16+nu*.5;c.save();c.globalCompositeOp
 const STYLES={1:'vise',2:'rebond',3:'spirale',4:'mur',5:'pluie',6:'fonce',7:'mur',8:'eclate',9:'aiguilles',10:'tout'};
 const LET=()=>rnd([...'aeiouéèbdmprst']);
 function tirer(b){const p3=Math.min(3,b.ph);const v=b.g?NIV().tir+Math.min(3,b.ph)*.28:2.6,tir=(a,k,o)=>b.tirs.push({x:b.x,y:b.y-.9,vx:Math.cos(a)*v*(k||1),vy:Math.sin(a)*v*(k||1),l:LET(),...o}),vise=Math.atan2(hr.y-.4-b.y+.9,hr.x-b.x);
- let st=b.st;if(st==='tout')st=['vise','spirale','mur','rebond','eclate'][Math.floor(b.t/2.7+p3)%5];b.k=1.2-p3*.12;
+ let st=b.st;if(st==='tout11')st=['vise','spirale','mur','rebond','eclate','pluie','aiguilles','fonce'][Math.floor(b.t/2.2+p3*2+b.n0)%8];if(st==='tout')st=['vise','spirale','mur','rebond','eclate'][Math.floor(b.t/2.7+p3)%5];b.k=1.2-p3*.12;
  if(st==='vise'){if(b.n%4===0){const n=b.g?9+p3*2:7;for(let i=0;i<n;i++)tir(i/n*TAU+b.n,.8)}else for(const d of p3>1?[-.3,0,.3]:p3?[-.16,.16]:[0])tir(vise+d)}
  else if(st==='rebond'){for(const d of p3>1?[-.7,0,.7]:[-.5,.5])tir(vise+d,1,{reb:2});b.k=1.5-p3*.1}
  else if(st==='spirale'){b.an+=.42;for(let i=0;i<2+(p3>1?1:0);i++)tir(b.an+i*TAU/(2+(p3>1?1:0)),.75);b.k=.27}
@@ -2285,7 +2482,7 @@ function tirer(b){const p3=Math.min(3,b.ph);const v=b.g?NIV().tir+Math.min(3,b.p
  else if(st==='eclate'){const n=6+p3*2;for(let i=0;i<n;i++)tir(i/n*TAU+(b.n%2)*.5,.85);b.k=1.15}
  else if(st==='aiguilles'){b.an+=.3;for(const s of[.6,.85,1.1])tir(b.an,s);tir(b.an*-.7+1.57,.9);b.k=.55-p3*.05}}
 // Vrai si le boss se jette sur le héros
-function bossBouge(b,dt){if(!(b.dash>0))return false;b.dash-=dt;const dx=b.dx-b.x,dy=b.dy-b.y,d=Math.hypot(dx,dy);if(d>.15){const k=Math.min(1,6.5*dt/d);b.x+=dx*k;b.y+=dy*k}if(hr.inv<=0&&Math.hypot(b.x-hr.x,b.y-.4-hr.y)<1){S.vie=Math.max(0,S.vie-.5);hr.inv=1.4;SON.fx('mal');hud();if(S.vie<=0)ko()}return true}
+function bossBouge(b,dt){if(!(b.dash>0))return false;b.dash-=dt;const dx=b.dx-b.x,dy=b.dy-b.y,d=Math.hypot(dx,dy);if(d>.15){const k=Math.min(1,6.5*dt/d);b.x+=dx*k;b.y+=dy*k}if(hr.inv<=0&&Math.hypot(b.x-hr.x,b.y-.4-hr.y)<1){blesse(.5)}return true}
 
 // ---------- Monde 4 : « Au village », construit à la main ----------
 function monde4(){
@@ -2384,6 +2581,216 @@ for(const e of ENT){if(['jl','statue','sophie','somia','julien','valise','crista
 ouvrir(33,15,[[44,34,47,35],[57,15,59,15],[57,9,59,9]],d=>!/arbre|sapin|buisson/.test(d.k)||Math.floor(d.y)===15&&d.x>47);
 }
 
+// ---------- Les pouvoirs : un par monde, trouvé dans un coffre magique ----------
+const POUV=[null,
+ {i:'☀️',k:'#ffe45c',n:'La Lumière',t:'Elle chasse les ombres noires.',de:'Das Licht vertreibt schwarze Schatten.',o:'Une ombre noire est devant toi. Elle a peur du soleil.',od:'Ein schwarzer Schatten steht vor dir. Er hat Angst vor der Sonne.'},
+ {i:'💨',k:'#cfe6ff',n:'Le Grand Souffle',t:'Il souffle comme le vent et pousse les nuages.',de:'Er bläst wie der Wind und schiebt Wolken weg.',o:'Un gros nuage est ici. On ne voit rien !',od:'Hier ist eine dicke Wolke. Man sieht nichts!'},
+ {i:'🪶',k:'#ffd0e4',n:'La Plume légère',t:'Avec elle, les choses lourdes volent.',de:'Mit ihr fliegen schwere Dinge.',o:'Un grand rocher ! Il est très, très lourd.',od:'Ein großer Felsen! Er ist sehr, sehr schwer.'},
+ {i:'🗝️',k:'#ffc93c',n:'La Clé magique',t:'Elle ouvre tous les cadenas.',de:'Er öffnet alle Schlösser.',o:'Il y a des chaînes et un cadenas. C\u2019est fermé !',od:'Da sind Ketten und ein Schloss. Es ist zu!'},
+ {i:'🔥',k:'#ffb08a',n:'La Flamme',t:'Elle est très chaude. Elle fait fondre la glace.',de:'Sie ist sehr heiß. Sie lässt Eis schmelzen.',o:'Un bloc de glace ! Il est dur et très froid.',od:'Ein Eisblock! Er ist hart und sehr kalt.'},
+ {i:'✂️',k:'#bfeab0',n:'Les Ciseaux verts',t:'Ils coupent les plantes qui piquent.',de:'Sie schneiden stachelige Pflanzen.',o:'Aïe ! Des plantes piquent partout.',od:'Aua! Überall sind stachelige Pflanzen.'},
+ {i:'⚡',k:'#fff3a0',n:'L\u2019Éclair',t:'Il donne de l\u2019électricité aux machines.',de:'Er gibt Maschinen Strom.',o:'Cette machine ne marche plus. Elle n\u2019a pas d\u2019électricité.',od:'Diese Maschine geht nicht mehr. Sie hat keinen Strom.'},
+ {i:'💧',k:'#a5dcff',n:'La Vague',t:'Elle éteint le feu avec beaucoup d\u2019eau.',de:'Sie löscht Feuer mit viel Wasser.',o:'Attention, c\u2019est chaud ! Il y a de grandes flammes.',od:'Vorsicht, heiß! Da sind große Flammen.'},
+ {i:'⏳',k:'#e8d09a',n:'Le Sablier',t:'Il arrête le temps.',de:'Sie hält die Zeit an.',o:'Les heures tournent trop vite ! Tout est fou ici.',od:'Die Stunden drehen sich zu schnell! Hier ist alles verrückt.'},
+ {i:'🎶',k:'#d9c2ff',n:'La Berceuse',t:'Cette chanson douce calme les animaux.',de:'Dieses sanfte Lied beruhigt Tiere.',o:'Un gros ours est en colère. Il ne veut pas partir.',od:'Ein großer Bär ist wütend. Er will nicht weggehen.'},
+ {i:'🌈',k:'#ffe0f0',n:'L\u2019Arc-en-ciel',t:'Il remet les couleurs et les mots.',de:'Er bringt Farben und Wörter zurück.',o:'Ici, tout est blanc. Les couleurs et les mots ne sont plus là.',od:'Hier ist alles weiß. Die Farben und Wörter sind weg.'}];
+const BAG=[['La baguette de bois','#c08a52'],['La baguette de cuivre','#ff9a5c'],['La baguette d\u2019argent','#dfe8f5'],['La baguette d\u2019or','#ffd84a'],['La baguette de cristal','#8fe6ff']];
+const nbBoss=d=>{let k=0;for(let i=1;i<=11;i++)if(gagneM(d||S,i))k++;return k};
+const vmax=()=>3+nbBoss()*.5;
+const palier=b=>b>=8?4:b>=5?3:b>=3?2:b>=1?1:0;
+// Qui commence plus loin dans les livres reçoit déjà une baguette un peu plus forte
+const nivB=()=>palier(nbBoss()+Math.floor(((S.dep||1)-1)/2)),force=()=>nivB()+2;
+const PVPH=()=>14*(palier(NW-1)+2);
+const aPouv=k=>!!S.pv[k]||k<Math.max(NW,S.dep||1)||(k===NW&&!!S.done.tr)||gagneM(S,k);
+const verrou=e=>e.ob&&!S.done[e.id]&&!S.done['ob_'+e.id]?e.ob:0;
+const porteF=()=>NW!==4&&!S.done.pg&&!S.done.jl3;
+
+// Place le coffre magique et les obstacles d'un monde
+function pouvoirs(n){const r=seed(n*131+7),mel2=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};let anc=[];const old=()=>{if(!anc.length)anc=mel2([...Array(n-1).keys()].map(i=>i+1));return anc.pop()};
+ const zt=n===1?1:2,[x0,y0,x1,y1]=ZR[zt];let c=null,best=-1;
+ for(let y=Math.ceil(y0)+4;y<y1-3;y++)for(let x=Math.ceil(x0)+2;x<x1-2;x++){if(zone(x+.5,y+.5)!==zt)continue;let ok=1;for(let a=-1;a<2&&ok;a++)for(let b=-1;b<2;b++){const i=(y+b)*W+x+a;if(SOL[i]||!G.libre[i]||'rw'.includes(G[i])){ok=0;break}}if(!ok)continue;let m=9;for(const e of ENT)m=Math.min(m,Math.hypot((e.bx||e.x)-x-.5,(e.by||e.y)-y-.7));for(const d of DEC)if(!d.bas&&!d.mur)m=Math.min(m,Math.hypot(d.x-x-.5,d.y-y-.7)+.4);m+=r()*.4;if(m>best){best=m;c=[x,y]}}
+ if(c){dur(c[0],c[1]);E('tr','tresor',zt,c[0]+.5,c[1]+.9);DEC=DEC.filter(d=>!(d.bas&&!d.mur&&Math.hypot(d.x-c[0]-.5,d.y-c[1]-.8)<1))}
+ const liste=n===1?{1:[1],2:[1,1],3:[1,1]}:n===11?{1:[old(),old(),old(),old()],2:[old(),old(),old(),11],3:[11,old(),old(),11,old()]}:{1:[old(),old()],2:[old(),n],3:[n,old(),n],4:[n,old()],5:[old(),n]};
+ for(const z in liste){if(+z>=NZ)continue;const q=mel2(ENT.filter(e=>e.z===+z&&(e.t==='enseigne'?e.obj:['mot','statue','cristal','valise','gardien','marmite','page'].includes(e.t))));liste[z].forEach((p,i)=>{if(q[i])q[i].ob=p})}
+ const b=ENT.find(e=>e.id===(n===1?'b2':'b1'));if(b)b.ob=n}
+
+// Dessin de ce qui bloque une chose
+const DSPV=(p,g)=>ART.get('obs'+p,g,1.75,1.75,1.5,c=>obst(c,p));
+function dessineObst(o,p){const t=temps,b=Math.sin(t*(p===8||p===9?9:3)+o.x)*(p===3||p===4||p===7?0:.03);pose(DSPV(p,0),o.bx||o.x,(o.by||o.y)+.06,1+b,1-b)}
+function dessinePorte(o){for(const[x,y]of o.cs)pose(DSPV(o.ob,0),x+.5,y+(o.vert?1.05:1.25),1,1)}
+function orbe(p,s){const k=document.createElement('canvas');k.width=k.height=(s||96)*2;const c=k.getContext('2d'),q=(s||96)/50;c.setTransform(q,0,0,q,s||96,s||96);const g=c.createRadialGradient(-12,-14,4,0,0,46);g.addColorStop(0,'#fff');g.addColorStop(1,p.k);c.beginPath();c.arc(0,0,44,0,TAU);c.fillStyle=g;c.fill();c.lineWidth=4;c.strokeStyle=INK;c.stroke();if(p.d)p.d(c);else emo(c,p.i,44,16);return k}
+const baguetteD=(l)=>c=>{c.save();c.rotate(.7);rr(c,-4.5,-14,9,44,3,BAG[l][1],INK,3);if(l>1)rr(c,-6,4,12,5,2,'#9a5fd3',INK,2);c.translate(0,-18);etoile(c,15,l===4?'#8fe6ff':'#ffd84a');c.restore()};
+
+// Grande annonce : un objet trouvé
+const trouve=(o)=>new Promise(ok=>{pause++;const f=$('#feuille');f.className='page finale';f.innerHTML='';$('#voile').hidden=false;const p=el('div','trouve');p.append(orbe(o,120));const g=el('p','de-t',o.de);g.hidden=true;g.lang='de';const l=el('div','barre'),b=el('button','ok','Super !');b.id='suite';b.type='button';l.append(bLire(o.titre+' '+o.t),bDe(g,1),b);f.append(p,el('h2','',o.titre),el('p','fr',ap(o.t)),g,l);SON.fx('monde');if(OPT.voix)lire(o.titre+' '+o.t);b.onclick=()=>{$('#voile').hidden=true;f.innerHTML='';pause--;ok()};b.focus({preventScroll:true})});
+
+// Choisir le bon pouvoir : on lit ce qui bloque, puis ce que font les pouvoirs
+const choixP=(p,tx,de)=>new Promise(ok=>{pause++;choixP.p=p;const P=POUV[p],f=$('#feuille');f.className='page roue';f.innerHTML='';$('#voile').hidden=false;const g=el('p','de-t',de);g.hidden=true;g.lang='de';
+ const t=el('div','tete'),h=document.createElement('canvas');h.width=h.height=200;const c=h.getContext('2d');c.lineJoin='round';c.setTransform(1.25,0,0,1.25,100,180);obst(c,p);const x=el('div','');x.append(el('h2','','Quel pouvoir ?'),el('p','fr',ap(tx)));t.append(h,x);
+ const aut=mel(POUV.map((_,i)=>i).filter(i=>i&&i!==p&&aPouv(i))).slice(0,3),l=el('div','pouvs'),A=el('p','modele','');for(const i of mel([p,...aut])){const q=POUV[i],b=el('button','pouv');b.type='button';b.dataset.v=i;b.append(orbe(q,40),el('b','',q.n),el('small','',ap(q.t)));b.onclick=()=>{if(i!==p){SON.fx('faux');b.disabled=true;A.textContent='Ce pouvoir ne marche pas ici. Lis encore une fois !';return}$('#voile').hidden=true;f.innerHTML='';pause--;choixP.p=0;ok()};l.append(b)}
+ const B=el('div','barre');B.append(bLire(tx),bDe(g,1));f.append(t,g,l,A,B)});
+async function obstacle(e){const p=verrou(e)||e.ob,P=POUV[p];if(!aPouv(p))return say([['ga',P.o+' Il te faut un autre pouvoir. Cherche le coffre magique dans ce monde !',P.od+' Du brauchst eine andere Kraft. Such die magische Truhe in dieser Welt!']]);
+ await choixP(p,P.o,P.od);S.done[e.t==='porte'?'pg':'ob_'+e.id]=1;S.et+=1;SON.fx('sort');for(let i=0;i<3;i++)eclat((e.bx||e.x)-.4+i*.4,(e.by||e.y)-.7,16,p===11?'abcé':'');if(e.t==='porte')passages();sauve();hud()}
+async function coffreP(e){const n=NW,P=POUV[n];await say([['ga','Le coffre magique ! Il s\u2019ouvre seulement avec trois bonnes réponses.','Die magische Truhe! Sie öffnet sich nur mit drei richtigen Antworten.']]);
+ const z=Math.min(e.z,NZ-1),l=[];for(let i=0;l.length<3&&i<50;i++){const q=NW===4?questionZ(z):questionM(z);if(!l.some(x=>(x.q||x.avant||x.s||x.w)===(q.q||q.avant||q.s||q.w)))l.push(q)}
+ await ask(l,{titre:'La formule du coffre'});S.pv[n]=1;gagne(e,5);await trouve({...P,titre:'Nouveau pouvoir : '+P.n,t:P.t+' Utilise ce pouvoir quand quelque chose bloque ton chemin.',de:P.de+' Benutze diese Kraft, wenn dir etwas den Weg versperrt.'})}
+// La première baguette
+async function donneBaguette(){if(S.bag)return;S.bag=1;const l=nivB();await trouve({k:'#fff6df',d:baguetteD(l),titre:'Ta baguette magique',t:'Appuie sur le bouton en bas à droite pour lancer un éclat de magie. Tu as '+String(vmax()).replace('.',',')+' cœurs. Chaque boss battu te donne un demi-cœur, et ta baguette devient plus forte.',de:'Drück auf den Knopf unten rechts, um Magie zu schießen. Du hast '+String(vmax()).replace('.',',')+' Herzen. Jeder besiegte Boss gibt dir ein halbes Herz, und dein Zauberstab wird stärker.'});sauve()}
+
+// ---------- La baguette en action ----------
+let eclairs=[];
+function baguette(vers){if(!J.on||busy||pause||hr.sw>0)return;hr.sw=.45;chem=null;cible=null;let b=vers||cibleB(boss),m=3.5;if(!b&&boss&&boss.mode==='fat'&&MEC[boss.mec].frappe&&MEC[boss.mec].frappe(boss)){hr.sa=Math.atan2(boss.y-hr.y,boss.x-hr.x);return}const cb=!!b;if(!b)for(const q of boss?[boss]:gribs){const d=Math.hypot(q.x-hr.x,q.y-(q===boss?.6:0)-hr.y);if(d<m){m=d;b=q}}
+ let a=[Math.PI/2,Math.PI,0,-Math.PI/2][hr.d];if(b){a=Math.atan2(b.y-(b===boss?1:cb?hautC(boss):.3)-hr.y+.6,b.x-hr.x);hr.d=Math.abs(Math.cos(a))>.7?(Math.cos(a)<0?1:2):Math.sin(a)<0?3:0}
+ hr.sa=a;SON.fx('tir');eclairs.push({x:hr.x+Math.cos(a)*.4,y:hr.y-.6+Math.sin(a)*.3,vx:Math.cos(a)*11,vy:Math.sin(a)*11,v:cb?.6:.32,b:cb?b:0})}
+function majEclairs(dt){if(hr.sw>0)hr.sw-=dt;for(const s of eclairs){s.x+=s.vx*dt;s.y+=s.vy*dt;s.v-=dt;if(s.b){const q=s.b,x=q.x-s.x,y=q.y-hautC(boss||{})-s.y,l=Math.hypot(x,y);if(!boss||boss.mode!=='fat'||q.fait){s.v=0;continue}if(l<.45){s.v=0;MEC[boss.mec].coup(q,boss);break}s.vx=x/l*11;s.vy=y/l*11}else if(boss){if(boss.mode==='fat'&&MEC[boss.mec].cache)continue;if(Math.hypot(s.x-boss.x,(s.y-boss.y+1)*.8)<1.05){s.v=0;toucheBoss(s)}}else for(const g of gribs)if(Math.hypot(s.x-g.x,s.y-g.y+.3)<.65){s.v=0;g.dort=6;SON.fx('coup');eclat(g.x,g.y-.4,10)}}eclairs=eclairs.filter(s=>s.v>0)}
+function dessineEclairs(){const k=BAG[nivB()][1],c=cx;if(hr.sw>.15){const a=hr.sa+(.3-hr.sw)*3,x=(hr.x-cam.x)*T,y=(hr.y-.62-cam.y)*T;c.save();c.translate(x,y);c.rotate(a);c.scale(T/100,T/100);rr(c,18,-5,48,10,4,k,INK,4);c.translate(74,0);etoile(c,17,'#ffd84a');c.restore()}
+ for(const s of eclairs){const x=(s.x-cam.x)*T,y=(s.y-cam.y)*T,g=c.createRadialGradient(x,y,0,x,y,T*.5);g.addColorStop(0,'#fff');g.addColorStop(.3,ETIN[S.eti][2][0]);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(x-T*.5,y-T*.5,T,T);c.save();c.translate(x,y);c.rotate(S.eti?0:temps*12);c.scale(T/100,T/100);if(S.eti){const E=ETIN[S.eti];c.font='bold 46px Andika,sans-serif';c.textAlign='center';c.lineWidth=8;c.strokeStyle='#fff';c.strokeText(E[1],0,15);c.fillStyle=E[2][Math.floor(temps*9)%E[2].length];c.fillText(E[1],0,15)}else etoile(c,16,'#fff');c.restore();if(Math.random()<.5&&!pause)parts.push({x:s.x,y:s.y,vx:(Math.random()-.5),vy:(Math.random()-.5),g:1,v:.5,v0:.5,r:.06,c:rnd(ETIN[S.eti][2]),l:S.eti?ETIN[S.eti][1]:0,a:0})}}
+const chiffre=(x,y,t,k)=>parts.push({x,y,vx:0,vy:-1.3,g:0,v:1,v0:1,l:t,c:k,a:0,fixe:1});
+function toucheBoss(s){const b=boss;if(b.mode!=='gel'){b.ting=.35;SON.fx('clic');eclat(s.x,s.y,5);return}if(b.arm){armure(b);return}
+ const d=force();b.hp-=d;b.sec=.18;SON.fx('coup');eclat(s.x,s.y,10);chiffre(b.x-.3+Math.random()*.6,b.y-2.4,'−'+d,'#e2335a');const lim=b.g?b.max-(b.ph+1)*PVPH():0;
+ if(b.hp<=lim){b.hp=lim;void finPhase(b)}}
+async function armure(b){busy=true;hr.m=0;joy=null;const P=POUV[b.arm];await choixP(b.arm,'Le boss se protège. '+P.o,'Der Boss schützt sich. '+P.od);b.arm=0;b.t=Math.max(0,b.t-1.5);SON.fx('sort');eclat(b.x,b.y-1.2,40);busy=false;hud()}
+async function finPhase(b){busy=true;hr.m=0;joy=null;chem=null;eclairs=[];eclat(b.x,b.y-1.2,40,'éàçabc');
+ if(b.hp<=0){boss=null;const av=nivB();S.done[b.g?'bossG':'mb']=1;S.bp=0;S.et+=b.g?50:10;sauve();for(let i=0;i<6;i++)eclat(b.x-1+Math.random()*2,b.y-2+Math.random()*2,20,'merci');SON.fx('monde');
+  if(b.g){S.ouv=Math.max(S.ouv,Math.min(11,NW+1));await say([NW===11?['bo',...TXT.boss9b]:TXT.boss9[0]]);await restaure(NZ);await say(NW===11?TXT.fin11:NW===10?TXT.fin10:TXT.boss9.slice(1));
+   await trouve({k:'#ffd6df',i:'❤️',titre:'Un demi-cœur en plus !',t:'Tu as battu '+M.boss[1]+'. Maintenant, tu as '+String(vmax()).replace('.',',')+' cœurs.',de:'Du hast '+M.boss[1]+' besiegt. Jetzt hast du '+String(vmax()).replace('.',',')+' Herzen.'});S.vie=vmax();
+   if(nivB()>av)await trouve({k:'#fff6df',d:baguetteD(nivB()),titre:'Ta baguette est plus forte !',t:'Voici '+BAG[nivB()][0].replace(/^La/,'la')+'. Chaque coup fait '+force()+' dégâts.',de:'Dein Zauberstab ist stärker! Jeder Treffer macht '+force()+' Schaden.'});
+   sauve();fin()}else await say(TXT.grib9)}
+ else{b.ph++;S.bp=b.ph;S.vie=Math.min(vmax(),S.vie+2);b.mode='att';b.t=0;b.k=1.6;const l=POUV.map((_,i)=>i).filter(i=>i&&aPouv(i));b.arm=b.ph===1&&aPouv(NW)?NW:rnd(l);await say([['bo',...TXT['boss'+b.ph]]])}
+ busy=false;hr.inv=1.2;hud()}
+
+// ---------- Le monde 11 : décors et attaques ----------
+LOOK[11]=[{s:'puzzle',p:['#ffe3c2','#d6ecff'],t:['#ffd98a','#d98a2c'],m:['losange','#5b3f9a','#ff9fbd','#ffd84a'],h:['tableauN','chapiteau','litG','maisonPain','chateauC'],l:['crayonG','glaceG','lanterne','lettreG','frigo'],b:['cubes','banc','lettreG','🎁'],i:['lettreG','cupcakeG','crayonG'],d:['lettreG','cubes','🎒','🎁','🧸','🚲','sucre'],f:['🎊','✏️','🧩','fleurs','🍬'],c:'portail',a:'confetti',u:['affiche','guirL','horlogeM']},
+ {s:'herbe',p:['#a6dc7c','#f4d98c'],t:'p',m:['gateau'],h:['tenteD','barJus','chateauF','tribune'],l:['sapinN','glaceG','boiteL','noteG','cupcakeG','arbre'],b:['buisson','neigeP','plot','sucre','citrouille'],i:['kiosque','gramo','sapinN','barbecue'],d:['citrouille','🌻','⛄','noteG','🍂','🧦','sucre','🏀'],f:['neigeP','🍂','fleurs','🎵','❄️'],c:'pieceM',eau:1,a:'neige'},
+ {s:'bois',nuit:1,p:['#6d5a9c','#5d4b8a'],t:['#9c3a68','#e8bd52'],m:['losange','#3a2a6a','#5a46a0','#ffd84a'],h:['livreG','pileL','escalierG','pileL','tourH','pileL'],l:['pileL','lanterne','crayonG','armure','pileL'],b:['pileL','🌍','lanterne','malle'],i:['pileL','telescope','trone','pileL'],d:['pileL','lanterne','🦉','📖','🦋','🕯️','souche'],f:['✨','📜','⭐','🪶'],c:'livreG',a:'etoile',u:['horlogeM','fenMur','tableauP']}];
+ANTRE[11]={s:'tapis',n:11,k:['pileL','crayonG'],p:['#3d2f74','#342866'],m:['losange','#2a1c58','#6a4fc0','#ff7aa8'],d:['pileL','livreG','crayonG','lettreG','portail','lettreG','pileL'],c:'#ffe9a0',e:'🌈',a:'etoile'};
+STYLES[11]='tout11';
+Object.assign(AIRS,{18:{b:118,m:[74,_,78,79,81,_,76,_, 72,_,76,79,84,_,79,_, 69,_,72,76,77,_,81,_, 79,78,79,83,86,_,_,_],a:[C(50,57,62),C(48,55,60),C(53,57,60),C(43,50,59)],p:1},
+ 19:{b:172,m:[69,69,81,69,77,_,76,_, 69,69,80,69,76,_,72,_, 74,74,86,74,82,_,81,_, 80,77,76,74,71,68,69,_],a:[C(45,52,57),C(44,52,56),C(41,48,57),C(40,47,56)],ty:'sawtooth',v:.045,p:1}});
+
+// ---------- Une épreuve différente pour chaque boss ----------
+// MEC : pret (début), maj (chaque image), coup (un éclat touche une cible), dess (dessin), viser (la baguette vise ses cibles)
+// fr : l'épreuve est déjà un exercice de français. Une fois sur deux, elle suffit pour bloquer le boss.
+const MECS={1:['cercle'],2:['ballons'],3:['sosies'],4:['feu'],5:['recette'],6:['charge'],7:['boule'],8:['lettres'],9:['horloge'],10:['phrase','boule','sosies','charge','ballons'],11:['recette','horloge','sosies','lettres','feu','phrase']};
+let mecDe=b=>b.g?MECS[NW][b.ph%MECS[NW].length]:'cercle';
+let defi=null;
+const blesse=n=>{if(hr.inv>0)return;if(S.bou>0){S.bou--;hr.inv=1.2;SON.fx('clic');chiffre(hr.x,hr.y-1.9,'Bouclier !','#3f86d8');hud();return}S.vie=Math.max(0,S.vie-n);hr.inv=1.4;SON.fx('mal');hud();if(S.vie<=0)void ko()};
+const puni=(x,y)=>{SON.fx('faux');eclat(x,y,8);hr.inv=Math.min(hr.inv,0);blesse(.5)};
+function reussi(b){b.cer=[];b.cib=[];defi=null;b.cyc=(b.cyc||0)+1;if(MEC[b.mec].fr&&b.cyc%2){S.et+=1;void bloque(b)}else void attaque()}
+async function bloque(b){busy=true;hr.m=0;joy=null;chem=null;SON.fx('sort');b.ray=.7;await att(500);b.mode='gel';b.t=0;b.tirs=[];eclat(b.x,b.y-1.2,24);if(!S.as2){S.as2=1;await say([['ga','Il est bloqué ! Cours vers lui et appuie vite sur le bouton de ta baguette !','Er ist gelähmt! Lauf zu ihm und drück schnell auf den Knopf deines Zauberstabs!']])}busy=false;hud()}
+async function debutDefi(b){b.mode='fat';b.t=0;b.tirs=[];b.cer=[];b.cib=[];b.dash=0;b.mec=mecDe(b);const m=MEC[b.mec];m.pret(b);SON.fx('pop');const k='ast_'+b.mec;if(m.aide&&!(S.ast||(S.ast={}))[b.mec]){busy=true;hr.m=0;joy=null;S.ast[b.mec]=1;await say([['ga',...m.aide]]);busy=false}hud()}
+function finDefi(b){b.mode='att';b.t=0;b.k=1;b.cer=[];b.cib=[];defi=null;hud()}
+// Une place libre pas trop loin du héros
+function placeB(b,d,l,o){o=o||{};let x,y,q=0;const DX=Math.min(o.dx||5.2,Math.max(2.9,vue.w*.44)),DY=Math.min(o.dy||4,vue.h*.36);do{x=Math.max(b.x0+1,Math.min(b.x1-1,hr.x+(Math.random()*2-1)*DX));y=Math.max(b.y0+1.9,Math.min(b.y1-.5,hr.y+(Math.random()*2-1)*DY));q++}while(q<140&&(SOL[Math.floor(y)*W+Math.floor(x)]||Math.hypot(x-hr.x,y-hr.y)<(o.h||1.7)||Math.hypot(x-b.x,y-b.y)<(q<80?2.2:0)||l.some(c=>Math.hypot((c.x-x)*(o.ex||1),c.y-y)<d*(q<100?1:.6))));return{x,y}}
+
+// ----- Petits choix de français -----
+const motsB=()=>{const k=connusM().filter(i=>MOTS[i][5]);return k.length>7?k:motsM().filter(i=>MOTS[i][5])};
+const genreB=()=>motsB().filter(i=>['le','la'].includes(MOTS[i][0])&&!/ /.test(MOTS[i][1]));
+const PROB=['je','tu','il','nous','vous','elles'];
+const elid=(p,f)=>p==='je'&&/^[aeiouéèêh]/.test(f)?'j\u2019'+f:p+' '+f;
+// une consigne, une bonne étiquette et des mauvaises
+function tri(n){const q=Math.random();
+ if(q<.34){const g=rnd(['le','la']),l=genreB(),ok=rnd(l.filter(i=>MOTS[i][0]===g)),no=mel(l.filter(i=>MOTS[i][0]!==g)).slice(0,n-1);if(ok&&no.length===n-1)return{c:'Trouve le mot avec « '+g+' ».',de:'Finde das Wort mit „'+g+'“.',ok:MOTS[ok][1],no:no.map(i=>MOTS[i][1]),w:ok}}
+ if(q<.67){const l=mel(motsB());if(l.length>=n)return{c:'Comment dit-on « '+MOTS[l[0]][2]+' » ?',de:'Wie heißt das auf Französisch?',ok:mot(l[0]),no:l.slice(1,n).map(mot),w:l[0]}}
+ const v=rnd(M.verbes),f=VERBES[v].f,p=Math.random()*6|0,no=mel([...new Set(f)].filter(x=>x!==f[p])).slice(0,n-1);return{c:'Trouve le verbe « '+(VERBES[v].n||v)+' » avec « '+PROB[p]+' ».',de:'Finde die richtige Verbform.',ok:f[p],no}}
+// une seule étiquette est juste
+function juste1(n){if(Math.random()<.5){const l=mel(genreB());if(l.length>=n){const no=l.slice(1,n).map(i=>(MOTS[i][0]==='le'?'la ':'le ')+MOTS[i][1]);return{c:'Un seul parle sans faute. C\u2019est le vrai !',de:'Nur einer spricht ohne Fehler. Das ist der echte!',ok:mot(l[0]),no,w:l[0]}}}
+ const no=[],vs=mel(M.verbes.slice());for(let i=0;no.length<n-1&&i<40;i++){const f=VERBES[vs[i%vs.length]].f,p=Math.random()*6|0,a=rnd(f);if(a===f[p]||p===2&&a===f[0]||no.some(x=>x===elid(PROB[p],a)))continue;no.push(elid(PROB[p],a))}const v=rnd(M.verbes),p=Math.random()*6|0;return{c:'Un seul parle sans faute. C\u2019est le vrai !',de:'Nur einer spricht ohne Fehler. Das ist der echte!',ok:elid(PROB[p],VERBES[v].f[p]),no}}
+const etiqB=(x,y,t,k,s)=>{const c=cx,X=(x-cam.x)*T,Y=(y-cam.y)*T,h=T*.46*(s||1);c.font='bold '+Math.round(h*.68)+'px Andika,sans-serif';const w=Math.max(h*1.1,c.measureText(t).width+h*.7);c.beginPath();c.roundRect(X-w/2,Y-h/2,w,h,h*.35);c.fillStyle=k||'#fffaf0';c.fill();c.lineWidth=T*.04;c.strokeStyle=INK;c.stroke();c.fillStyle=INK;c.textAlign='center';c.fillText(t,X,Y+h*.24)};
+const pas=(o)=>{const l=[['#4db56a','✓'],['#ffffff','']];return l[o?0:1]};
+// suite de cibles à toucher dans l'ordre
+function suite(b,s){if(s.i===b.ou){s.fait=1;b.ou++;SON.fx('juste');eclat(s.x,s.y-.3,12);if(!b.cib.some(q=>q.i>=0&&!q.fait))reussi(b);else hud();return}if(s.txt!=null&&b.cib.some(q=>q.i===b.ou&&q.txt===s.txt)){const q=b.cib.find(q=>q.i===b.ou&&q.txt===s.txt),i=s.i;s.i=q.i;q.i=i;suite(b,s);return}puni(s.x,s.y-.3)}
+function derive(b,dt,v){for(const s of b.cib){if(s.fait)continue;s.a+=dt*(.6+v*.3);const x=s.x+Math.cos(s.a+s.s)*v*dt,y=s.y+Math.sin(s.a*1.3+s.s)*v*dt*.8;if(x>b.x0+.6&&x<b.x1-.6)s.x=x;if(y>b.y0+1.6&&y<b.y1-.2)s.y=y}}
+
+const MEC={
+ cercle:{tps:0,but:'Vite ! Marche sur un cercle magique !',pret(b){for(let i=0;i<(b.g?NIV().cer:3);i++)b.cer.push({...placeB(b,2,b.cer,{dx:6,dy:5}),vx:(Math.random()-.5)*(b.ph?1.3:0),vy:(Math.random()-.5)*(b.ph?.9:0)})},
+  maj(b,dt){for(const c of b.cer){c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.x<b.x0+1||c.x>b.x1-1)c.vx*=-1;if(c.y<b.y0+2||c.y>b.y1-.5)c.vy*=-1;if(Math.hypot(c.x-hr.x,c.y-hr.y)<.65){reussi(b);return}}},dess(){}},
+ // Monde 2 : crever le bon ballon
+ ballons:{fr:1,viser:1,tps:20,but:'Crève le bon ballon avec ta baguette !',aide:['Baron Ballon lâche ses ballons. Lis la question en haut, puis lance ta magie sur le bon ballon !','Die Ballons kommen! Lies die Frage oben und schieß deine Magie auf den richtigen Ballon!'],
+  pret(b){const q=tri(4);defi={t:'Les ballons',c:q.c,de:q.de};b.rep=q.ok;mel([q.ok,...q.no]).forEach((t,i)=>b.cib.push({...placeB(b,2.3,b.cib,{ex:.75}),t,ok:t===q.ok,a:i,s:i*2,k:LIV[(i*3+1)%8]}))},
+  maj(b,dt){derive(b,dt,.7)},coup(s,b){if(s.ok)reussi(b);else{s.fait=1;puni(s.x,s.y-.8)}},
+  dess(b){for(const s of b.cib){if(s.fait)continue;const o=Math.sin(temps*2+s.s)*.08;pose(ART.get('bal'+s.k,0,1.5,2.1,1.95,c=>{line(c,[0,-62,8,-30,-4,0],INK,3);ell(c,0,-118,50,58,s.k,INK,5);ell(c,-18,-140,11,17,'rgba(255,255,255,.55)',0);poly(c,[-9,-54,9,-54,0,-66],s.k,INK,4)}),s.x,s.y+o);etiqB(s.x,s.y-1.15+o,s.t)}}},
+ // Monde 3 : les sosies
+ sosies:{fr:1,viser:1,tps:20,cache:1,but:'Attaque le vrai boss !',aide:['Oh ! Il y en a plusieurs ! Un seul parle sans faute de français : c\u2019est le vrai. Attaque-le !','Oh! Es gibt mehrere! Nur einer spricht fehlerfrei Französisch: Das ist der echte. Greif ihn an!'],
+  pret(b){const q=juste1(3);defi={t:'Les sosies',c:q.c,de:q.de};b.rep=q.ok;mel([q.ok,...q.no]).forEach((t,i)=>{const p=placeB(b,3.2,b.cib,{h:2.3,dx:6});b.cib.push({...p,t,ok:t===q.ok,a:i,s:i*2})})},
+  maj(b,dt){derive(b,dt,.45)},coup(s,b){if(s.ok){b.x=s.x;b.y=s.y;reussi(b)}else{s.fait=1;eclat(s.x,s.y-1,24);puni(s.x,s.y-.8)}},
+  dess(b){const q=BOSS.taille[M.boss[0]]||[3.4,3.6,3.2,1],fr=Math.floor(temps*3)%2;for(const s of b.cib){if(s.fait)continue;pose(ART.get('bo'+M.boss[0]+fr,0,q[0],q[1],q[2],c=>BOSS[M.boss[0]](c,{fr})),s.x,s.y,.72*q[3],.72*q[3]);etiqB(s.x,s.y-2.45,s.t)}}},
+ // Monde 4 : vert, on marche ; rouge, on s'arrête
+ feu:{tps:24,but:'Vert : marche ! Rouge : stop ! Va sur un cercle.',aide:['Regarde bien le feu ! Au vert, tu marches. Au rouge, tu ne bouges plus. Va jusqu\u2019à un cercle magique !','Schau auf die Ampel! Bei Grün gehst du. Bei Rot bewegst du dich nicht. Geh bis zu einem magischen Kreis!'],
+  pret(b){for(let i=0;i<2;i++)b.cer.push(placeB(b,3,b.cer,{h:4,dx:8,dy:6}));b.feu=0;b.ft=2.4},
+  maj(b,dt){b.ft-=dt;if(b.ft<=0){b.feu=(b.feu+1)%3;b.ft=[1.7+Math.random(),.75,1.5+Math.random()*.7][b.feu];SON.fx(b.feu===0?'juste':b.feu===1?'pop':'faux')}if(b.feu===2&&b.ft<1.35&&hr.m&&hr.inv<=0){chiffre(hr.x,hr.y-1.9,'Stop !','#e2335a');joy=null;chem=null;blesse(.5)}for(const c of b.cer)if(Math.hypot(c.x-hr.x,c.y-hr.y)<.65){reussi(b);return}},
+  dess(b){const x=hr.x,y=hr.y-1.75,c=cx;c.save();c.translate((x-cam.x)*T,(y-cam.y)*T);c.scale(T/100,T/100);rr(c,-78,-64,156,58,18,'#2f3345',INK,5);[['#4fe07a',0],['#ffc93c',1],['#ff4438',2]].forEach(([k,i])=>{const on=b.feu===i;if(on){c.globalAlpha=.45;ell(c,-48+i*48,-35,29,29,k,0);c.globalAlpha=1}ell(c,-48+i*48,-35,20,20,on?k:'#5b6076',INK,4)});c.restore();c.strokeStyle=['#4fe07a','#ffc93c','#ff4438'][b.feu];c.lineWidth=T*.14;c.strokeRect(0,0,cv.width,cv.height)}},
+ // Monde 5 : la recette, dans l'ordre
+ recette:{fr:1,tps:24,but:'Ramasse tout dans le bon ordre !',aide:['Lis bien la recette ! Marche sur les choses dans le bon ordre : d\u2019abord, puis, et enfin.','Lies das Rezept genau! Lauf in der richtigen Reihenfolge über die Dinge: zuerst, dann und zum Schluss.'],
+  pret(b){const l=[];for(const i of mel(motsB()))if(!l.some(j=>MOTS[j][5]===MOTS[i][5])&&l.length<5)l.push(i);const ml=i=>mot(i);defi={t:'La recette',c:'D\u2019abord '+ml(l[0])+', puis '+ml(l[1])+', et enfin '+ml(l[2])+' !',de:'Zuerst, dann, zum Schluss: Lauf über die Dinge.'};b.ou=0;l.forEach((w,i)=>b.cib.push({...placeB(b,1.9,b.cib,{h:2}),i:i<3?i:-1,e:MOTS[w][5],a:0,s:i}))},
+  maj(b){for(const s of b.cib){if(s.fait)continue;const d=Math.hypot(s.x-hr.x,s.y-hr.y);if(d>1)s.vu=0;if(d<.6&&!s.vu){s.vu=1;suite(b,s);return}}},
+  dess(b){for(const s of b.cib){if(s.fait)continue;const o=Math.abs(Math.sin(temps*2.6+s.s))*.1;pose(ART.get('ing'+s.e,0,1.4,1.5,1.3,c=>{ombre(c,38,12);c.beginPath();c.arc(0,-46,46,0,TAU);fs(c,'rgba(255,250,235,.95)','#e8a51c',5);emo(c,s.e,58,-26)}),s.x,s.y-o+.1)}}},
+ // Monde 6 : attirer le boss contre un rocher
+ charge:{tps:26,libre:1,but:'Cache-toi derrière un cristal !',aide:['Il va foncer sur toi ! Mets un cristal entre lui et toi. Il va se cogner, boum !','Er rennt gleich auf dich zu! Stell dich hinter einen Kristall. Dann stößt er sich, bumm!'],
+  pret(b){for(let i=0;i<4;i++)b.cib.push({...placeB(b,2.6,b.cib,{h:1.6,dx:5,dy:3.6}),a:0,s:i,mur:1});b.cg=1.8;b.fv=null},
+  maj(b,dt){if(!b.fv){b.cg-=dt;if(b.cg>.45)b.ang=Math.atan2(hr.y-b.y,hr.x-b.x);if(b.cg<=0){b.fv={x:Math.cos(b.ang)*10,y:Math.sin(b.ang)*10,t:0};SON.fx('tir')}return}
+   b.fv.t+=dt;b.x+=b.fv.x*dt;b.y+=b.fv.y*dt;for(const s of b.cib)if(!s.fait&&Math.hypot(s.x-b.x,(s.y-b.y)*1.1)<.95){s.fait=1;eclat(s.x,s.y-.6,30);SON.fx('coup');b.fv=null;chiffre(b.x,b.y-2.4,'BOUM !','#e8932a');reussi(b);return}
+   if(Math.hypot(b.x-hr.x,b.y-.2-hr.y)<.95)blesse(.5);if(!boss)return;if(b.x<b.x0+.5||b.x>b.x1-.5||b.y<b.y0+1||b.y>b.y1||b.fv.t>1.6){b.x=Math.max(b.x0+.6,Math.min(b.x1-.6,b.x));b.y=Math.max(b.y0+1.1,Math.min(b.y1-.1,b.y));b.fv=null;b.cg=1.9;if(b.cib.filter(s=>!s.fait).length<2)b.cib.push({...placeB(b,2.4,b.cib,{}),a:0,s:1,mur:1})}},
+  dess(b){if(!b.fv){const c=cx,l=9*T;c.save();c.translate((b.x-cam.x)*T,(b.y-.3-cam.y)*T);c.rotate(b.ang||0);c.globalAlpha=.25+.25*Math.abs(Math.sin(temps*9));c.fillStyle=b.cg<.45?'#ff2d2d':'#ffb13c';c.fillRect(T*.8,-T*.42,l,T*.84);c.beginPath();c.moveTo(l+T*.8,-T*.8);c.lineTo(l+T*1.7,0);c.lineTo(l+T*.8,T*.8);c.fill();c.restore()}for(const s of b.cib)if(!s.fait)pose(ART.get('cri'+s.s,0,1.7,2,1.85,c=>{ombre(c,52,15);const k=['#7fe0ff','#b48cff','#8ff0b0','#ffb0d4'][s.s%4];for(const[x,h,w]of[[-30,70,17],[30,86,18],[0,138,26]]){poly(c,[x-w,-8,x-w*.8,-h*.75,x,-h,x+w*.8,-h*.75,x+w,-8],k,INK,5);poly(c,[x-w*.5,-14,x-w*.4,-h*.7,x-2,-h*.88,x-2,-14],'rgba(255,255,255,.5)',0)}}),s.x,s.y)}},
+ // Monde 7 : renvoyer la boule
+ boule:{tps:30,but:'Renvoie la boule avec ta baguette !',aide:['Il lance une grosse boule ! Quand elle arrive près de toi, appuie sur ta baguette pour la renvoyer. Trois fois !','Er wirft eine große Kugel! Wenn sie nah ist, drück auf deinen Zauberstab und schlag sie zurück. Drei Mal!'],
+  pret(b){b.nr=0;b.bo=null;b.at=1},
+  maj(b,dt){if(!b.bo){b.at-=dt;if(b.at<=0){b.bo={x:b.x,y:b.y-1,v:3.1+Math.min(2,NW*.14)+b.nr*.7,d:1};SON.fx('tir')}return}const o=b.bo,tx=o.d>0?hr.x:b.x,ty=o.d>0?hr.y-.6:b.y-1.1,l=Math.hypot(tx-o.x,ty-o.y),v=o.d>0?o.v:10;if(l<.55){if(o.d>0){b.bo=null;b.at=1.2;eclat(o.x,o.y,14);blesse(.5)}else{b.nr++;eclat(o.x,o.y,18);SON.fx('coup');chiffre(b.x,b.y-2.5,b.nr+' / 3','#3f86d8');if(b.nr>=3){b.bo=null;reussi(b)}else{o.d=1;o.v=3.1+Math.min(2,NW*.14)+b.nr*.7;SON.fx('tir')}}return}o.x+=(tx-o.x)/l*v*dt;o.y+=(ty-o.y)/l*v*dt},
+  frappe(b){const o=b.bo;if(o&&o.d>0&&Math.hypot(o.x-hr.x,o.y-hr.y+.6)<2.1){o.d=-1;SON.fx('juste');eclat(o.x,o.y,14);return true}},
+  dess(b){const o=b.bo;if(!o)return;const pr=o.d>0&&Math.hypot(o.x-hr.x,o.y-hr.y+.6)<2.1,c=cx,x=(o.x-cam.x)*T,y=(o.y-cam.y)*T,r=T*(.5+Math.sin(temps*14)*.05),g=c.createRadialGradient(x,y,0,x,y,r*1.8);g.addColorStop(0,'#fff');g.addColorStop(.35,o.d>0?'#ff6ad0':'#7fe0ff');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r*1.8,0,TAU);c.fill();c.save();c.translate(x,y);c.rotate(temps*6);c.scale(T/100,T/100);etoile(c,40,o.d>0?'#ffe45c':'#fff');c.restore();if(pr){c.strokeStyle='#ffd84a';c.lineWidth=T*.09;c.beginPath();c.arc(x,y,r*1.9,0,TAU);c.stroke()}}},
+ // Monde 8 : les lettres dans l'ordre
+ lettres:{fr:1,viser:1,tps:30,but:'Touche les lettres dans l\u2019ordre !',aide:['Des microbes avec des lettres ! Lance ta magie sur les lettres dans le bon ordre pour écrire le mot.','Mikroben mit Buchstaben! Triff die Buchstaben in der richtigen Reihenfolge und schreib so das Wort.'],
+  pret(b){const l=motsB().filter(i=>/^[a-zàâçéèêëîïôûù]{3,6}$/.test(MOTS[i][1])),w=rnd(l.length?l:['velo']),m=[...MOTS[w][1]];b.mot=m;b.ou=0;const pl=mel([...'aeioubrst'].filter(x=>!m.includes(x))).slice(0,1);defi={t:'Le mot en lettres',c:MOTS[w][5]+' '+MOTS[w][2],de:'Schreib das Wort auf Französisch.',m};[...m,...pl].forEach((t,i)=>b.cib.push({...placeB(b,1.5,b.cib,{h:1.9}),i:i<m.length?i:-1,txt:t,t,a:i,s:i*1.7,k:LIV[i%8]}))},
+  maj(b,dt){derive(b,dt,.55)},coup(s,b){suite(b,s)},
+  dess(b){for(const s of b.cib){if(s.fait)continue;const o=Math.sin(temps*3+s.s)*.05;pose(ART.get('mic'+s.k+s.t,0,1.3,1.4,1.2,c=>{ombre(c,32,10);for(let i=0;i<9;i++){const a=i*TAU/9;line(c,[Math.cos(a)*34,-54+Math.sin(a)*34,Math.cos(a)*50,-54+Math.sin(a)*50],INK,6);ell(c,Math.cos(a)*50,-54+Math.sin(a)*50,7,7,s.k,INK,3)}ell(c,0,-54,40,40,s.k,INK,5);ell(c,0,-54,28,28,'#fffaf0',0);c.font='bold 46px Andika';c.textAlign='center';c.fillStyle=INK;c.fillText(s.t,0,-39)}),s.x,s.y+o)}}},
+ // Monde 9 : la grande horloge
+ horloge:{fr:1,tps:28,but:'Va sur les bons nombres de l\u2019horloge !',aide:['L\u2019arène est une grande horloge ! Va d\u2019abord sur le nombre de l\u2019heure, puis sur le nombre de la grande aiguille. Reste dessus un instant.','Die Arena ist eine große Uhr! Geh zuerst zur Zahl der Stunde und dann zur Zahl des großen Zeigers. Bleib kurz darauf stehen.'],
+  pret(b){const N=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze'],h=1+Math.random()*11|0,q=rnd([['',12],[' et quart',3],[' et demie',6]]),x=Math.max(b.x0+5.4,Math.min(b.x1-5.4,hr.x)),y=b.A.cy+(b.g?1.1:0),rx=Math.min(4.7,vue.w/2-.75);b.rx=rx;defi={t:'L\u2019horloge',c:'Il est '+N[h]+' heure'+(h>1?'s':'')+q[0]+'.'+(q[1]===12?' La grande aiguille est sur le douze.':''),de:'Geh zuerst zur Stunde, dann zur Minute (großer Zeiger).'};b.suiteH=[h,q[1]];b.ou=0;b.hc=[x,y];for(let i=1;i<=12;i++){const a=i/12*TAU-Math.PI/2;b.cib.push({x:x+Math.cos(a)*rx,y:y+Math.sin(a)*3.3,n:i,p:0,a:0,s:0})}},
+  maj(b,dt){for(const s of b.cib){if(Math.hypot(s.x-hr.x,s.y-hr.y)<.72){if(s.vu)continue;s.p+=dt/.75;if(s.p>=1){s.vu=1;s.p=0;if(b.suiteH[b.ou]===s.n){b.ou++;s.fait=1;SON.fx('juste');eclat(s.x,s.y-.3,12);if(b.suiteH[1]===s.n&&b.ou===1)s.vu=s.fait=0;if(b.ou>1){reussi(b);return}hud()}else{puni(s.x,s.y-.3);return}}}else{s.p=0;if(!s.fait)s.vu=0}}},
+  dess(b){const c=cx,[x,y]=b.hc,X=(x-cam.x)*T,Y=(y-cam.y)*T;c.save();c.translate(X,Y);c.scale((b.rx+.9)/5.6,.75);c.beginPath();c.arc(0,0,T*5.6,0,TAU);c.fillStyle='rgba(255,246,214,.2)';c.fill();c.lineWidth=T*.1;c.strokeStyle='rgba(255,216,74,.85)';c.stroke();c.lineCap='round';for(const[i,l,w]of[[b.ou>0?b.suiteH[0]:temps*.9,2.3,.2],[b.ou>1?b.suiteH[1]:temps*5,3.3,.12]]){const a=i/12*TAU-Math.PI/2;c.lineWidth=T*w;c.strokeStyle='rgba(255,216,74,.55)';c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*T*l,Math.sin(a)*T*l);c.stroke()}c.lineCap='butt';c.restore();for(const s of b.cib){const a=(s.x-cam.x)*T,d=(s.y-cam.y)*T,r=T*.5;c.beginPath();c.arc(a,d,r,0,TAU);c.fillStyle=s.fait?'#8fe3a0':'#fffaf0';c.fill();c.lineWidth=T*.05;c.strokeStyle=INK;c.stroke();if(s.p>0){c.beginPath();c.arc(a,d,r*1.16,-Math.PI/2,-Math.PI/2+TAU*s.p);c.lineWidth=T*.12;c.strokeStyle='#ff9440';c.stroke()}c.fillStyle=INK;c.font='bold '+Math.round(T*.5)+'px Andika';c.textAlign='center';c.fillText(s.n,a,d+T*.18)}}},
+ // Mondes 10 et 11 : reconstruire une phrase
+ phrase:{fr:1,viser:1,tps:34,but:'Touche les mots dans l\u2019ordre !',aide:['Il a cassé une phrase ! Lance ta magie sur les mots dans le bon ordre.','Er hat einen Satz zerbrochen! Triff die Wörter in der richtigen Reihenfolge.'],
+  pret(b){const l=M.dur.filter(e=>e.k==='ordre'),c=l.length?l:toutM(5).filter(e=>e.k==='ordre'),k=c.filter(e=>e.s.split(' ').length<8),e=rnd(k.length?k:c),m=e.s.split(' ');defi={t:'La phrase cassée',c:e.de||'Remets les mots dans l\u2019ordre.',de:'Bring die Wörter in die richtige Reihenfolge.',m};b.ou=0;m.forEach((t,i)=>b.cib.push({...placeB(b,1.5,b.cib,{h:1.6,ex:.55,dx:5.6}),i,txt:t,t,a:i,s:i*1.7}))},
+  maj(b,dt){derive(b,dt,.3)},coup(s,b){suite(b,s)},
+  dess(b){for(const s of b.cib)if(!s.fait){const o=Math.sin(temps*3+s.s)*.05;etiqB(s.x,s.y-.35+o,s.t,['#ffe3ec','#dff0ff','#fff3c4','#e4f6dd'][s.i%4],1.25)}}}};
+// La caméra regarde les cibles de l'épreuve, sans perdre le héros
+function regard(b){if(b.mode!=='fat'||b.mec==='boule'||b.mec==='charge')return null;const l=b.mec==='horloge'?[{x:b.hc[0],y:b.hc[1]}]:[...b.cib.filter(s=>!s.fait),...b.cer];if(!l.length)return null;const X=l.map(s=>s.x),Y=l.map(s=>s.y),x=(Math.min(...X)+Math.max(...X))/2-(vue.w>11?1.1:0),y=(Math.min(...Y)+Math.max(...Y))/2-.3;return[Math.max(hr.x-vue.w*.4,Math.min(hr.x+vue.w*.4,x)),Math.max(hr.y+1.6-vue.h*.5,Math.min(hr.y+vue.h*(b.mec==='feu'?.14:.28),y))]}
+// Cible de la baguette : la plus proche, entourée d'un anneau
+function cibleB(b){const m=b&&b.mode==='fat'&&MEC[b.mec];if(!m||!m.viser)return null;let r=null,d=4.3;for(const s of b.cib){if(s.fait)continue;const k=Math.hypot(s.x-hr.x,s.y-hr.y);if(k<d){d=k;r=s}}return r}
+const hautC=b=>({ballons:1.15,sosies:1,lettres:.55,phrase:.35})[b.mec]||.6;
+function dessineDefi(b){if(b.mode!=='fat')return;const m=MEC[b.mec];if(!m)return;m.dess(b);if(pause||busy)return;const s=cibleB(b);if(s){const x=(s.x-cam.x)*T,y=(s.y-hautC(b)-cam.y)*T,r=T*(b.mec==='sosies'?1.15:b.mec==='ballons'?.85:.72)*(1+Math.sin(temps*7)*.05);cx.save();cx.translate(x,y);cx.rotate(temps*1.5);cx.setLineDash([T*.28,T*.17]);cx.lineWidth=T*.08;cx.strokeStyle='#ffd84a';cx.beginPath();cx.arc(0,0,r,0,TAU);cx.stroke();cx.restore();cx.setLineDash([])}
+ if(m.tps){const w=T*3,h=T*.13,x=(cv.width-w)/2,y=vue.w>11?T*.3:cv.height-T*1.42,p=Math.max(0,1-b.t/m.tps);cx.fillStyle=INK;cx.beginPath();cx.roundRect(x-4,y-4,w+8,h+8,h);cx.fill();cx.fillStyle=p<.25?'#ff6a50':'#ffd84a';cx.beginPath();cx.roundRect(x,y,Math.max(h,w*p),h,h/2);cx.fill()}}
+
+// ---------- La boutique magique : ce qu'on achète avec les étoiles ----------
+const GRA={arc:['#e2433f','#ff9440','#ffd84a','#5cc26a','#3f86d8','#9a5fd3'],feu:['#8a1f2f','#e2433f','#ff9440','#ffe45c'],mer:['#1f4f8f','#2f9ec0','#8ff0e0','#e9fbff'],nuit:['#1a1440','#3f2f8a','#8a4fc0','#ffb0d4']};
+CHAPEAUX.push(['Rose bonbon','#ff7aa8',80],['Flammes','feu',140],['Océan','mer',180],['Galaxie','nuit',240]);
+// tenues : haut, bas
+const TENUES=[['Apprenti','#fff3d6','#3a3a5c',0],['Forestier','#8fc46a','#5a4028',50],['Marin','#dff0ff','#24508f',80],['Ninja','#3a3f5c','#23263a',120],['Chevalier','#c4cbdc','#6c7590',170],['Royal','#c43a5a','#5b2f86',230],['Doré','#ffd24a','#a86a1c',320]];
+// étincelles de la baguette
+const ETIN=[['Étoiles','★',['#ffd84a','#fff'],0],['Cœurs','❤',['#ff5a8a','#ffb0d4'],60],['Notes','♪',['#7fe0ff','#b48cff'],100],['Feuilles','♣',['#8fe36a','#2b8a4b'],140],['Flocons','❄',['#e9fbff','#7fc8ff'],200],['Arc-en-ciel','★',GRA.arc,300]];
+// compagnons : nom, dessin, prix
+const COMP=[['Personne',null,0],
+ ['Kiwi la tortue',(c,f)=>{ombre(c,34,10);for(const x of[-20,18])ell(c,x+(f?3:-3),-7,9,8,'#8fc46a',INK,3.5);ell(c,36,-26,15,13,'#8fc46a',INK,4);ell(c,40,-29,3.5,4.5,INK,0);c.beginPath();c.arc(0,-14,32,Math.PI,0);c.closePath();fs(c,'#c98a4a',INK,4.5);for(const x of[-14,6])poly(c,[x-7,-18,x,-34,x+12,-32,x+14,-18],'#e8b478',INK,3)},150],
+ ['Moka le chat',(c,f)=>{ombre(c,30,9);line(c,[-24,-22,-40,-46+(f?5:0),-34,-58],INK,11);line(c,[-24,-22,-40,-46+(f?5:0),-34,-58],'#8a5f3e',5);for(const x of[-14,12])rr(c,x-5+(f?3:-3),-16,10,15,4,'#8a5f3e',INK,3);ell(c,0,-24,26,15,'#8a5f3e',INK,4);poly(c,[12,-52,14,-72,26,-60],'#8a5f3e',INK,4);poly(c,[30,-60,42,-72,44,-52],'#8a5f3e',INK,4);ell(c,28,-46,21,18,'#8a5f3e',INK,4);ell(c,28,-39,10,7,'#f2e0c4',0);for(const x of[20,36])ell(c,x,-49,4,5.5,'#9fe36a',INK,2.5);poly(c,[25,-43,31,-43,28,-39],'#ff8fa8',INK,2)},220],
+ ['Noisette le renard',(c,f)=>{ombre(c,34,10);c.save();c.translate(-28,-30);c.rotate(f?.25:0);ell(c,-16,-10,24,13,'#f2822c',INK,4);ell(c,-32,-14,9,8,'#fff',INK,3);c.restore();for(const x of[-16,12])rr(c,x-5+(f?3:-3),-16,10,15,4,'#4a3140',INK,3);ell(c,0,-26,27,16,'#f2822c',INK,4);poly(c,[10,-54,12,-80,28,-64],'#f2822c',INK,4);poly(c,[32,-64,46,-80,48,-54],'#f2822c',INK,4);poly(c,[6,-58,52,-58,46,-40,34,-28,22,-30],'#f2822c',INK,4);poly(c,[14,-46,50,-46,42,-36,33,-29,24,-33],'#fff6ea',0);ell(c,33,-31,4.5,4,INK,0);for(const x of[21,40])ell(c,x,-50,3.5,5,INK,0)},320],
+ ['Bou le fantôme',(c,f)=>{ombre(c,24,7);const y=f?-5:0;c.beginPath();c.moveTo(-28,-16+y);c.bezierCurveTo(-34,-92+y,34,-92+y,28,-16+y);c.lineTo(18,-26+y);c.lineTo(9,-14+y);c.lineTo(0,-26+y);c.lineTo(-9,-14+y);c.lineTo(-18,-26+y);c.closePath();fs(c,'#f4f0ff',INK,4.5);for(const x of[-6,14])ell(c,x,-52+y,5,7.5,INK,0);ell(c,4,-37+y,5,6,'#a05a8a',INK,2.5);for(const x of[-16,23])ell(c,x,-41+y,6,4,'#ffc0d8',0)},450],
+ ['Perle la licorne',(c,f)=>{ombre(c,38,11);line(c,[-28,-36,-44,-22,-40,-8],INK,13);line(c,[-28,-36,-44,-22,-40,-8],'#ff9fd0',7);for(const x of[-18,14])rr(c,x-6+(f?4:-4),-22,12,21,4,'#fff',INK,3.5);ell(c,0,-34,30,17,'#fff',INK,4);poly(c,[14,-38,20,-72,42,-70,34,-32],'#fff',INK,4);ell(c,38,-66,19,14,'#fff',INK,4);poly(c,[28,-78,40,-78,40,-106],'#ffd84a',INK,3.5);line(c,[22,-76,14,-60,18,-46],'#ff9fd0',9);line(c,[26,-80,17,-64],'#b48cff',6);ell(c,40,-68,3.5,5,INK,0);ell(c,50,-62,3,3,'#ff9fb8',0)},650],
+ ['Braise le dragon',(c,f)=>{ombre(c,36,11);line(c,[-22,-22,-42,-16,-54,-30],INK,15);line(c,[-22,-22,-42,-16,-54,-30],'#e2433f',8);poly(c,[-54,-24,-66,-38,-50,-42],'#ffd84a',INK,3);poly(c,[-8,-46,-34,f?-88:-66,-44,f?-60:-38,-22,-38],'#ff9440',INK,4);for(const x of[-12,14])ell(c,x+(f?3:-3),-8,11,8,'#e2433f',INK,3.5);ell(c,0,-32,26,24,'#e2433f',INK,4.5);ell(c,7,-26,14,16,'#ffe0a0',0);poly(c,[8,-76,4,-98,20,-82],'#ffd84a',INK,3);poly(c,[28,-82,40,-98,40,-76],'#ffd84a',INK,3);ell(c,24,-64,25,21,'#e2433f',INK,4.5);ell(c,36,-56,14,10,'#ff7a5a',INK,3.5);for(const x of[32,41])ell(c,x,-58,1.8,2.4,INK,0);ell(c,20,-69,6,8,'#fff',INK,3);ell(c,22,-68,3,5,INK,0)},900]];
+const co={x:0,y:0,d:1};
+const potionD=c=>{rr(c,-9,-36,18,20,3,'#dff3ff',INK,3);rr(c,-11,-42,22,9,3,'#c98a4a',INK,3);ell(c,0,4,25,25,'#dff3ff',INK,3.5);c.beginPath();c.arc(0,4,21,.05,Math.PI-.05);c.closePath();fs(c,'#ff5a7a',0);ell(c,-8,10,4,4,'#ffb0c0',0);ell(c,7,14,3,3,'#ffb0c0',0)};
+const bouclierD=c=>{c.beginPath();c.moveTo(0,-32);c.lineTo(27,-22);c.quadraticCurveTo(28,16,0,32);c.quadraticCurveTo(-28,16,-27,-22);c.closePath();fs(c,'#7fc8ff',INK,4);c.save();etoile(c,13,'#ffe45c');c.restore()};
+const OBJ={pot:{n:'Potion de vie',t:'Elle rend deux cœurs.',p:30,d:potionD,k:'#ffe0e8'},bou:{n:'Bouclier de bulles',t:'Il arrête les trois prochains coups.',p:45,d:bouclierD,k:'#e0f2ff'}};
+function boit(){if(!J.on||pause||busy||!(S.pot>0)||S.vie>=vmax())return;S.pot--;S.vie=Math.min(vmax(),S.vie+2);SON.fx('coffre');eclat(hr.x,hr.y-1,16,'❤');chiffre(hr.x,hr.y-1.9,'+2 ❤','#e2335a');sauve();hud()}
+// Un rayon de la boutique
+function boutique(c){c.append(el('p','','Tu as <b>'+S.et+' étoiles</b>. Chaque bonne réponse en rapporte.'));
+ const rayon=(t,l)=>{c.append(el('h3','',t));const g=el('div','mots');l.forEach(o=>{const cher=!o.a&&S.et<o.p,b=el('button','fiche chap'+(o.ici?' ici':''));b.type='button';const k=document.createElement('canvas');k.width=k.height=150;const x=k.getContext('2d');x.lineJoin='round';o.d(x);b.append(k,el('b','',o.n),el('small','',o.t||(o.ici?o.mis:o.a?o.met:o.p+' étoiles')));b.disabled=cher||!!o.plein;b.onclick=()=>{if(!o.a)S.et-=o.p;o.f();SON.fx(o.a?'clic':'coffre');ART.m.clear();sauve();hud();const q=$('#feuille'),h=q.scrollTop;grimoire();q.scrollTop=h};g.append(b)});c.append(g)};
+ const H=(x,i,te)=>{x.setTransform(1.05,0,0,1.05,75,170);gens(x,hero(i,null,te),0,0)};
+ rayon('Pour les combats',[['pot',3],['bou',3]].map(([k,m])=>{const o=OBJ[k],n=S[k]||0;return{n:o.n,p:o.p,plein:n>=m||k==='bou'&&n>0,t:o.t+' '+(k==='pot'?'Tu en as '+n+' sur '+m+'.':n?'Il reste '+n+' coup'+(n>1?'s':'')+'.':'')+(n>=m||k==='bou'&&n?'':' '+o.p+' étoiles'),d:x=>{x.translate(75,80);x.scale(1.7,1.7);o.d(x)},f:()=>{S[k]=k==='bou'?3:n+1}}}));
+ rayon('Les compagnons',COMP.map(([n,d,p],i)=>({n,p,a:!i||S.coms.includes(i),ici:S.com===i,mis:i?'Avec toi':'Tu es sans compagnon',met:i?'Appeler':'Partir sans compagnon',d:x=>{x.translate(75,118);if(d){x.scale(1.15,1.15);d(x,0)}else{x.font='70px Andika';x.textAlign='center';x.fillStyle='#b9aecb';x.fillText('–',0,-20)}},f:()=>{if(i&&!S.coms.includes(i))S.coms.push(i);S.com=i;co.x=hr.x-.9;co.y=hr.y}})));
+ rayon('Les étincelles de ta baguette',ETIN.map(([n,s,k,p],i)=>({n,p,a:!i||S.etis.includes(i),ici:S.eti===i,mis:'Choisies',met:'Choisir',d:x=>{x.textAlign='center';[[75,86,60],[36,54,34],[112,50,38],[38,122,36],[116,126,32]].forEach(([a,b,t],j)=>{x.font='bold '+t+'px Andika,sans-serif';x.lineWidth=7;x.strokeStyle=INK;x.strokeText(s,a,b+8);x.fillStyle=k[j%k.length];x.fillText(s,a,b+8)})},f:()=>{if(i&&!S.etis.includes(i))S.etis.push(i);S.eti=i}})));
+ rayon('Les tenues',TENUES.map(([n,,,p],i)=>({n,p,a:!i||S.tens.includes(i),ici:S.ten===i,mis:'Tu la portes',met:'Porter',d:x=>H(x,null,i),f:()=>{if(i&&!S.tens.includes(i))S.tens.push(i);S.ten=i}})));
+ rayon('Les chapeaux',CHAPEAUX.map(([n,,p],i)=>({n,p,a:S.chaps.includes(i),ici:S.chap===i,mis:'Tu le portes',met:'Porter',d:x=>H(x,i),f:()=>{if(!S.chaps.includes(i))S.chaps.push(i);S.chap=i}})))}
+
 // ---------- Partie ----------
 
 // ---------- Élève choisi sur la page des noms, résultats pour le tableau ----------
@@ -2397,28 +2804,28 @@ const noteLire=(o,a,b)=>{if(!grEnvoi)return;const t=grL(grT,{}),s='Livre '+NW+' 
 function grFlush(){if(!grEnvoi)return;let dev=grL('lsc32_dev',null);if(!dev){dev=Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X');grE('lsc32_dev',dev)}
  const q=grL(grQ,[]),row=(station,points,sur,boss)=>q.push({id:'gr'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),tablette:String(dev),eleve:+QUI,date:new Date().toISOString(),jeu:'Le Grimoire magique',station,mode:'Exercice',points,sur,boss:boss||'',complet:'oui',classe:grC.c});
  for(const[s,[a,b]]of Object.entries(grL(grT,{})))row(s,a,b);grE(grT,{});
- const vu=grL(grT+'_boss',[]);for(let i=1;i<=10;i++)if(!vu.includes(i)&&S.m&&S.m[i]&&S.m[i].done&&S.m[i].done.bossG){vu.push(i);row('Livre '+i+' – '+titreM(i),0,0,'gagné')}grE(grT+'_boss',vu);
+ const vu=grL(grT+'_boss',[]);for(let i=1;i<=11;i++)if(!vu.includes(i)&&S.m&&S.m[i]&&S.m[i].done&&S.m[i].done.bossG){vu.push(i);row('Livre '+i+' – '+titreM(i),0,0,'gagné')}grE(grT+'_boss',vu);
  grE(grQ,q);grSend()}
 let grB=false;async function grSend(){if(!grC||grB)return;const q=grL(grQ,[]).slice(0,100);if(!q.length)return;grB=true;try{await __envoi(grC.k,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows:q})});const d=new Set(q.map(x=>x.id));grE(grQ,grL(grQ,[]).filter(x=>!d.has(x.id)))}catch(e){}grB=false}
-// profil enseignant : les dix mondes et toutes leurs zones sont ouverts ; exercices, lectures et grands boss restent à faire
-const ouvreTout=d=>{d.ouv=10;d.et=Math.max(d.et,150);for(let n=1;n<=10;n++){const w=d.m[n]||(d.m[n]={done:{}}),q=w.done||(w.done={}),z=zonesM(n);for(let i=1;i<=z;i++){q['jl'+i]=1;if(i<z)q['fin'+i]=1}if(n===4)for(const k of['mb','pont_1','pont_2','pont_3','ga_1','ga_2','ga_3'])q[k]=1}d.intro=1;return d};
+// profil enseignant : les onze mondes, les pouvoirs et toutes leurs zones sont ouverts ; exercices, lectures et grands boss restent à faire
+const ouvreTout=d=>{d.ouv=11;d.et=Math.max(d.et,150);d.pv=d.pv||{};for(let n=1;n<=11;n++){d.pv[n]=1;const w=d.m[n]||(d.m[n]={done:{}}),q=w.done||(w.done={}),z=zonesM(n);for(let i=1;i<=z;i++){q['jl'+i]=1;if(i<z)q['fin'+i]=1}if(n===4)for(const k of['mb','pont_1','pont_2','pont_3','ga_1','ga_2','ga_3'])q[k]=1}d.intro=1;return d};
 window.__bye=()=>{sauve();grFlush()};addEventListener('online',grSend);setInterval(grSend,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)grFlush()});
 const CLE='sjf_grimoire_'+grN+QUI+'_';let slot=1;
 // S : la partie de l'élève. S.m[n] garde l'état de chaque monde ; S.done, S.x … = le monde ouvert.
-const neuf=()=>({v:2,done:{},m:{},ouv:1,dernier:1,mots:{},et:0,chap:0,chaps:[0],peau:0,vie:5});
+const neuf=()=>({v:2,done:{},m:{},ouv:1,dernier:1,mots:{},et:0,chap:0,chaps:[0],peau:0,vie:3,pv:{},dep:0,bag:0,ten:0,tens:[],eti:0,etis:[],com:0,coms:[],pot:0,bou:0});
 let S=neuf();
-const charge=n=>{try{const d=JSON.parse(localStorage.getItem(CLE+n));return d&&d.v?Object.assign(neuf(),d):null}catch(e){return null}};
+const charge=n=>{try{const d=JSON.parse(localStorage.getItem(CLE+n));if(!d||!d.v)return null;const s=Object.assign(neuf(),d),w=nbBoss(s);if(gagneM(s,10))s.ouv=11;if(!s.dep)s.dep=Math.max(1,s.ouv-w);return s}catch(e){return null}};
 const memoire={};const lireCase=n=>charge(n)||memoire[n]||null;
 const sauve=()=>{if(!J.on)return;S.x=+hr.x.toFixed(2);S.y=+hr.y.toFixed(2);if(boss){S.x=boss.g?M.rep[0]:41;S.y=boss.g?M.rep[1]:34.6}S.m[NW]={done:S.done,x:S.x,y:S.y,crs:S.crs,cch:S.cch,bp:S.bp};S.dernier=NW;memoire[slot]=JSON.parse(JSON.stringify(S));try{localStorage.setItem(CLE+slot,JSON.stringify(S))}catch(e){}};
 const PEAUX=[['#f8d3b0','#7a4a22','court'],['#f6cda6','#c8502c','couettes'],['#7d4a2c','#23171a','afro'],['#d9a071','#2a1c20','long'],['#9c6238','#1f1517','court'],['#f8d3b0','#e2b04a','long']];
-const hero=(i,p)=>{const k=PEAUX[p??S.peau],col=CHAPEAUX[i??S.chap][1];const f=c=>{if(col!=='arc')return col;const g=c.createLinearGradient(-30,-80,30,-10);['#e2433f','#ff9440','#ffd84a','#5cc26a','#3f86d8','#9a5fd3'].forEach((x,j)=>g.addColorStop(j/5,x));return g};const c1=col==='arc'?'#9a5fd3':col;return{skin:k[0],hair:k[1],st:k[2],top:'#fff3d6',bot:'#3a3a5c',cape:c1,cape2:c1,capC:f,chap:1,baguette:1}};
+const hero=(i,p,te)=>{const k=PEAUX[p??S.peau],col=CHAPEAUX[i??S.chap][1],G=GRA[col],t=TENUES[te??S.ten]||TENUES[0];const f=c=>{if(!G)return col;const g=c.createLinearGradient(-30,-80,30,-10);G.forEach((x,j)=>g.addColorStop(j/(G.length-1),x));return g};const c1=G?G[G.length-1]==='#e9fbff'?'#2f9ec0':G===GRA.feu?'#e2433f':G===GRA.nuit?'#3f2f8a':'#9a5fd3':col;return{skin:k[0],hair:k[1],st:k[2],top:t[1],bot:t[2],cape:c1,cape2:c1,capC:f,chap:1,baguette:1}};
 const hr={x:33.5,y:14.6,d:0,f:0,m:0,inv:0},ga={x:32.5,y:14.6,d:1},J={on:false};
 let cam={x:0,y:0},T=64,dpr=1,vue={w:0,h:0},temps=0,joy=null,keys={},chem=null,cible=null,boss=null,onde=null,parts=[],texte=null,gribs=[],busy=false;
 const cv=$('#jeu'),cx=cv.getContext('2d');
 const fini=z=>!!S.done['fin'+z];
 const courante=()=>{for(let i=1;i<=NZ;i++)if(!fini(i))return i;return NZ+1};
-const requis=z=>ENT.filter(e=>e.z===z&&!['jl','cachette','coffre','bonus'].includes(e.t));
-const visible=e=>!(e.cache&&e.cache())&&!(e.t==='mot'&&S.done[e.id]);
+const requis=z=>ENT.filter(e=>e.z===z&&!['jl','cachette','coffre','bonus','porte'].includes(e.t));
+const visible=e=>!(e.t==='porte'&&(!fini(2)||!porteF()))&&!(e.cache&&e.cache())&&!(e.t==='mot'&&S.done[e.id]);
 const pretPont=()=>requis(4).every(e=>e.t==='pont'||S.done[e.id]);
 
 function taille(){dpr=Math.min(2,window.devicePixelRatio||1);const w=innerWidth,h=innerHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const t=Math.max(46,Math.min(104,Math.max(w/14,h/11)));T=Math.round(t*dpr);vue.w=cv.width/T;vue.h=cv.height/T;ART.reset(T);sols.clear()}
@@ -2459,13 +2866,14 @@ function dessine(){
  const L=[];
  for(const d of DEC){if(loin(d.x,d.y,4))continue;L.push([d.bas?d.y-50:d.y,d])}
  for(const e of ENT)if(!loin(e.bx||e.x,e.by||e.y,5)&&visible(e)&&e.t!=='courses')L.push([e.t==='pont'?-99:e.by||e.y,e]);
- for(const g of gribs)L.push([g.y,g]);L.push([hr.y,hr],[ga.y,ga]);if(boss)L.push([boss.y,boss]);
+ for(const g of gribs)L.push([g.y,g]);L.push([hr.y,hr],[ga.y,ga]);if(S.com)L.push([co.y,co]);if(boss)L.push([boss.y,boss]);
  L.sort((a,b)=>a[0]-b[0]);const t=temps;
  for(const[,o]of L){
-  if(o===hr){if(hr.inv>0&&Math.floor(t*12)%2)continue;const f=hr.m?Math.floor(t*8)%4:0;pose(ART.get('h'+hr.d+f+S.chap+S.peau,0,1.7,2.3,2.12,c=>{ombre(c,28);gens(c,hero(),hr.d,f)}),hr.x,hr.y);continue}
+  if(o===hr){if(hr.inv>0&&Math.floor(t*12)%2)continue;const f=hr.m?Math.floor(t*8)%4:0;pose(ART.get('h'+hr.d+f+'_'+S.chap+'_'+S.peau+'_'+S.ten,0,1.7,2.3,2.12,c=>{ombre(c,28);gens(c,hero(),hr.d,f)}),hr.x,hr.y);continue}
   if(o===ga){const pr=proche(),col=pr&&pr.w&&!S.done[pr.id]?null:null,k=col||'#5cc26a',b=Math.sin(t*9)*(hr.m?.05:.015);pose(ART.get('ga'+k,0,1.5,1.1,.9,c=>cameleon(c,k)),ga.x,ga.y,(ga.d<0?-1:1)*(.8-b),.8+b);continue}
+  if(o===co){const q=COMP[S.com];if(q&&q[1]){const f=hr.m?Math.floor(t*7)%2:Math.floor(t*1.4)%2;pose(ART.get('co_'+S.com+f,0,1.7,1.5,1.25,c=>q[1](c,f)),o.x,o.y,o.d*.86,.86)}continue}
   if(o===boss){dessineBoss(o);continue}
-  if(o.grib){const b=Math.sin(t*7+o.s)*.08;pose(ART.get('grib'+o.c,0,1,1,.85,c=>gribouille(c,{col:o.c})),o.x,o.y,1+b,1-b);continue}
+  if(o.grib){const b=Math.sin(t*7+o.s)*.08;pose(ART.get('grib'+o.c,0,1,1,.85,c=>gribouille(c,{col:o.c})),o.x,o.y,1+b,1-b);if(o.dort>0)etourdi(o.x,o.y-.85,.45);continue}
   if(o.k){if(o.k==='gens'){pose(sGens(o.q,0,0,!fini(4),gris(o.x,o.y)),o.x,o.y);continue}const s=SP[o.k],A=s[4]||0,fr=A.n?Math.floor(t*A.v+(A.n<5?(o.v||0):0))%A.n:0;o.fr=fr;pose(ART.get(o.k+(o.v??'')+(o.c||'')+(o.t||'')+(o.e||'')+(o.s||'')+(fr?'f'+fr:''),gris(o.x,o.y),s[0],s[1],s[2],c=>s[3](c,o)),o.x,o.y);continue}
   const ok=S.done[o.id],gr=!ok&&gris(o.x,o.y),bob=Math.sin(t*3+o.x)*.03;
   if(o.t==='enseigne'){const k='en'+o.w+(ok?1:0);if(o.obj)pose(ART.get(k,gr,1.8,2,1.72,c=>objet(c,o.obj,ok)),o.bx,o.by+(gr?0:0),1+bob*.5,1-bob*.5);else if(o.port)pose(ART.get(k,gr,o.port.l+.6,2,1.88,c=>portique(c,o.port,ok)),o.bx,o.by);else if(o.abri)pose(ART.get(k,gr,3,2.1,1.95,c=>arretBus(c,o,ok)),o.bx,o.by);else pose(ART.get(k,gr,o.bat.l+.6,4.1,3.95,c=>batiment(c,o.bat,ok)),o.bx,o.by)}
@@ -2479,23 +2887,27 @@ function dessine(){
   else if(o.t==='pont'){if(ok)for(const y of[34.96,35.96])pose(ART.get('pl',0,1.05,1.05,1,planche),o.x,y)}
   else if(o.t==='cachette'){const w=recherche?Math.sin(t*14+o.x)*.03*(Math.sin(t*1.7+o.x)>.5?1:0):0;pose(ART.get('cach',gr,1.1,.9,.75,c=>buisson(c,2)),o.x,o.y,1+w,1-w)}
   else if(o.t==='livre')pose(ART.get('li'+(ok?1:0),gr&&!ok,2.8,3,2.8,c=>biblio(c,{ok:1})),o.bx,o.by);
+  else if(o.t==='tresor'){const f=Math.floor(t*2)%2;pose(ART.get('tr'+(ok?1:0)+f,0,2,2.4,2.2,c=>tresor(c,ok,f)),o.x,o.y)}
+  else if(o.t==='porte')dessinePorte(o);
+  else if(o.t==='page')pose(ART.get('pd'+o.pn+(ok?1:0),0,1.4,1.7,1.55,c=>pageD(c,o.pn,EMBL[o.pn],ok)),o.x,o.y+(ok?0:bob*2));
   else if(o.t==='coffre'||o.t==='bonus')pose(ART.get('co'+(ok?1:0),gr,1.1,1,.82,c=>coffre(c,ok)),o.x,o.y);
+  if(o.ob&&o.t!=='porte'&&verrou(o))dessineObst(o,o.ob);
  }
  // brume
  for(const[x,y]of brumes()){if(loin(x,y,1))continue;const s=ART.get('br',0,2.2,2.2,1.1,c=>{const g=c.createRadialGradient(0,0,10,0,0,105);g.addColorStop(0,'rgba(178,160,226,.8)');g.addColorStop(.6,'rgba(160,140,214,.42)');g.addColorStop(1,'rgba(160,140,214,0)');c.fillStyle=g;c.fillRect(-110,-110,220,220)});pose(s,x+Math.sin(t*.8+y*2+x)*.16,y+Math.cos(t*.7+x*2)*.14)}
- ambiance();if(M.nuit)nuit();lueurs();if(boss)dessineTirs();
- for(const p of parts){c.globalAlpha=Math.max(0,p.v/p.v0);c.fillStyle=p.c;c.save();c.translate((p.x-cam.x)*T,(p.y-cam.y)*T);c.rotate(p.a||0);if(p.l){c.font='bold '+Math.round(T*.4)+'px Andika';c.fillText(p.l,0,0)}else{const r=p.r*T;c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.fill()}c.restore()}c.globalAlpha=1;
+ ambiance();if(M.nuit)nuit();lueurs();if(boss)dessineTirs();if(boss)dessineDefi(boss);dessineEclairs();
+ for(const p of parts){c.globalAlpha=Math.max(0,p.v/p.v0);c.fillStyle=p.c;c.save();c.translate((p.x-cam.x)*T,(p.y-cam.y)*T);c.rotate(p.a||0);if(p.l){c.font='bold '+Math.round(T*(p.fixe?.62:.4))+'px Andika';if(p.fixe){c.textAlign='center';c.lineWidth=T*.12;c.lineJoin='round';c.strokeStyle='#fff';c.strokeText(p.l,0,0)}c.fillText(p.l,0,0)}else{const r=p.r*T;c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.fill()}c.restore()}c.globalAlpha=1;
  // bulle d'action et repères
  if(!pause&&!busy){const p=proche();for(const e of ENT)if(!loin(e.x,e.y,1)&&aFaire(e)&&e!==p)bulle(e,'!',.8);if(p)bulle(p,'A',1);fleche()}
  if(boss)barreBoss();
 }
-function haut(e){return e.t==='enseigne'?(e.obj?1.75:e.port?2:e.abri?2.2:e.bat.h/100+1.3):({mot:.9,valise:1,coffre:1,bonus:1,cachette:.95,cristal:1.4,gardien:1.4,marmite:1.3,jl:1.45,pont:1.2})[e.t]||1.9}
+function haut(e){return e.t==='enseigne'?(e.obj?1.75:e.port?2:e.abri?2.2:e.bat.h/100+1.3):({mot:.9,valise:1,coffre:1,bonus:1,cachette:.95,cristal:1.4,gardien:1.4,marmite:1.3,jl:1.45,pont:1.2,tresor:2,page:1.55,porte:1.7})[e.t]||1.9}
 function bulle(e,s,k){const x=((e.bx||e.x)-cam.x)*T,y=Math.max(T*.5,((e.by||e.y)-haut(e)-cam.y)*T-Math.abs(Math.sin(temps*4))*T*.08),r=T*.24*k;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fillStyle=s==='A'?'#ffd84a':'#fff';cx.fill();cx.lineWidth=T*.045;cx.strokeStyle=INK;cx.stroke();cx.fillStyle=INK;cx.font='bold '+Math.round(r*1.35)+'px Andika,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,x,y+r*.08);cx.textBaseline='alphabetic'}
 
 // ---------- Que faire ? ----------
 const PARLE=['jl','statue','sophie','somia','julien','mission','livre'];
 let recherche=null;// {l:liste d'étapes, a:id de la bonne réponse, t:type}
-function aFaire(e){const z=e.z;if(!visible(e)||z!==courante())return false;if(e.t==='jl')return !S.done['jl'+z]||z<NZ&&requis(z).every(q=>S.done[q.id]);if(S.done[e.id]||!S.done['jl'+z])return false;if(['cachette','coffre','bonus'].includes(e.t))return false;if(e.t==='pont')return S.done.mb&&(e.id==='pont_1'||S.done['pont_'+(+e.id[5]-1)]);if(recherche&&['sophie','julien','courses','mission'].includes(e.t))return false;return !(e.t==='mission'&&!pretM(e))}
+function aFaire(e){const z=e.z;if(!visible(e))return false;if(e.t==='porte')return aPouv(e.ob);if(e.t==='tresor')return !S.done.tr&&!!S.done['jl'+z]&&z<=courante();if(z!==courante()||z===3&&porteF()&&fini(2))return false;if(e.t==='jl')return !S.done['jl'+z]||z<NZ&&requis(z).every(q=>S.done[q.id]);if(S.done[e.id]||!S.done['jl'+z]||verrou(e)&&!aPouv(e.ob))return false;if(['cachette','coffre','bonus'].includes(e.t))return false;if(e.t==='pont')return S.done.mb&&(e.id==='pont_1'||S.done['pont_'+(+e.id[5]-1)]);if(recherche&&['sophie','julien','courses','mission'].includes(e.t))return false;return !(e.t==='mission'&&!pretM(e))}
 // Une mission « cherche » attend que ses objets soient réparés
 const pretM=e=>e.mi[0]!=='cherche'||e.mi[4].every(q=>S.done['en_'+q[2]]);
 function fleche(){if(recherche||boss)return;let b=null,m=1e9;for(const e of ENT)if(aFaire(e)){const d=Math.hypot(e.x-hr.x,e.y-hr.y);if(d<m){m=d;b=e}}let bx=b&&b.x,by=b&&b.y;const z=courante();if(NW===4&&z===4&&S.done.jl4&&pretPont()&&!S.done.mb){bx=41;by=35}if(z===NZ&&S.done['jl'+NZ]&&requis(z).every(e=>S.done[e.id])){bx=M.arene.cx;by=M.arene.cy+1.4}if(bx==null||!loin(bx,by-.5,-1))return;const a=Math.atan2(by-hr.y,bx-hr.x),R=Math.min(vue.w,vue.h)*.36;cx.save();cx.translate((hr.x-cam.x+Math.cos(a)*R)*T,(hr.y-.6-cam.y+Math.sin(a)*R)*T);cx.rotate(a);const s=T*(.3+Math.sin(temps*5)*.03);cx.beginPath();cx.moveTo(s,0);cx.lineTo(-s*.6,-s*.7);cx.lineTo(-s*.25,0);cx.lineTo(-s*.6,s*.7);cx.closePath();cx.fillStyle='#ffd84a';cx.fill();cx.lineWidth=T*.05;cx.strokeStyle=INK;cx.stroke();cx.restore()}
@@ -2503,13 +2915,14 @@ function proche(){let b=null,m=1.25;for(const e of ENT){if(!visible(e))continue;
  if(recherche&&recherche.t==='course')for(const e of ENT)if(e.t==='enseigne'&&e.z===2&&S.done[e.id]&&Math.hypot(e.x-hr.x,e.y-hr.y)<1.2)b=e;
  if(recherche&&recherche.t==='objet'){let m=1.25;for(const e of ENT)if(e.t==='enseigne'&&S.done[e.id]){const d=Math.hypot(e.x-hr.x,e.y-hr.y);if(d<m){m=d;b=e}}}return b}
 function hud(){const z=courante(),q=z<=NZ?requis(z):[],nb=(t,n)=>{const l=q.filter(e=>t.includes(e.t));return l.length?n+' '+l.filter(e=>S.done[e.id]).length+'/'+l.length:null};let o;
- if(boss)o=boss.mode==='fat'?'Vite ! Marche sur un cercle magique !':'Évite les lettres !';else if(z>NZ)o='Ce monde est sauvé ! La maison te ramène à la carte.';else if(!S.done['jl'+z])o=z===NZ&&NW===4?'Va voir Jean-Lou au nord de la forêt.':'Va voir Jean-Lou !';
+ if(boss)o=boss.mode==='gel'?'Il est bloqué ! Attaque avec ta baguette !':boss.mode==='fat'&&MEC[boss.mec]?MEC[boss.mec].but:'Évite les lettres !';else if(z>NZ)o='Ce monde est sauvé ! La maison te ramène à la carte.';else if(z===3&&NW!==4&&porteF())o=aPouv(NW)?'Le passage est bloqué. Utilise ton pouvoir !':'Cherche le coffre magique !';else if(!S.done['jl'+z])o=z===NZ&&NW===4?'Va voir Jean-Lou au nord de la forêt.':'Va voir Jean-Lou !';
  else if(z===NZ)o=q.every(e=>S.done[e.id])?'Entre dans l\u2019arène '+deB(M.boss[1])+' !':nb(['gardien'],'Gardiens');
  else if(q.every(e=>S.done[e.id]))o='Retourne voir Jean-Lou !';
  else if(NW===4&&z===4&&pretPont())o=S.done.mb?nb(['pont'],'Répare le pont'):'Va au pont, à l\u2019est de la gare.';
- else o=NW!==4?[nb(['enseigne'],'Objets'),nb(['mot'],'Mots'),nb(['statue'],'Réveils'),nb(['cristal','valise','gardien','marmite'],'Épreuves'),nb(['livre'],'Lecture'),nb(['mission'],'Mission')].filter(Boolean).join(' · '):[nb(['enseigne'],'Enseignes'),nb(['mot'],'Mots'),nb(['statue'],'Réveils'),nb(['valise'],'Valises'),nb(['cristal'],'Cristaux'),nb(['livre'],'Lecture'),nb(['courses','sophie','somia','julien'],'Missions')].filter(Boolean).join(' · ');
- $('#but').textContent=o;$('#lieu').textContent=z<=NZ?ZONES[z].n:M.titre;$('#et').textContent=S.et;$('#haut').classList.toggle('duel',!!boss);const v=Math.ceil(S.vie);$('#vie').innerHTML='';for(let i=0;i<5;i++)$('#vie').append(el('i',S.vie>=i+1?'':S.vie>i?'demi':'vide'));
- const m=$('#mission');if(recherche){m.hidden=false;m.innerHTML='';const x=el('div','');x.append(el('b','',recherche.titre));for(const l of recherche.l)x.append(el('p','',(recherche.it?recherche.it+' ':'')+ap(l)));const g=el('p','de-t',recherche.de);g.hidden=true;g.lang='de';const b=el('div','barre');b.append(bLire(recherche.l.join(' ')),bDe(g,1));m.append(x,g,b)}else m.hidden=true}
+ else o=NW!==4?[nb(['tresor'],'Pouvoir'),nb(['page'],'Pages'),nb(['enseigne'],'Objets'),nb(['mot'],'Mots'),nb(['statue'],'Réveils'),nb(['cristal','valise','gardien','marmite'],'Épreuves'),nb(['livre'],'Lecture'),nb(['mission'],'Mission')].filter(Boolean).join(' · '):[nb(['tresor'],'Pouvoir'),nb(['enseigne'],'Enseignes'),nb(['mot'],'Mots'),nb(['statue'],'Réveils'),nb(['valise'],'Valises'),nb(['cristal'],'Cristaux'),nb(['livre'],'Lecture'),nb(['courses','sophie','somia','julien'],'Missions')].filter(Boolean).join(' · ');
+ $('#but').textContent=o;$('#lieu').textContent=z<=NZ?ZONES[z].n:M.titre;$('#et').textContent=S.et;$('#haut').classList.toggle('duel',!!boss);$('#vie').innerHTML='';for(let i=0,m=vmax();i<m;i++)$('#vie').append(el('i',(S.vie>=Math.min(m,i+1)?'':S.vie>i?'demi':'vide')+(m<i+1?' moit':'')));
+ $('#potion').hidden=!(S.pot>0);$('#potion b').textContent=S.pot||0;$('#potion').disabled=S.vie>=vmax();if(S.bou>0)$('#vie').append(el('em','','🛡️'+S.bou));
+ const m=$('#mission');if(boss&&defi){m.hidden=false;m.innerHTML='';m.append(el('b','',defi.t),el('p','defi',ap(defi.c)));if(defi.m)m.append(el('p','defm',defi.m.map((x,i)=>i<boss.ou?x:'_'.repeat(Math.min(4,x.length))).join(defi.t==='La phrase cassée'?' ':' ')));const g=el('p','de-t',defi.de);g.hidden=true;g.lang='de';const r=el('div','barre');if(!/[A-ZÄÖÜa-zäöüß]/.test(defi.c)||defi.m===undefined)r.append(bLire(defi.c));r.append(bDe(g,1));m.append(g,r)}else if(recherche){m.hidden=false;m.innerHTML='';const x=el('div','');x.append(el('b','',recherche.titre));for(const l of recherche.l)x.append(el('p','',(recherche.it?recherche.it+' ':'')+ap(l)));const g=el('p','de-t',recherche.de);g.hidden=true;g.lang='de';const b=el('div','barre');b.append(bLire(recherche.l.join(' ')),bDe(g,1));m.append(x,g,b)}else m.hidden=true}
 
 // ---------- Actions ----------
 const eclat=(x,y,n,l)=>{for(let i=0;i<n;i++){const a=Math.random()*TAU,v=1+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:4,v:1,v0:1,r:.08+Math.random()*.1,c:rnd(['#ffd84a','#ff7aa8','#7fe0ff','#b48cff','#fff']),l:l&&i%3===0?rnd([...l]):0,a:Math.random()*3})}};
@@ -2517,9 +2930,13 @@ const gagne=(e,n)=>{S.done[e.id]=1;S.et+=n||0;SON.fx('sort');eclat(e.bx||e.x,(e.
 const att=ms=>new Promise(r=>setTimeout(r,ms));
 async function agir(e){if(!e||busy||pause)return;busy=true;hr.m=0;chem=null;joy=null;try{await faire(e)}finally{busy=false;hud()}}
 async function faire(e){const z=e.z,ok=S.done[e.id];
- if(e.t==='bonus'){SON.fx('coffre');S.vie=5;gagne(e,8);await say([['ga','Un coffre ! Tu gagnes huit étoiles et tous tes cœurs.','Eine Truhe! Du bekommst acht Sterne und alle deine Herzen.']]);return}
+ if(e.t==='porte')return obstacle(e);
+ if(e.t==='bonus'){if(verrou(e))return obstacle(e);SON.fx('coffre');S.vie=vmax();gagne(e,8);await say([['ga','Un coffre ! Tu gagnes huit étoiles et tous tes cœurs.','Eine Truhe! Du bekommst acht Sterne und alle deine Herzen.']]);return}
  if(e.t==='jl')return jeanLou(z);
  if(!S.done['jl'+z])return say(TXT.dabord);
+ if(e.t==='tresor')return ok?0:coffreP(e);
+ if(verrou(e))return obstacle(e);
+ if(e.t==='page'){await ask(pageQ(e.pn),{titre:'La page du livre '+e.pn});gagne(e,6);const k=ENT.filter(q=>q.t==='page'&&!S.done[q.id]).length;return say([['ga',k?'Une page de plus ! Il manque encore '+k+(k>1?' pages.':' page.'):'Les dix pages sont là ! Le grand livre est presque réparé.',k?'Noch eine Seite! Es '+(k>1?'fehlen':'fehlt')+' noch '+k+(k>1?' Seiten.':' Seite.'):'Alle zehn Seiten sind da! Das große Buch ist fast repariert.']])}
  if(e.t==='enseigne'&&recherche&&recherche.t==='objet'&&ok)return devine(e);
  if(e.t==='livre'){if(await lecture(e.li)&&!ok)gagne(e,5);return}
  if(e.t==='mission')return mission(e);
@@ -2556,7 +2973,8 @@ const NIVEAUX=[0,
  {clav:2,trop:4,plus:1,test:8,rev:3,seuil:5,grib:4,vit:2,duel:2,ph:4,tir:3,cer:2,pause:11,mt:1},
  {clav:2,trop:4,plus:2,test:8,rev:3,seuil:5,grib:4,vit:2.1,duel:2,ph:4,tir:3.1,cer:2,pause:10,mt:1},
  {clav:2,trop:5,plus:2,test:9,rev:4,seuil:6,grib:5,vit:2.2,duel:2,ph:4,tir:3.2,cer:2,pause:10,mt:1},
- {clav:2,trop:5,plus:2,test:10,rev:5,seuil:7,grib:5,vit:2.4,duel:3,ph:5,tir:3.35,cer:2,pause:9,mt:1}];
+ {clav:2,trop:5,plus:2,test:10,rev:5,seuil:7,grib:5,vit:2.4,duel:3,ph:5,tir:3.35,cer:2,pause:9,mt:1},
+ {clav:2,trop:6,plus:2,test:12,rev:6,seuil:9,grib:5,vit:2.5,duel:3,ph:6,tir:3.5,cer:2,pause:8,mt:1}];
 const NIV=()=>NIVEAUX[NW]||NIVEAUX[1];
 // Toutes les questions d'un monde, pour réviser plus tard
 const TOUT={};const toutM=n=>TOUT[n]||(TOUT[n]=n===4?Object.keys(EXOS).filter(k=>k!=='lettre').flatMap(k=>EXOS[k]):DEF[n].z.flatMap(z=>[...Object.values(z.g),...Object.values(z.e)].flatMap(lireEx)));
@@ -2568,59 +2986,72 @@ const plus=l=>[...l,...revisions(NIV().plus)];
 const encore=()=>new Promise(ok=>{pause++;const f=$('#feuille');f.className='page finale';f.innerHTML='';$('#voile').hidden=false;const l=el('div','barre'),a=el('button','de','Plus tard'),b=el('button','ok','Je recommence');a.type=b.type='button';b.id='suite';const x=v=>{$('#voile').hidden=true;f.innerHTML='';pause--;ok(v)};a.onclick=()=>x(false);b.onclick=()=>x(true);l.append(a,b);f.append(el('h2','','On recommence ?'),el('p','','Tu peux aussi relire tes sorts dans le grimoire, puis revenir.'),l)});
 
 async function jeanLou(z){
- if(!S.done['jl'+z]){if(z>1&&!fini(z-1))return;if(z===1&&!S.intro){await say(TXT.intro);S.intro=1}await say(texteZone(z));if(ZONES[z].r.length)await lecon(ZONES[z].r,ZONES[z].sort);if(z===1)await say(NW===4?TXT.l1b:TXT.aide);S.done['jl'+z]=1;passages();SON.fx('sort');eclat(hr.x,hr.y-1,30,'abcdé');semer();sauve();return}
+ if(!S.done['jl'+z]){if(z>1&&!fini(z-1))return;if(z===1&&!S.intro){await say(TXT.intro);S.intro=1}await say(texteZone(z));if(ZONES[z].r.length)await lecon(ZONES[z].r,ZONES[z].sort);if(z===1){await donneBaguette();await say(NW===4?TXT.l1b:TXT.aide)}S.done['jl'+z]=1;passages();SON.fx('sort');eclat(hr.x,hr.y-1,30,'abcdé');semer();sauve();return}
  if(!fini(z)&&z<NZ&&requis(z).every(e=>S.done[e.id])){const N=NIV(),nb=N.test,av=N.rev;
   await say([['jl','Bien ! Montre-moi maintenant ton pouvoir : '+nb+' questions.'+(av?' Attention, '+(av>1?av+' questions viennent':'une question vient')+' des mondes d\u2019avant.':''),'Gut! Zeig mir jetzt deine Kraft: '+nb+' Fragen.'+(av?' Achtung: '+av+' davon '+(av>1?'kommen':'kommt')+' aus früheren Welten.':'')]]);
   for(;;){const l=requis(z).filter(e=>e.w).map(e=>e.w).sort((a,b)=>(S.mots[a]||0)-(S.mots[b]||0)).slice(0,nb>6?3:2).map(w=>X.mot(w,2));for(let i=0;l.length<nb-av&&i<90;i++){const q=questionZ(z);if(!l.some(x=>x.q&&x.q===q.q||x.avant&&x.avant===q.avant||x.s&&x.s===q.s))l.push(q)}l.push(...revisions(av));
-   const bons=await ask(mel(l),{titre:'L\u2019épreuve de Jean-Lou'});if(bons>=N.seuil)break;S.vie=5;hud();
+   const bons=await ask(mel(l),{titre:'L\u2019épreuve de Jean-Lou'});if(bons>=N.seuil)break;S.vie=vmax();hud();
    await say([['jl','Tu as '+bons+' bonnes réponses du premier coup. Il en faut '+N.seuil+'. Relis les règles dans ton grimoire si tu veux, et on recommence !','Du hast '+bons+' Antworten beim ersten Versuch richtig. Du brauchst '+N.seuil+'. Lies die Regeln in deinem Zauberbuch und versuche es noch einmal!']]);if(!await encore())return}
   await restaure(z);return}
  if(z===NZ&&!fini(z))return say(texteZone(z));
  await say([['jl',fini(z)?'Tu travailles bien. Tu veux relire tes sorts ? Ouvre ton grimoire !':'Regarde les points d\u2019exclamation. Il y a encore des choses à faire !',fini(z)?'Du arbeitest gut. Willst du deine Zauber noch einmal lesen? Öffne dein Zauberbuch!':'Schau auf die Ausrufezeichen. Es gibt noch etwas zu tun!']])}
 const connus=()=>Object.keys(S.mots).filter(k=>MOTS[k]);
 const questionZ=z=>NW!==4?rnd(M.pool[z]):z===1?rnd([()=>FAB.genre(connus().length>3?connus():['ecole','rue','coin','biblio'])])():z===2?rnd([()=>FAB.prep(LIEUX),()=>FAB.verbe('faire'),()=>FAB.verbe('aller')])():z===3?rnd([()=>FAB.verbe('prendre'),()=>FAB.verbe('mettre')])():z===4?FAB.son():z===5?FAB.adj():FAB.neg();
-async function restaure(z){S.done['fin'+z]=1;S.vie=5;sauve();SON.fx('monde');SON.air=0;busy=true;if(z===NZ)sols.clear();onde={z,x:hr.x,y:hr.y,r:0};gribs=gribs.filter(g=>g.z!==z);await new Promise(r=>onde.ok=r);onde=null;passages();for(let i=0;i<5;i++)eclat(hr.x-3+Math.random()*6,hr.y-3+Math.random()*4,16,'éàùç');if(z<NZ)await say(NW===4?TXT['fin'+z]:z===NZ-1?TXT.finb:TXT.fing);hud()}
+async function restaure(z){S.done['fin'+z]=1;S.vie=vmax();sauve();SON.fx('monde');SON.air=0;busy=true;if(z===NZ)sols.clear();onde={z,x:hr.x,y:hr.y,r:0};gribs=gribs.filter(g=>g.z!==z);await new Promise(r=>onde.ok=r);onde=null;passages();for(let i=0;i<5;i++)eclat(hr.x-3+Math.random()*6,hr.y-3+Math.random()*4,16,'éàùç');if(z<NZ)await say(NW===4?TXT['fin'+z]:z===NZ-1?TXT.finb:TXT.fing);if(z===2&&NW!==4&&porteF())await say([['ga',POUV[NW].o+' Le passage est bloqué ! Utilise ton nouveau pouvoir.',POUV[NW].od+' Der Durchgang ist versperrt! Benutze deine neue Kraft.']]);hud()}
 
 // ---------- Gribouilles ----------
 function semer(){const z=courante();gribs=[];if(z>=NZ||!S.done['jl'+z])return;for(let i=0;i<(z===1?NIV().grib-1:NIV().grib);i++)naitre(z)}
 function naitre(z){const r=ZR[z];for(let k=0;k<90;k++){const x=Math.floor(r[0]+1+Math.random()*(r[2]-r[0]-2)),y=Math.floor(r[1]+1+Math.random()*(r[3]-r[1]-2));if(zone(x+.5,y+.5)!==z||SOL[y*W+x]||!G.libre[y*W+x]||Math.hypot(x-hr.x,y-hr.y)<6)continue;gribs.push({grib:1,z,x:x+.5,y:y+.7,s:Math.random()*9,vx:0,vy:0,n:0,c:rnd(['#5a3a8c','#2f6f8c','#8c3a5a'])});return}}
-async function duel(g){if(busy||pause)return;busy=true;hr.m=0;joy=null;chem=null;SON.fx('coup');const l=[];for(let i=0;i<NIV().duel;i++)l.push(NW>1&&Math.random()<.4?revision():NW===4?question(courante(),connusM()):questionM(courante()));const b=await ask(l,{titre:'Un gribouillis attaque !',faute:n=>{if(n===1){S.vie=Math.max(0,S.vie-.5);hud()}}});gribs=gribs.filter(x=>x!==g);eclat(g.x,g.y-.4,18);SON.fx('sort');hr.inv=1.5;if(b)S.et+=1;setTimeout(()=>{const z=courante();if(J.on&&z<NZ&&gribs.length<NIV().grib)naitre(z)},25000);busy=false;if(S.vie<=0)await ko();sauve();hud()}
-async function ko(){busy=true;const b=boss;boss=null;await say(TXT.ko);S.vie=5;if(b){hr.x=b.g?M.rep[0]:38.5;hr.y=b.g?M.rep[1]:35;b.g?S.bp=b.ph:0}hr.inv=2;busy=false;hud()}
+async function duel(g){if(busy||pause)return;busy=true;hr.m=0;joy=null;chem=null;SON.fx('coup');const l=[];for(let i=0;i<NIV().duel;i++)l.push(NW>1&&Math.random()<.4?revision():NW===4?question(courante(),connusM()):questionM(courante()));const b=await ask(l,{titre:g.dort>0?'Tu attrapes un gribouillis !':'Un gribouillis attaque !',faute:n=>{if(n===1&&!(g.dort>0)){S.vie=Math.max(0,S.vie-.5);hud()}}});gribs=gribs.filter(x=>x!==g);eclat(g.x,g.y-.4,18);SON.fx('sort');hr.inv=1.5;if(b)S.et+=g.dort>0?2:1;setTimeout(()=>{const z=courante();if(J.on&&z<NZ&&gribs.length<NIV().grib)naitre(z)},25000);busy=false;if(S.vie<=0)await ko();sauve();hud()}
+async function ko(){busy=true;const b=boss;boss=null;defi=null;hud();await say(TXT.ko);S.vie=vmax();if(b){hr.x=b.g?M.rep[0]:38.5;hr.y=b.g?M.rep[1]:35;b.g?S.bp=b.ph:0}hr.inv=2;busy=false;hud()}
 
 // ---------- Boss ----------
-function lanceBoss(g){const A=g?M.arene:{x0:34.5,x1:43,y0:30.5,y1:38.8,cx:38.75,cy:34};boss={g,A,st:g?STYLES[NW]:'vise',x:g?A.cx:41.5,y:g?A.cy:34.2,hp:0,ph:0,t:0,mode:'att',tirs:[],cer:[],n:0,x0:A.x0,x1:A.x1,y0:A.y0,y1:A.y1,k:0,an:0};boss.ph=g?S.bp||0:0;boss.max=g?NIV().ph*3:3;boss.hp=boss.max-(g?boss.ph*3:0)}
-async function entreBoss(g){busy=true;hr.m=0;joy=null;chem=null;lanceBoss(g);await say(g?[['bo',M.boss[2],M.boss[3]],...(S.astuce?[]:[TXT.grib0[1]])]:TXT.grib0);if(g)S.astuce=1;SON.air=NW===10?17:7;SON.pas=0;busy=false;hud()}
-function majBoss(dt){const b=boss;b.t+=dt;b.k-=dt;
+function lanceBoss(g){const A=g?M.arene:{x0:34.5,x1:43,y0:30.5,y1:38.8,cx:38.75,cy:34};boss={g,A,st:g?STYLES[NW]:'vise',x:g?A.cx:41.5,y:g?A.cy:34.2,hp:0,ph:0,t:0,mode:'att',tirs:[],cer:[],n:0,x0:A.x0,x1:A.x1,y0:A.y0,y1:A.y1,k:0,an:0};boss.ph=g?S.bp||0:0;boss.n0=boss.ph;boss.max=g?NIV().ph*PVPH():PVPH();boss.hp=boss.max-(g?boss.ph*PVPH():0);eclairs=[]}
+async function entreBoss(g){busy=true;hr.m=0;joy=null;chem=null;lanceBoss(g);await say(g?[['bo',M.boss[2],M.boss[3]],...(S.astuce?[]:[TXT.grib0[1]])]:TXT.grib0);if(g)S.astuce=1;SON.air=NW===11?19:NW===10?17:7;SON.pas=0;busy=false;hud()}
+function majBoss(dt){const b=boss;b.t+=dt;b.k-=dt;if(b.ting>0)b.ting-=dt;if(b.sec>0)b.sec-=dt;
+ if(b.mode==='gel'){if(b.t>GEL()){b.mode='att';b.t=0;b.k=1;b.n0++;eclat(b.x,b.y-1,14);hud()}return}
  if(b.mode==='att'){if(!bossBouge(b,dt)){const cX=b.A.cx,px=cX+Math.sin(temps*(b.g?.7:1.1))*(b.g?b.A.ax:2.4),py=b.A.cy+Math.sin(temps*1.3)*(b.g?b.A.ay:1.6),k=Math.min(1,dt*5);b.x+=(px-b.x)*k;b.y+=(py-b.y)*k}
   if(b.k<=0){b.n++;tirer(b);SON.fx('tir')}
-  if(b.t>(b.g?8:6)){b.mode='fat';b.t=0;b.tirs=[];b.cer=[];for(let i=0;i<(b.g?NIV().cer:3);i++){let x,y,q=0;do{x=b.x0+1.2+Math.random()*(b.x1-b.x0-2.4);y=b.y0+2+Math.random()*(b.y1-b.y0-2.4);q++}while(q<80&&(SOL[Math.floor(y)*W+Math.floor(x)]||Math.hypot(x-b.x,y-b.y)<2.2||Math.hypot(x-hr.x,y-hr.y)<1.6||b.cer.some(c=>Math.hypot(c.x-x,c.y-y)<2)));b.cer.push({x,y})}SON.fx('pop');hud()}}
- else if(b.mode==='fat'){if(b.t>(b.g?NIV().pause:14)){b.mode='att';b.t=0;b.k=1;b.cer=[];hud()}for(const c of b.cer)if(Math.hypot(c.x-hr.x,c.y-hr.y)<.65){attaque();return}}
- for(const s of b.tirs){s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.reb){if(s.x<b.x0&&s.vx<0||s.x>b.x1&&s.vx>0){s.vx*=-1;s.reb--}if(s.y<b.y0&&s.vy<0||s.y>b.y1&&s.vy>0){s.vy*=-1;s.reb--}}if(hr.inv<=0&&Math.hypot(s.x-hr.x,s.y-(hr.y-.45))<.42){s.mort=1;S.vie=Math.max(0,S.vie-.5);hr.inv=1.4;SON.fx('mal');hud();if(S.vie<=0){ko();return}}}
+  if(b.t>(b.g?7.5:6)){void debutDefi(b);return}}
+ else if(b.mode==='fat'){const m=MEC[b.mec];if(b.t>(m.tps||(b.g?NIV().pause:14))){if(b.rep)chiffre(hr.x,hr.y-2,'Non : '+b.rep,'#5b35a3');b.rep=0;finDefi(b)}else m.maj(b,dt);if(!boss||busy)return}
+ for(const s of b.tirs){s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.reb){if(s.x<b.x0&&s.vx<0||s.x>b.x1&&s.vx>0){s.vx*=-1;s.reb--}if(s.y<b.y0&&s.vy<0||s.y>b.y1&&s.vy>0){s.vy*=-1;s.reb--}}if(hr.inv<=0&&Math.hypot(s.x-hr.x,s.y-(hr.y-.45))<.42){s.mort=1;blesse(.5);if(!boss)return}}
  b.tirs=b.tirs.filter(s=>!s.mort&&s.x>b.x0-1&&s.x<b.x1+1&&s.y>b.y0-1&&s.y<b.y1+1);
 }
-function qBoss(b){const k=connusM(),ids=k.length>3?k:NW===4?LIEUX:motsM().filter(i=>MOTS[i][5]);if(!b.g)return rnd([FAB.son,()=>FAB.genre(ids),()=>FAB.prep(LIEUX)])();
+function qBoss(b){const k=connusM(),ids=k.length>3?k:NW===4?LIEUX:motsM().filter(i=>MOTS[i][5]);if(NW===11&&b.ph>1&&b.ph!==3)return rnd([FAB.temps,()=>rnd(M.dur),revision,b.ph>3?()=>FAB.verbe(rnd(tousVerbes())):FAB.temps])();if(!b.g)return rnd([FAB.son,()=>FAB.genre(ids),()=>FAB.prep(LIEUX)])();
  if(b.ph===0){const w=rnd(ids);return rnd([()=>X.mot(w,2),()=>FAB.sens(ids),NW===4?()=>FAB.adj():()=>FAB.genre(ids)])()}if(b.ph===1)return FAB.verbe(rnd(M.verbes));if(b.ph===2)return NW===4?FAB.neg():rnd(M.dur);if(b.ph===4)return rnd([()=>revision(),()=>rnd(M.dur),()=>FAB.verbe(rnd(tousVerbes()))])();return revision()}
 const tousVerbes=()=>{const l=new Set();for(let i=1;i<=NW;i++)(i===4?['faire','aller','prendre','mettre']:DEF[i].verbes).forEach(v=>l.add(v));return[...l]};
-async function attaque(){const b=boss;busy=true;hr.m=0;joy=null;chem=null;b.cer=[];const ok=await ask([qBoss(b)],{titre:b.g?['Le pouvoir des mots','Le pouvoir des verbes','Le pouvoir des phrases','La mémoire des mondes','Le grand pouvoir'][b.ph]:'Sort magique'});b.mode='att';b.t=0;b.k=1.6;
- if(ok){SON.fx('sort');b.ray=.7;b.hp--;await att(650);SON.fx('coup');eclat(b.x,b.y-1.2,40,'éàçabc');
-  if(b.hp<=0){boss=null;S.done[b.g?'bossG':'mb']=1;S.bp=0;S.et+=b.g?50:10;sauve();for(let i=0;i<6;i++)eclat(b.x-1+Math.random()*2,b.y-2+Math.random()*2,20,'merci');SON.fx('monde');if(b.g){S.ouv=Math.max(S.ouv,Math.min(10,NW+1));await say([TXT.boss9[0]]);await restaure(NZ);await say(NW===10?TXT.fin10:TXT.boss9.slice(1));sauve();fin()}else await say(TXT.grib9)}
-  else if(b.g&&b.hp%3===0){b.ph=(b.max-b.hp)/3;S.bp=b.ph;S.vie=Math.min(5,S.vie+2);await say([['bo',...TXT['boss'+b.ph]]])}}
- else await say([['ga','Tu connais la réponse maintenant. Cherche un autre cercle !','Jetzt kennst du die Antwort. Suche einen anderen Kreis!']]);
+async function attaque(){const b=boss;busy=true;hr.m=0;joy=null;chem=null;b.cer=[];const ok=await ask([qBoss(b)],{titre:b.g?['Le pouvoir des mots','Le pouvoir des verbes','Le pouvoir des phrases','La mémoire des mondes','Le grand pouvoir','Le grand mélange'][b.ph]:'Sort magique'});b.mode='att';b.t=0;b.k=1.6;
+ b.cer=[];b.cib=[];defi=null;if(ok)await bloque(b);
+ else await say([['ga','Tu connais la réponse maintenant. Attention, il se réveille. Essaie encore !','Jetzt kennst du die Antwort. Achtung, er wacht auf. Versuche es noch einmal!']]);
  busy=false;hr.inv=1.2;hud()}
-function dessineBoss(b){const f=b.mode==='fat',k=1+Math.sin(temps*(f?2:6))*.025;if(b.g)pose(ART.get('bo'+M.boss[0]+(f?'f':Math.floor(temps*3)%2),0,3.4,3.6,3.2,c=>BOSS[M.boss[0]](c,{fat:f,fr:Math.floor(temps*3)%2})),b.x,b.y,k*1.08,(2-k)*1.08);else pose(ART.get('grb'+(f?1:0),0,2.5,2.5,2.25,c=>gribouillon(c,{fat:f})),b.x,b.y,k*1.03,(2-k));
- if(f){cx.fillStyle='#ffd84a';for(let i=0;i<3;i++){const a=temps*3+i*2.1;cx.save();cx.translate((b.x+Math.cos(a)*.8-cam.x)*T,(b.y-(b.g?2.5:2)+Math.sin(a)*.22-cam.y)*T);cx.scale(T/100,T/100);etoile(cx,14,'#ffd84a');cx.restore()}}
- for(const c of b.cer){const x=(c.x-cam.x)*T,y=(c.y-cam.y)*T,r=T*.62;cx.save();cx.translate(x,y);cx.scale(1,.55);cx.rotate(temps);cx.beginPath();cx.arc(0,0,r,0,TAU);cx.fillStyle='rgba(255,216,74,.4)';cx.fill();cx.lineWidth=T*.06;cx.strokeStyle='#e8a51c';cx.stroke();cx.beginPath();for(let i=0;i<6;i++){const a=i*TAU/5*2;cx.lineTo(Math.cos(a)*r*.85,Math.sin(a)*r*.85)}cx.lineWidth=T*.04;cx.stroke();cx.restore()}
+const GEL=()=>7.1-NW*.1;
+function etourdi(x,y,r){for(let i=0;i<3;i++){const a=temps*3+i*2.1;cx.save();cx.translate((x+Math.cos(a)*r-cam.x)*T,(y+Math.sin(a)*r*.28-cam.y)*T);cx.scale(T/160,T/160);etoile(cx,14,'#ffd84a');cx.restore()}}
+function dessineBoss(b){if(b.mode==='fat'&&MEC[b.mec]&&MEC[b.mec].cache)return;const gl=b.mode==='gel',f=b.mode==='fat'&&!(MEC[b.mec]||{}).libre||gl,k=gl?1:1+Math.sin(temps*(f?2:6))*.025,q=b.g&&BOSS.taille[M.boss[0]]||[3.4,3.6,3.2,1],fr=Math.floor(temps*3)%2,bx=b.x+(b.sec>0||gl&&b.t>GEL()-1.4?Math.sin(temps*60)*.06:0),zo=b.g?1.08*q[3]:1.03;
+ if(b.g)pose(ART.get('bo'+M.boss[0]+(f?'f':fr),0,q[0],q[1],q[2],c=>BOSS[M.boss[0]](c,{fat:f,fr})),bx,b.y,k*zo,(2-k)*zo);else pose(ART.get('grb'+(f?1:0),0,2.5,2.5,2.25,c=>gribouillon(c,{fat:f})),bx,b.y,k*zo,(2-k));
+ const X=(bx-cam.x)*T,Y=(b.y-(b.g?1.4:1)-cam.y)*T,R=T*(b.g?1.75:1.3);
+ if(gl){pose(ART.get('glacon'+(b.g?1:0),0,4,4,3.6,c=>{const z=b.g?1:.74;c.scale(z,z);poly(c,[-150,-6,-172,-120,-128,-262,-40,-318,70,-306,150,-236,172,-96,142,-4],'rgba(150,222,255,.42)','#3f86b8',6);poly(c,[-128,-262,-40,-318,70,-306,150,-236,40,-214,-60,-228],'rgba(240,252,255,.5)',0);for(const l of[[-60,-228,-82,-20],[40,-214,58,-16],[-60,-228,40,-214]])line(c,l,'rgba(255,255,255,.75)',5);for(const s of[-130,-70,-10,60,120])poly(c,[s-26,0,s,-44-Math.abs(s%50),s+24,0],'rgba(215,244,255,.95)','#3f86b8',4)}),bx,b.y+.08);
+  const w=T*2.4,h=T*.16,p=Math.max(0,1-b.t/GEL());cx.fillStyle=INK;cx.beginPath();cx.roundRect(X-w/2-4,Y-T*(b.g?2.3:1.9)-4,w+8,h+8,h);cx.fill();cx.fillStyle='#8fe0ff';cx.beginPath();cx.roundRect(X-w/2,Y-T*(b.g?2.3:1.9),Math.max(h,w*p),h,h/2);cx.fill();
+  if(b.arm)pose(DSPV(b.arm,0),bx,b.y+.25,1.9,1.5)}
+ else{const g=cx.createRadialGradient(X,Y,R*.7,X,Y,R),h=b.ting>0;g.addColorStop(0,'rgba(190,150,255,'+(h?.25:.02)+')');g.addColorStop(1,'rgba(190,150,255,'+(h?.85:.42)+')');cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R,0,TAU);cx.fill();cx.lineWidth=T*(h?.08:.035);cx.strokeStyle=h?'#fff':'rgba(255,255,255,.7)';cx.stroke();if(b.arm){const s=DSPV(b.arm,0);for(let i=0;i<4;i++){const a=temps*.9+i*TAU/4;pose(s,b.x+Math.cos(a)*1.8,b.y-.4+Math.sin(a)*.5,.5,.5)}}}
+ if(f&&!b.arm){cx.fillStyle='#ffd84a';for(let i=0;i<3;i++){const a=temps*3+i*2.1;cx.save();cx.translate((b.x+Math.cos(a)*.8-cam.x)*T,(b.y-(b.g?2.5:2)+Math.sin(a)*.22-cam.y)*T);cx.scale(T/100,T/100);etoile(cx,14,'#ffd84a');cx.restore()}}
+ for(const c of b.cer){const x=(c.x-cam.x)*T,y=(c.y-cam.y)*T,r=T*.62;cx.save();cx.translate(x,y);cx.scale(1,.55);cx.rotate(temps);cx.beginPath();cx.arc(0,0,r,0,TAU);cx.fillStyle='rgba(255,216,74,.4)';cx.fill();cx.lineWidth=T*.06;cx.strokeStyle='#e8a51c';cx.stroke();cx.beginPath();for(let i=0;i<8;i++){const a=i*TAU/7*3;cx.lineTo(Math.cos(a)*r*.85,Math.sin(a)*r*.85)}cx.lineWidth=T*.04;cx.stroke();cx.restore()}
  if(b.ray>0){cx.strokeStyle='rgba(255,236,130,.9)';cx.lineWidth=T*.3*b.ray;cx.lineCap='round';cx.beginPath();cx.moveTo((hr.x+.3-cam.x)*T,(hr.y-.9-cam.y)*T);cx.lineTo((b.x-cam.x)*T,(b.y-1.2-cam.y)*T);cx.stroke();cx.strokeStyle='#fff';cx.lineWidth*=.4;cx.stroke();cx.lineCap='butt'}}
 function dessineTirs(){for(const s of boss.tirs){const x=(s.x-cam.x)*T,y=(s.y-cam.y)*T;cx.beginPath();cx.arc(x,y,T*.24,0,TAU);cx.fillStyle='#4a2f7c';cx.fill();cx.lineWidth=T*.04;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.font='bold '+Math.round(T*.28)+'px Andika';cx.textAlign='center';cx.fillText(s.l,x,y+T*.09)}}
-function barreBoss(){const b=boss,w=Math.min(cv.width*.5,T*6),x=(cv.width-w)/2,y=cv.height-T*.62,h=T*.24;cx.fillStyle=INK;cx.beginPath();cx.roundRect(x-6,y-6,w+12,h+12,h);cx.fill();cx.fillStyle='#e2435f';cx.beginPath();cx.roundRect(x,y,Math.max(h,w*b.hp/b.max),h,h/2);cx.fill();cx.font='bold '+Math.round(T*.26)+'px Andika';cx.textAlign='center';cx.lineWidth=T*.07;cx.strokeStyle='#fff';cx.lineJoin='round';const n=b.g?M.boss[1]:'Gribouillon';cx.strokeText(n,cv.width/2,y-T*.16);cx.fillStyle=INK;cx.fillText(n,cv.width/2,y-T*.16)}
-function fin(){const f=$('#feuille');f.className='page finale';f.innerHTML='';$('#voile').hidden=false;pause++;const p=el('div','port');p.append(portrait('jl',130));const der=NW===10;f.append(p,el('h2','',der?'Tu es un grand magicien !':'Le monde '+NW+' est sauvé !'),el('p','','Dans ce monde, tu as appris <b>'+connusM().length+' mots</b>. Dans ton grimoire, tu as <b>'+connus().length+' mots</b> en tout.'),el('p','',der?'Tu peux retourner dans tous les mondes et gagner tous les chapeaux.':'Une nouvelle page du grimoire s\u2019ouvre : <b>'+titreM(NW+1)+'</b>.'));const l=el('div','barre'),b=el('button','ok','La carte des mondes'),r=el('button','de','Rester ici');b.id='suite';b.type=r.type='button';const x=()=>{$('#voile').hidden=true;f.innerHTML='';pause--};b.onclick=()=>{x();setTimeout(mondes,30)};r.onclick=x;l.append(r,b);f.append(l)}
+function barreBoss(){const b=boss,w=Math.min(cv.width*.5,T*6),x=(cv.width-w)/2,y=cv.height-T*.62,h=T*.24;cx.fillStyle=INK;cx.beginPath();cx.roundRect(x-6,y-6,w+12,h+12,h);cx.fill();cx.fillStyle='#e2435f';cx.beginPath();cx.roundRect(x,y,Math.max(h,w*b.hp/b.max),h,h/2);cx.fill();if(b.g){cx.fillStyle=INK;for(let i=1;i<NIV().ph;i++)cx.fillRect(x+w*i/NIV().ph-1.5,y,3,h)}cx.font='bold '+Math.round(T*.26)+'px Andika';cx.textAlign='center';cx.lineWidth=T*.07;cx.strokeStyle='#fff';cx.lineJoin='round';const n=b.g?M.boss[1]:'Gribouillon';cx.strokeText(n,cv.width/2,y-T*.16);cx.fillStyle=INK;cx.fillText(n,cv.width/2,y-T*.16)}
+// Le diplôme du monde final : le héros au milieu des onze boss
+function diplome(){const k=document.createElement('canvas');k.width=1360;k.height=800;k.className='diplome';const c=k.getContext('2d');c.lineJoin='round';const g=c.createLinearGradient(0,0,0,800);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#ffe9c0');c.fillStyle=g;c.fillRect(0,0,1360,800);LIV.forEach((q,i)=>{c.strokeStyle=q;c.lineWidth=6;c.strokeRect(10+i*7,10+i*7,1340-i*14,780-i*14)});
+ c.textAlign='center';c.fillStyle='#5b35a3';c.font="76px 'Berkshire Swash',Georgia,serif";c.fillText('Diplôme de grand magicien',680,160);c.fillStyle=INK;c.font='34px Andika,sans-serif';c.fillText('Onze mondes sauvés, dix livres réparés, des centaines de mots retrouvés !',680,222);
+ for(let i=1;i<=11;i++){const x=110+(i-1)*114,y=i%2?735:700;c.save();c.translate(x,y);const s=i===11?.27:.36;c.scale(s,s);BOSS[BOSSM(i)[0]](c,{fr:0,fat:1});c.restore()}
+ c.save();c.translate(680,565);c.scale(1.75,1.75);gens(c,hero(),0,0);c.restore();c.save();c.translate(440,540);c.scale(1.25,1.25);hibou(c);c.restore();c.save();c.translate(910,540);c.scale(1.5,1.5);cameleon(c,'#5cc26a');c.restore();for(const[x,y,r]of[[250,330,34],[1110,330,34],[330,440,22],[1030,440,22]]){c.save();c.translate(x,y);etoile(c,r,'#ffd84a');c.restore()}return k}
+function fin(){const f=$('#feuille');f.className='page finale';f.innerHTML='';$('#voile').hidden=false;pause++;const p=el('div',NW===11?'':'port');p.append(NW===11?diplome():portrait('jl',130));const der=NW===11;f.append(p,el('h2','',der?'Le Grimoire magique est complet !':'Le monde '+NW+' est sauvé !'),el('p','',der?'Tu connais <b>'+connus().length+' mots</b> et tu as <b>'+S.et+' étoiles</b>. Le 11e monde est sauvé !':'Dans ce monde, tu as appris <b>'+connusM().length+' mots</b>. Dans ton grimoire, tu as <b>'+connus().length+' mots</b> en tout.'),el('p','',der?'Tu peux retourner dans tous les mondes, lire tous les livres et gagner tous les chapeaux.':'Une nouvelle page du grimoire s\u2019ouvre : <b>'+titreM(NW+1)+'</b>.'));const l=el('div','barre'),b=el('button','ok','La carte des mondes'),r=el('button','de','Rester ici');b.id='suite';b.type=r.type='button';const x=()=>{$('#voile').hidden=true;f.innerHTML='';pause--};b.onclick=()=>{x();setTimeout(mondes,30)};r.onclick=x;l.append(r,b);f.append(l)}
 
 // ---------- Mouvement ----------
 const libre=(x,y)=>{const r=.27;for(const[a,b]of[[-r,-.22],[r,-.22],[-r,.08],[r,.08]]){const X=Math.floor(x+a),Y=Math.floor(y+b);if(X<0||Y<0||X>=W||Y>=H||SOL[Y*W+X])return false}if(boss&&(x<boss.x0||x>boss.x1||y<boss.y0||y>boss.y1))return false;return true};
-function chemin(tx,ty){const s=Math.floor(hr.y)*W+Math.floor(hr.x);const buts=new Set();let r=0;for(;r<4&&!buts.size;r++)for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const X=Math.floor(tx)+x,Y=Math.floor(ty)+y;if(X>=0&&Y>=0&&X<W&&Y<H&&!SOL[Y*W+X]&&Math.hypot(X+.5-tx,Y+.6-ty)<r+.2)buts.add(Y*W+X)}
+function chemin(tx,ty,pres){const s=Math.floor(hr.y)*W+Math.floor(hr.x);const buts=new Set();let r=0;for(;r<4&&!buts.size;r++)for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const X=Math.floor(tx)+x,Y=Math.floor(ty)+y;if(X>=0&&Y>=0&&X<W&&Y<H&&!SOL[Y*W+X]&&Math.hypot(X+.5-tx,Y+.6-ty)<r+.2)buts.add(Y*W+X)}
  const p=new Int32Array(W*H).fill(-1),q=[s];p[s]=s;let g=-1;for(let k=0;k<q.length;k++){const i=q[k];if(buts.has(i)){g=i;break}const x=i%W,y=i/W|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const X=x+a,Y=y+b,j=Y*W+X;if(X<0||Y<0||X>=W||Y>=H||p[j]>=0||SOL[j])continue;if(a&&b&&(SOL[y*W+X]||SOL[Y*W+x]))continue;p[j]=i;q.push(j)}}
+ if(g<0&&pres){let m=1e9;for(const i of q){const d=Math.hypot(i%W+.5-tx,(i/W|0)+.6-ty);if(d<m){m=d;g=i}}}
  if(g<0)return null;const l=[];while(g!==s){l.push([g%W+.5,(g/W|0)+.6]);g=p[g]}return l.reverse()}
-function maj(dt){temps+=dt;for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.v-=dt*.9;p.a+=dt*2}parts=parts.filter(p=>p.v>0);if(boss&&boss.ray>0)boss.ray-=dt;
+function maj(dt){temps+=dt;for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.v-=dt*.9;if(!p.fixe)p.a+=dt*2}parts=parts.filter(p=>p.v>0);if(boss&&boss.ray>0)boss.ray-=dt;
  if(onde){onde.r+=dt*11;if(onde.r>34&&onde.ok){const f=onde.ok;onde.ok=null;f()}}
  if(pause||busy){hr.m=0}else{
   let dx=0,dy=0;if(joy&&joy.actif){dx=joy.dx;dy=joy.dy}if(keys.ArrowLeft)dx--;if(keys.ArrowRight)dx++;if(keys.ArrowUp)dy--;if(keys.ArrowDown)dy++;if(dx||dy){chem=null;cible=null}
@@ -2628,14 +3059,21 @@ function maj(dt){temps+=dt;for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+
   const l=Math.hypot(dx,dy);if(l>.12){const k=v*dt*Math.min(1,l<1&&joy?Math.max(.45,l):1)/l,a=dx*k,b=dy*k;const ox=hr.x,oy=hr.y;if(libre(hr.x+a,hr.y))hr.x+=a;if(libre(hr.x,hr.y+b))hr.y+=b;if(chem&&hr.x===ox&&hr.y===oy){hr.bl=(hr.bl||0)+dt;if(hr.bl>.3){chem=null;hr.bl=0}}else hr.bl=0;hr.m=1;hr.d=Math.abs(dx)>Math.abs(dy)*1.05?(dx<0?1:2):dy<0?3:0}else if(!chem)hr.m=0;
   if(hr.inv>0)hr.inv-=dt;
   const gd=Math.hypot(hr.x-ga.x,hr.y-ga.y);if(gd>9){ga.x=hr.x-.6;ga.y=hr.y}else if(gd>1.05){const k=Math.min(1,dt*(gd>2.5?5.5:3.6)/gd);ga.x+=(hr.x-ga.x)*k;ga.y+=(hr.y-ga.y)*k;ga.d=hr.x>ga.x?1:-1}
-  for(const g of gribs){const d=Math.hypot(hr.x-g.x,hr.y-g.y);g.n-=dt;if(d<3.6&&hr.inv<=0){const k=NIV().vit/d;g.vx=(hr.x-g.x)*k;g.vy=(hr.y-g.y)*k}else if(g.n<=0){g.n=1+Math.random()*2;const a=Math.random()*TAU;g.vx=Math.cos(a)*.8;g.vy=Math.sin(a)*.8}const X=g.x+g.vx*dt,Y=g.y+g.vy*dt;if(!SOL[Math.floor(Y)*W+Math.floor(X)]&&zone(X,Y)===g.z){g.x=X;g.y=Y}else g.n=0;if(d<.6&&hr.inv<=0&&!recherche&&!boss){duel(g);break}}
+  {const d=Math.hypot(ga.x-co.x,ga.y-co.y);if(d>9){co.x=ga.x-.5;co.y=ga.y}else if(d>.95){const k=Math.min(1,dt*(d>2.4?5.5:3.4)/d);co.d=ga.x>co.x?1:-1;co.x+=(ga.x-co.x)*k;co.y+=(ga.y-co.y)*k}}
+  majEclairs(dt);
+  for(const g of gribs){const d=Math.hypot(hr.x-g.x,hr.y-g.y);if(g.dort>0){g.dort-=dt;if(d<.6&&!recherche&&!boss){duel(g);break}continue}g.n-=dt;if(d<3.6&&hr.inv<=0){const k=NIV().vit/d;g.vx=(hr.x-g.x)*k;g.vy=(hr.y-g.y)*k}else if(g.n<=0){g.n=1+Math.random()*2;const a=Math.random()*TAU;g.vx=Math.cos(a)*.8;g.vy=Math.sin(a)*.8}const X=g.x+g.vx*dt,Y=g.y+g.vy*dt;if(!SOL[Math.floor(Y)*W+Math.floor(X)]&&zone(X,Y)===g.z){g.x=X;g.y=Y}else g.n=0;if(d<.6&&hr.inv<=0&&!recherche&&!boss){duel(g);break}}
   if(boss)majBoss(dt);else{if(NW===4&&!S.done.mb&&S.done.jl4&&!fini(4)&&pretPont()&&hr.x>38.5&&hr.x<43&&hr.y>33.8&&hr.y<37)entreBoss(false);if(!S.done.bossG&&fini(NZ-1)&&S.done['jl'+NZ]&&M.arene.entree())entreBoss(true)}
+  if(!boss&&!busy)brouillard();
   const z=zone(hr.x,hr.y);if(!boss&&SON.air!==M.air(z)){SON.air=M.air(z);SON.pas=0}
   // fontaine : tous les cœurs
-  if(S.vie<5&&Math.hypot(hr.x-M.soin[0],hr.y-M.soin[1])<1.9){S.vie=5;SON.fx('coffre');eclat(hr.x,hr.y-1,12);hud()}
+  if(S.vie<vmax()&&Math.hypot(hr.x-M.soin[0],hr.y-M.soin[1])<1.9){S.vie=vmax();SON.fx('coffre');eclat(hr.x,hr.y-1,12);hud()}
  }
- const mx=Math.max(0,W-vue.w),my=Math.max(0,H-vue.h),vx=boss?Math.max(hr.x-vue.w*.36,Math.min(hr.x+vue.w*.36,(hr.x+boss.x)/2)):hr.x,vy=boss?Math.max(hr.y+1.3-vue.h*.5,Math.min(hr.y+vue.h*.36,(hr.y+boss.y-3.6)/2)):hr.y-.6,cX=Math.max(0,Math.min(mx,vx-vue.w/2)),cY=Math.max(-.6,Math.min(my,vy-vue.h/2)),k=Math.min(1,dt*7);cam.x+=(cX-cam.x)*k;cam.y+=(cY-cam.y)*k}
-let der=0;function boucle(t){requestAnimationFrame(boucle);const dt=Math.min(.05,(t-der)/1000||0);der=t;if(!J.on)return;maj(dt);dessine();$('#agir').classList.toggle('pret',!!(!pause&&!busy&&proche()));if(joy&&joy.actif&&!pause){const j=$('#joy');j.hidden=false;j.style.transform='translate('+(joy.x0-60)+'px,'+(joy.y0-60)+'px)';j.firstElementChild.style.transform='translate('+joy.dx*36+'px,'+joy.dy*36+'px)'}else $('#joy').hidden=true}
+ const rg=boss&&regard(boss),mx=Math.max(0,W-vue.w),my=Math.max(0,H-vue.h),vx=rg?rg[0]:boss?Math.max(hr.x-vue.w*.36,Math.min(hr.x+vue.w*.36,(hr.x+boss.x)/2)):hr.x,vy=rg?rg[1]:boss?Math.max(hr.y+1.3-vue.h*.5,Math.min(hr.y+vue.h*.36,(hr.y+boss.y-3.6)/2)):hr.y-.6,cX=Math.max(0,Math.min(mx,vx-vue.w/2)),cY=Math.max(-.6,Math.min(my,vy-vue.h/2)),k=Math.min(1,dt*7);cam.x+=(cX-cam.x)*k;cam.y+=(cY-cam.y)*k}
+// Devant le brouillard : Jean-Lou ouvre l'arène, ou Gaston explique ce qui manque
+function brouillard(){let m=9;for(const[x,y]of brumes())m=Math.min(m,Math.hypot(x-hr.x,y-hr.y));if(m>2.4){M.bru=0;return}if(m>1.45||M.bru)return;M.bru=1;const z=courante();
+ const f=z===NZ&&fini(NZ-1)&&!S.done['jl'+NZ]?()=>jeanLou(NZ):!S.done['jl'+z]?()=>say([['ga','Le brouillard bloque le passage. Va d\u2019abord parler à Jean-Lou.','Der Nebel versperrt den Weg. Sprich zuerst mit Jean-Lou.']]):()=>say([['ga',requis(z).every(e=>S.done[e.id])?'Le brouillard bloque le passage. Retourne voir Jean-Lou, il a des questions pour toi.':'Le brouillard bloque le passage. Il y a encore des choses à faire ici : suis les points d\u2019exclamation !',requis(z).every(e=>S.done[e.id])?'Der Nebel versperrt den Weg. Geh zurück zu Jean-Lou, er hat Fragen für dich.':'Der Nebel versperrt den Weg. Hier gibt es noch etwas zu tun: Folge den Ausrufezeichen!']]);
+ busy=true;hr.m=0;chem=null;joy=null;void f().finally(()=>{busy=false;hud()})}
+let der=0;function boucle(t){requestAnimationFrame(boucle);const dt=Math.min(.05,(t-der)/1000||0);der=t;if(!J.on)return;maj(dt);dessine();{const A=$('#agir'),p=!pause&&!busy&&proche(),g=!!boss&&(boss.mode==='gel'||!!cibleB(boss)||!!(boss.mode==='fat'&&boss.bo&&boss.bo.d>0&&Math.hypot(boss.bo.x-hr.x,boss.bo.y-hr.y+.6)<2.1)),t=p?'A':'🪄';if(A.textContent!==t)A.textContent=t;A.classList.toggle('pret',!!p||g);A.classList.toggle('bag',!p&&!g)}if(joy&&joy.actif&&!pause){const j=$('#joy');j.hidden=false;j.style.transform='translate('+(joy.x0-60)+'px,'+(joy.y0-60)+'px)';j.firstElementChild.style.transform='translate('+joy.dx*36+'px,'+joy.dy*36+'px)'}else $('#joy').hidden=true}
 setInterval(()=>SON.tic(),120);setInterval(()=>{if(J.on&&!busy&&!pause)sauve()},8000);
 
 // ---------- Plan du village ----------
@@ -2650,13 +3088,13 @@ cv.addEventListener('pointerdown',e=>{if(!J.on||pause)return;e.preventDefault();
 cv.addEventListener('pointermove',e=>{if(!joy||joy.id!==e.pointerId)return;let x=e.clientX-joy.x0,y=e.clientY-joy.y0;const d=Math.hypot(x,y);if(d>12)joy.actif=true;const m=Math.max(d,52);joy.dx=x/m;joy.dy=y/m});
 const lache=e=>{if(!joy||joy.id!==e.pointerId)return;const j=joy;joy=null;if(e.type==='pointerup'&&!j.actif&&!busy&&!pause){const[x,y]=versCase(e.clientX,e.clientY);touche(x,y)}};
 cv.addEventListener('pointerup',lache);cv.addEventListener('pointercancel',lache);
-function touche(x,y){let b=null,m=1;for(const e of ENT){if(!visible(e))continue;if(S.done[e.id]&&!PARLE.includes(e.t)&&!(recherche&&['course','objet'].includes(recherche.t)&&e.t==='enseigne'))continue;if(e.t==='cachette'&&!recherche)continue;let d;if(e.obj)d=Math.abs(x-e.bx)<.8&&y<e.by+.3&&y>e.by-1.7?.4:9;else if(e.bat)d=Math.abs(x-e.bx)<e.bat.l/2&&y<e.by+.6&&y>e.by-3.4?.5:9;else d=Math.hypot(x-(e.bx||e.x),y-((e.by||e.y)-.6));if(d<m){m=d;b=e}}cible=b;const tx=b?b.x:x,ty=b?b.y:y;if(b&&Math.hypot(b.x-hr.x,b.y-hr.y)<1.2){cible=null;agir(b);return}chem=chemin(tx,ty)}
-$('#agir').onclick=()=>agir(proche());
-addEventListener('keydown',e=>{if(!J.on)return;if(!$('#voile').hidden&&KH&&!e.ctrlKey&&!e.metaKey&&!$('#suite')){if(e.key==='Backspace'||e.key==='Enter'||e.key.length===1){if(e.key==='Enter'&&document.activeElement&&document.activeElement.tagName==='BUTTON'&&document.activeElement.id!=='valide')return;e.preventDefault();KH(e.key)}return}if(pause)return;const k={w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'}[e.key]||e.key;if(k.startsWith('Arrow')){keys[k]=1;e.preventDefault()}if(e.key===' '||e.key==='Enter'){e.preventDefault();agir(proche())}if(e.key==='g')grimoire()});
+function touche(x,y){if(boss&&boss.mode==='fat'&&MEC[boss.mec].viser){const h=hautC(boss);let b=null,m=boss.mec==='lettres'||boss.mec==='phrase'?.8:1.2;for(const s of boss.cib){if(s.fait)continue;const d=Math.hypot(x-s.x,y-s.y+h);if(d<m){m=d;b=s}}if(b){if(Math.hypot(b.x-hr.x,b.y-hr.y)<6)baguette(b);else chem=chemin(b.x,b.y+1,1);return}}for(const q of boss?[boss]:gribs)if(Math.hypot(x-q.x,y-q.y+(q===boss?1:.4))<(q===boss?1.5:.6)&&!(q.dort>0)){if(Math.hypot(q.x-hr.x,q.y-hr.y)<3.3)baguette();else chem=chemin(q.x,q.y+1);return}let b=null,m=1;for(const e of ENT){if(!visible(e))continue;if(S.done[e.id]&&!PARLE.includes(e.t)&&!(recherche&&['course','objet'].includes(recherche.t)&&e.t==='enseigne'))continue;if(e.t==='cachette'&&!recherche)continue;let d;if(e.obj)d=Math.abs(x-e.bx)<.8&&y<e.by+.3&&y>e.by-1.7?.4:9;else if(e.bat)d=Math.abs(x-e.bx)<e.bat.l/2&&y<e.by+.6&&y>e.by-3.4?.5:9;else d=Math.hypot(x-(e.bx||e.x),y-((e.by||e.y)-.6));if(d<m){m=d;b=e}}cible=b;const tx=b?b.x:x,ty=b?b.y:y;if(b&&Math.hypot(b.x-hr.x,b.y-hr.y)<1.2){cible=null;agir(b);return}chem=chemin(tx,ty,1)}
+const frappe=()=>{const p=proche();p?agir(p):baguette()};$('#agir').onclick=frappe;$('#potion').onclick=boit;
+addEventListener('keydown',e=>{if(!J.on)return;if(!$('#voile').hidden&&KH&&!e.ctrlKey&&!e.metaKey&&!$('#suite')){if(e.key==='Backspace'||e.key==='Enter'||e.key.length===1){if(e.key==='Enter'&&document.activeElement&&document.activeElement.tagName==='BUTTON'&&document.activeElement.id!=='valide')return;e.preventDefault();KH(e.key)}return}if(pause)return;const k={w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'}[e.key]||e.key;if(k.startsWith('Arrow')){keys[k]=1;e.preventDefault()}if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)frappe()}if(e.key==='g')grimoire();if(e.key==='p')boit()});
 addEventListener('keyup',e=>{delete keys[{w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'}[e.key]||e.key]});addEventListener('blur',()=>{keys={};joy=null});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(taille,120)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sauve()});
-$('#livre').onclick=()=>{if(!pause&&!busy)grimoire()};
+$('#bout').onclick=()=>{if(!pause&&!busy)grimoire('chap')};$('#livre').onclick=()=>{if(!pause&&!busy)grimoire()};
 const majSon=()=>{$('#son').classList.toggle('actif',OPT.son);$('#son').setAttribute('aria-pressed',OPT.son);$('#voix').classList.toggle('actif',OPT.voix);$('#voix').setAttribute('aria-pressed',OPT.voix)};
 $('#son').onclick=()=>{OPT.son=!OPT.son;SON.init();if(SON.c)SON.c.resume();majSon();SON.fx('juste')};$('#voix').onclick=()=>{OPT.voix=!OPT.voix;majSon();if(OPT.voix)lire('Je lis les textes pour toi.')};
 $('#maison').onclick=()=>{if(busy||pause)return;sauve();mondes()};
@@ -2666,21 +3104,22 @@ const nbM=(d,n)=>{const q=d.m[n];return q?Object.keys(q.done).filter(k=>/^fin\d$
 const zonesM=n=>n===4?6:4,gagneM=(d,n)=>!!(d.m[n]&&d.m[n].done.bossG);
 function toile(fn,t){const p=document.createElement('canvas');p.width=p.height=160;const x=p.getContext('2d');x.lineJoin='round';x.setTransform(1.1,0,0,1.1,80,184);fn(x);return p}
 function ecran(titre,sous){J.on=false;recherche=null;boss=null;$('#accueil').hidden=false;$('#hud').hidden=true;$('#dlg').hidden=true;$('#accueil h1').textContent=titre;$('#accueil .sous').textContent=sous;$('#accueil').scrollTop=0;const c=$('#cases');c.className='';c.innerHTML='';return c}
-function accueil(){const c=ecran('Le Grimoire magique','Le Grand Effaceur vole les mots de tes livres. À toi de les sauver !');for(let n=1;n<=1;n++){const d=lireCase(n),b=el('button','case');b.type='button';b.dataset.n=n;b.append(toile(x=>{if(d)gens(x,hero(d.chap,d.peau),0,0);else{x.globalAlpha=.3;gens(x,hero(0,0),0,0)}}),el('b','','Grimoire '+n),el('small','',d?Object.keys(d.mots).length+' mots · '+[1,2,3,4,5,6,7,8,9,10].filter(i=>gagneM(d,i)).length+'/10 mondes':'Nouvelle partie'));b.onclick=()=>{SON.fx('clic');d?mondes(n,d):choisir(n)};
+function accueil(){const c=ecran('Le Grimoire magique','Le Grand Effaceur vole les mots de tes livres. À toi de les sauver !');for(let n=1;n<=1;n++){const d=lireCase(n),b=el('button','case');b.type='button';b.dataset.n=n;b.append(toile(x=>{if(d)gens(x,hero(d.chap,d.peau),0,0);else{x.globalAlpha=.3;gens(x,hero(0,0),0,0)}}),el('b','','Grimoire '+n),el('small','',d?Object.keys(d.mots).length+' mots · '+nbBoss(d)+'/11 mondes':'Nouvelle partie'));b.onclick=()=>{SON.fx('clic');d?mondes(n,d):choisir(n)};
  if(!d){c.append(b);continue}const r=el('button','raz','Recommencer');r.type='button';r.onclick=()=>{if(r.dataset.sur){try{localStorage.removeItem(CLE+n)}catch(e){}delete memoire[n];accueil()}else{r.dataset.sur=1;r.textContent='Tout effacer ?'}};const w=el('div','');w.append(b,r);c.append(w)}}
 function choisir(n){const c=ecran('Le Grimoire magique','Qui es-tu ? Choisis ton personnage.'),g=el('div','peaux');PEAUX.forEach((_,i)=>{const b=el('button','case');b.type='button';b.dataset.p=i;b.setAttribute('aria-label','Personnage '+(i+1));b.append(toile(x=>gens(x,hero(0,i),0,0)));b.onclick=()=>{SON.fx('clic');const d=neuf();d.peau=i;livreClasse(n,d)};g.append(b)});c.append(g)}
-function livreClasse(n,d){const c=ecran('Le Grimoire magique','Quel livre lis-tu en classe ?');c.className='livres';for(let i=1;i<=10;i++){const b=el('button','livreb','<b>Livre '+i+'</b><small>'+titreM(i)+'</small>');b.type='button';b.dataset.l=i;b.onclick=()=>{d.ouv=d.dernier=i;slot=n;S=d;memoire[n]=d;try{localStorage.setItem(CLE+n,JSON.stringify(d))}catch(e){}mondes(n,d)};c.append(b)}c.append(el('p','note','Les livres d\u2019avant sont ouverts aussi. <span lang="de">Die Bücher davor sind auch offen.</span>'))}
+function livreClasse(n,d){const c=ecran('Le Grimoire magique','Quel livre lis-tu en classe ?');c.className='livres';for(let i=1;i<=10;i++){const b=el('button','livreb','<b>Livre '+i+'</b><small>'+titreM(i)+'</small>');b.type='button';b.dataset.l=i;b.onclick=()=>{d.ouv=d.dernier=d.dep=i;slot=n;S=d;memoire[n]=d;try{localStorage.setItem(CLE+n,JSON.stringify(d))}catch(e){}mondes(n,d)};c.append(b)}c.append(el('p','note','Les livres d\u2019avant sont ouverts aussi. <span lang="de">Die Bücher davor sind auch offen.</span>'))}
 // La carte des dix mondes : une petite scène par monde, avec son boss
-const SCENE={1:['#fdeec4','#e8bd84',['tableauN',150,150,.62],['cubes',262,176,.6]],2:['#bfe8ff','#8bcb66',['chapiteau',82,150,.5],['bouquetB',258,172,.62]],3:['#2f3f7c','#4f957e',['maisonN',84,150,.62],['lanterne',262,172,.75]],4:['#bfe8ff','#8bcb66',['maisonA',80,150,.6],['kiosque',250,154,.55]],5:['#ffe3ee','#ffb8d0',['maisonPain',84,152,.52],['glaceG',260,174,.62]],6:['#d6ecff','#cfc4c1',['chateauF',110,142,.42],['sapinN',264,172,.8]],7:['#dff3ff','#6dc257',['tribune',150,138,.5],['noteG',266,174,.6]],8:['#c9f1f7','#a9dbe4',['toboggE',70,152,.52],['canardG',256,172,.42]],9:['#ffe0c2','#aed572',['tourH',62,156,.42],['arbreC',256,162,.52]],10:['#ffe7b0','#d9ce69',['grange',86,146,.45],['acacia',250,164,.5]]};
+const SCENE={1:['#fdeec4','#e8bd84',['tableauN',150,150,.62],['cubes',262,176,.6]],2:['#bfe8ff','#8bcb66',['chapiteau',82,150,.5],['bouquetB',258,172,.62]],3:['#2f3f7c','#4f957e',['maisonN',84,150,.62],['lanterne',262,172,.75]],4:['#bfe8ff','#8bcb66',['maisonA',80,150,.6],['kiosque',250,154,.55]],5:['#ffe3ee','#ffb8d0',['maisonPain',84,152,.52],['glaceG',260,174,.62]],6:['#d6ecff','#cfc4c1',['chateauF',110,142,.42],['sapinN',264,172,.8]],7:['#dff3ff','#6dc257',['tribune',150,138,.5],['noteG',266,174,.6]],8:['#c9f1f7','#a9dbe4',['toboggE',70,152,.52],['canardG',256,172,.42]],9:['#ffe0c2','#aed572',['tourH',62,156,.42],['arbreC',256,162,.52]],10:['#ffe7b0','#d9ce69',['grange',86,146,.45],['acacia',250,164,.5]],11:['#d9ccff','#8f7fd0',['portail',66,150,.56],['livreG',258,176,.36]]};
 function sceneM(i,ou,g){const p=document.createElement('canvas');p.width=320;p.height=200;const x=p.getContext('2d');x.lineJoin='round';const q=SCENE[i];x.fillStyle=ou?q[0]:'#cfc3e2';x.fillRect(0,0,320,200);x.fillStyle=ou?q[1]:'#a899c4';x.beginPath();x.ellipse(160,212,240,86,0,0,TAU);x.fill();if(!ou){x.font='bold 110px Andika';x.textAlign='center';x.fillStyle='#7d6f98';x.fillText('?',160,140);return p}
- for(const[k,a,b,s]of q.slice(2)){x.save();x.translate(a,b);x.scale(s,s);PIECE[k][5](x,{v:1,fr:0});x.restore()}x.save();x.translate(170,190);x.scale(.44,.44);if(g){x.globalAlpha=.35}BOSS[BOSSM(i)[0]](x,{fr:0,fat:g});x.restore();if(g){x.save();x.translate(170,110);etoile(x,46,'#ffd84a');x.restore()}return p}
-function mondes(n,d){if(d){slot=n;S=d}const c=ecran('Les dix mondes','Touche un monde pour y entrer.');c.className='iles';for(let i=1;i<=10;i++){const ou=i<=S.ouv,g=gagneM(S,i),b=el('button','ile'+(g?' gagne':ou?'':' ferme')+(i===S.ouv&&!g?' ici':''));b.type='button';b.dataset.m=i;b.disabled=!ou;const im=sceneM(i,ou,g);
-  b.append(im,el('b','',i+'. '+(ou?titreM(i):'???')),el('small','niv','★'.repeat(Math.ceil(i/2))+'<i>'+'★'.repeat(5-Math.ceil(i/2))+'</i>'),el('small','',!ou?'Fermé':g?'Sauvé !':nbM(S,i)+'/'+zonesM(i)+' lieux'));b.onclick=()=>{SON.fx('clic');entre(i)};c.append(b)}
+ for(const[k,a,b,s]of q.slice(2)){x.save();x.translate(a,b);x.scale(s,s);PIECE[k][5](x,{v:1,fr:0});x.restore()}x.save();x.translate(170,190);x.scale(i===11?.34:.44,i===11?.34:.44);if(g){x.globalAlpha=.35}BOSS[BOSSM(i)[0]](x,{fr:0,fat:g});x.restore();if(g){x.save();x.translate(170,110);etoile(x,46,'#ffd84a');x.restore()}return p}
+function mondes(n,d){if(d){slot=n;S=d}const c=ecran('Les onze mondes','Touche un monde pour y entrer.');c.className='iles';for(let i=1;i<=11;i++){const ou=i<=S.ouv,g=gagneM(S,i),b=el('button','ile'+(g?' gagne':ou?'':' ferme')+(i===S.ouv&&!g?' ici':'')+(i===11?' final':''));b.type='button';b.dataset.m=i;b.disabled=!ou;const im=sceneM(i,ou,g);
+  b.append(im,el('b','',i+'. '+(ou?titreM(i):'???')),el('small','niv',i===11?'★★★★★★ Le monde final':'★'.repeat(Math.ceil(i/2))+'<i>'+'★'.repeat(5-Math.ceil(i/2))+'</i>'),el('small','',!ou?(i===11?'Bats le boss du monde 10.':'Fermé'):g?'Sauvé !':nbM(S,i)+'/'+zonesM(i)+' lieux'));b.onclick=()=>{SON.fx('clic');entre(i)};c.append(b)}
  const l=el('div','sousile');const r=el('button','raz','Mon grimoire');r.type='button';r.onclick=accueil;l.append(r);c.append(l)}
 function entre(n){const w=S.m[n]||{done:{}};S.done=w.done||{};S.crs=w.crs;S.cch=w.cch;S.bp=w.bp;charger(n);demarre(w)}
-function demarre(w){recherche=null;boss=null;parts=[];chem=null;joy=null;onde=null;passages();[hr.x,hr.y]=w.x&&w.done&&w.done.jl1?[w.x,w.y]:M.dep;if(SOL[Math.floor(hr.y)*W+Math.floor(hr.x)])[hr.x,hr.y]=M.dep;hr.d=0;hr.inv=1;ga.x=hr.x-.8;ga.y=hr.y;cam.x=Math.max(0,hr.x-vue.w/2);cam.y=Math.max(0,hr.y-vue.h/2);$('#accueil').hidden=true;$('#hud').hidden=false;J.on=true;S.vie=Math.max(1,S.vie);sols.clear();ART.m.clear();semer();hud();SON.fx('sort');sauve()}
+function demarre(w){recherche=null;boss=null;parts=[];chem=null;joy=null;onde=null;passages();[hr.x,hr.y]=w.x&&w.done&&w.done.jl1?[w.x,w.y]:M.dep;if(SOL[Math.floor(hr.y)*W+Math.floor(hr.x)])[hr.x,hr.y]=M.dep;hr.d=0;hr.inv=1;ga.x=hr.x-.8;ga.y=hr.y;co.x=hr.x-1.5;co.y=hr.y;defi=null;cam.x=Math.max(0,hr.x-vue.w/2);cam.y=Math.max(0,hr.y-vue.h/2);$('#accueil').hidden=true;$('#hud').hidden=false;J.on=true;S.vie=Math.max(1,Math.min(vmax(),S.vie));sols.clear();ART.m.clear();semer();hud();SON.fx('sort');sauve();eclairs=[];hr.sw=0;if(S.done.jl1&&!S.bag)setTimeout(()=>{if(J.on&&!busy&&!pause)void donneBaguette()},400)}
 // Pour l'enseignant : appui de 3 secondes sur le titre = tous les mondes ouverts
-let tient;const h1=$('#accueil h1');h1.addEventListener('pointerdown',()=>{if($('#cases').className!=='iles')return;tient=setTimeout(()=>{S.ouv=10;memoire[slot]=S;try{localStorage.setItem(CLE+slot,JSON.stringify(S))}catch(e){}SON.fx('monde');mondes()},3000)});for(const t of['pointerup','pointerleave','pointercancel'])h1.addEventListener(t,()=>clearTimeout(tient));
+let tient;const h1=$('#accueil h1');h1.addEventListener('pointerdown',()=>{if($('#cases').className!=='iles')return;tient=setTimeout(()=>{S.ouv=11;memoire[slot]=S;try{localStorage.setItem(CLE+slot,JSON.stringify(S))}catch(e){}SON.fx('monde');mondes()},3000)});for(const t of['pointerup','pointerleave','pointercancel'])h1.addEventListener(t,()=>clearTimeout(tient));
+{const c=$('#potion canvas').getContext('2d');c.lineJoin='round';c.setTransform(1.3,0,0,1.3,52,60);potionD(c)}
 taille();majSon();{const d=QUI==="p"?ouvreTout(lireCase(1)||neuf()):lireCase(1);d?mondes(1,d):choisir(1)}grSend();requestAnimationFrame(boucle);if(document.fonts)document.fonts.ready.then(()=>{ART.m.clear();sols.clear()});
 
 </script></body></html>
