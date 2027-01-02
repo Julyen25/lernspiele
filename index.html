@@ -50,7 +50,7 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800}
 iframe{flex:1;width:100%;border:0;position:relative}#attente{position:absolute;inset:45% 0 auto;text-align:center;color:#fff;font-size:22px;margin:0}
 @media(max-width:960px){#jeux{grid-template-columns:repeat(2,minmax(0,1fr))}.jeu b{font-size:25px}}
 @media(max-width:620px){#jeux{grid-template-columns:1fr}.jeu{display:grid;grid-template-columns:40% 1fr;padding:0;align-content:center}.jeu img{grid-row:1/5;height:100%;aspect-ratio:1/1}#noms{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#noms button{font-size:17px}}
-@media(min-width:961px){#jeux{grid-template-columns:repeat(5,minmax(0,1fr))}}</style>
+@media(min-width:961px){#jeux{grid-template-columns:repeat(3,minmax(0,1fr))}.jeu img{aspect-ratio:2/1;object-position:50% 40%}}</style>
 </head>
 <body>
 <main class="ecran" id="qui">
@@ -97,6 +97,7 @@ const JEUX=[
  {k:"grimoire",f:"grimoire.html",h:i=>"#g"+i,t:"Le Grimoire magique",d:"Französisch",r:"Français"},
  {k:"detektei",f:"detektei.html",h:i=>"#g"+i,t:"Detektei Dachs",d:"Deutsch",r:"Allemand"},
 /*BOSS*/ {k:"boss",f:"boss.html",h:i=>"#g"+i,t:"Alle gegen den Boss",d:"Alle zusammen, mit der Tafel",r:"Toute la classe ensemble, avec le tableau"},/*FIN*/
+/*SCHLOSS*/ {k:"schloss",f:"schloss.html",h:i=>"#g"+i,t:"Escape Game",d:"Knobeln, allein oder zu zweit",r:"Maths et logique, seul ou à deux"},/*FIN*/
  {k:"lernspiele",f:"lernspiele.html",h:i=>"#s"+String(i==="g"?N+1:i==="p"?99:i==="q"?N+2:i).padStart(2,"0"),t:"Lernspiele",d:"Üben mit Erklärungen",r:"S’entraîner avec des explications"}];
 let moi=null,jeu=null,cadre=null;
 const garde=()=>{try{sessionStorage.setItem("lsc32_ici",JSON.stringify({m:moi&&moi.id,j:jeu&&jeu.k}))}catch(e){}};
@@ -141,7 +142,7 @@ function fusion(j,a,b){const[p,s]=AVANCE[j](b)>AVANCE[j](a)?[b,a]:[a,b],o={...s,
  if(j==="grimoire"){for(const k of["ouv","et"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.mots=plus(p.mots,s.mots);o.chaps=liste(p.chaps,s.chaps);if(p.lus||s.lus)o.lus=plus(p.lus,s.lus);o.m={...obj(s.m),...obj(p.m)};for(const n in o.m){const x=obj(p.m)[n],y=obj(s.m)[n];if(x&&y)o.m[n]={...x,done:plus(x.done,y.done)}}o.done=(o.m[o.dernier]||{}).done||{}}
  if(j==="detektei"){for(const k of["k","t","fin","alles"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.f=plus(p.f,s.f);o.b=liste(p.b,s.b);o.sachen=liste(p.sachen,s.sachen);if(p.lager||s.lager)o.lager=liste(p.lager,(s.lager||[]).filter(x=>!(p.sachen||[]).includes(x)));o.r={...obj(s.r),...obj(p.r)};o.det=p.det||s.det||null}
  /* Escape Game : une salle refaite en plus difficile (lv) remplace l'ancienne ; à égalité, on réunit ; l'argent suit la partie la plus avancée */
- if(j==="schloss"){for(const k of["t","intro","fin"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.hab=liste(p.hab,s.hab);o.st={...obj(s.st),...obj(p.st)};for(const k in o.st)o.st[k]=rang(obj(p.st)[k],obj(s.st)[k]);
+ if(j==="schloss"){for(const k of["t","intro","fin","intro2","fin2"])o[k]=Math.max(+p[k]||0,+s[k]||0);o.hab=liste(p.hab,s.hab);o.st={...obj(s.st),...obj(p.st)};for(const k in o.st)o.st[k]=rang(obj(p.st)[k],obj(s.st)[k]);
   o.r={...obj(s.r),...obj(p.r)};for(const n in o.r){const x=obj(p.r)[n],y=obj(s.r)[n];if(!x||!y)continue;const lx=+x.lv||0,ly=+y.lv||0;o.r[n]=lx!==ly?(lx>ly?x:y):{...y,...x,...Object.fromEntries(["auf","f","war"].filter(k=>k in x||k in y).map(k=>[k,Math.max(+x[k]||0,+y[k]||0)])),g:rang(x.g,y.g),c:plus(x.c,y.c)}}}
  if(j==="lernspiele"){o.s=[...new Map([...(s.s||[]),...(p.s||[])].map(x=>[x.id,x])).values()].sort((x,y)=>x.t-y.t).slice(-3000);o.w=plus(p.w,s.w)}
  return o}
@@ -180,7 +181,7 @@ function chiffre(k){if(k==="x"){saisi=saisi.slice(0,-1);return points()}if(saisi
 function choix(g){ferme();moi=g;garde();$("#partie").hidden=g.id!=="p";$("#pmsg").textContent="";$("#salut").textContent="Hallo "+g.n+"! "+g.a;montre("choix");dit("");if(!encours[g.id+"/"+dernierJeu])demande(g.id)}
 /* les jeux arrivent déjà pendant que l'enfant choisit ; Tower Defense, le plus lourd à ouvrir, en premier */
 /* numéro de version de chaque jeu (versions.json, jamais gardé en mémoire) : une mise à jour arrive tout de suite sur les appareils */
-let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "55373548", "lernspiele.html": "86665704", "boss.html": "96d54030"};const adr=f=>V[f]?f+"?v="+V[f]:f;
+let V={"tower.html": "18a2edd6", "grimoire.html": "34cb5131", "detektei.html": "55373548", "lernspiele.html": "86665704", "schloss.html": "4fdbb61c", "boss.html": "96d54030"};const adr=f=>V[f]?f+"?v="+V[f]:f;
 const versions=()=>{const a=new AbortController();setTimeout(()=>a.abort(),4000);return fetch("versions.json?"+Date.now(),{cache:"no-store",signal:a.signal}).then(r=>r.ok?r.json():{}).then(v=>{V={...V,...v}}).catch(()=>{})};
 const pret=versions();addEventListener("pageshow",e=>{if(e.persisted)versions()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)versions()});
 const pris=new Set(),avance=n=>{const f=adr(n);if(!pris.has(f)){pris.add(f);return fetch(f).then(r=>r.blob()).catch(()=>pris.delete(f))}};
