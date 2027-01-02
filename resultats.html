@@ -123,7 +123,7 @@ D1:[],D2:["Gut zuhören"],D3:["Wortschatz","Verben: Präsens","Verben: Perfekt, 
 F1:[],F2:[],F3:["Vocabulaire","Verbes : présent","Verbes : passé composé","Verbes : futur, impératif","Articles et noms","Adjectifs","Petits mots (mon, à, je …)","Orthographe et sons","Phrases","Mélanges"],F4:["Textes du Grimoire","Textes du livre 7","Textes du livre 8"]};
 // propositions pour les tests de Julien, en plus des sous-catégories (il peut écrire autre chose)
 const PLUS={D1:["Erzählen","Dialog","Gedicht","Vorlesen"],D2:["Hörtext","Anweisungen"],D3:["Text schreiben"],D4:["Lesetext"],F1:["Raconter","Dialogue","Poème","Lire à voix haute"],F2:["Texte écouté","Consignes"],F3:["Écrire un texte"],F4:["Texte à lire"]};
-const SEUILS=[["A+",91.8],["A",83.32],["B+",74.99],["B",66.66],["C+",58.33],["C",50],["D",0]],MINI=10,POIDS=50;
+const SEUILS=[["A+",91.8],["A",83.32],["B+",74.99],["B",66.66],["C+",58.33],["C",50],["D",0]],MINI=10,POIDS=20;
 const COUL={"D":"FF6B6B","C":"FB8C39","C+":"F1DF59","B":"FFFF00","B+":"CAD050","A":"92D050","A+":"00B050"};
 const note=(p,s)=>s<MINI?"/":SEUILS.find(x=>100*p/s>=x[1])[0];
 const DRG={"Wortschatz":1,"Artikel":5,"Wortarten":8,"Mehrzahl":5,"Präsens":2,"Präsens: unregelmäßige Verben":2,"Satzbau":8,"Gegenteil":6,"Adjektive":6,"Präpositionen":7,"Groß oder klein?":9,"Wem gehört es?":7,"i oder ie?":9,"Ableiten: ä und äu":9,"Satzzeichen":8,"W-Fragen":8,"Nomen ordnen":5,"Verben mit Vorsilben":2,"Wort verlängern":9,"Adjektive vor dem Nomen":6,"Perfekt":3,"Doppellaute":9,"Wörtliche Rede":8,"Wortfeld „sagen“":1,"Subjekt und Prädikat":8,"Zusammengesetzte Nomen":5,"Imperativ":4,"Dehnungs-h":9,"Warum? – weil":8,"kein oder nicht?":7,"haben und sein":2,"Pronomen":7,"Gefühle mit weil":8,"Satzglieder":8,"Modalverben":4,"Präteritum: regelmäßige Verben":3,"Silben schwingen":9,"Merkwörter mit V":9,"Wortbausteine":1,"Steigerung":6,"Präteritum: unregelmäßige Verben":3,"ck und tz":9,"Mein Körper":1};
@@ -190,7 +190,7 @@ function classeur(l,old){
  kl.p(4,9,"Note",{f:[11,1],r:K.entete,b:"kkkk"}).p(4,10,"%",{f:[11,1],r:K.entete,b:"kkkk"});
  S.forEach(([g,v],i)=>kl.p(5+i,9,g,{r:({...COUL,D:"FF0000"})[g],b:"kkkk"}).p(5+i,10,i<6?v:"<50",{r:"FFFFFF",b:"kkkk",a:"right"},i<6?0:'"<"&J10'));kl.p(11,10,"<"+S[5][1],{r:"FFFFFF",b:"kkkk",a:"right"},'"<"&J10');
  kl.p(14,10,poids,{f:[14,1],r:"FFFF00",b:"kkkk"}).p(15,10,mini,{f:[14,1],r:"FFFF00",b:"kkkk"});
- ec(5,12,"Dës % kënnen ugepasst ginn!");ec(14,12,"% : poids des jeux dans la moyenne globale. Le reste vient de tes tests.");ec(15,12,"exercices au minimum dans les jeux pour avoir une note.");
+ ec(5,12,"Dës % kënnen ugepasst ginn!");ec(14,12,"% : poids des jeux dans la moyenne globale. Le reste vient de tes tests. Réglage de départ : 20.");ec(15,12,"exercices au minimum dans les jeux pour avoir une note.");
  ["Tes propres tests, comme dans ton fichier :","1. Ouvre la page de la compétence, en bas.","2. Kompetenz auswielen (liste) et titre du test en dessous.","3. Items pro Kompetenz uginn.","4. Items/Elève ausfëllen. Case vide = absent, 0 = zéro point.","Les cases jaunes sont pour toi. Les autres se calculent toutes seules."].forEach((t,i)=>ec(17+i,9,t));
  const seuil=n=>`Klass!$J$${n}`;
  // --- Daten (cachée) : points et exercices de chaque élève par sous-catégorie
@@ -262,7 +262,7 @@ async function lisAncien(buf){const u=new Uint8Array(buf),v=new DataView(buf),D=
  const lis=async n=>{const m={};if(!S[n])return m;for(const c of tous(await xml(S[n]),"c")){const t=c.getAttribute("t"),w=tous(c,"v")[0],x=t==="inlineStr"?texte(c):!w?"":t==="s"?ch[+w.textContent]:t==="str"||t==="e"?w.textContent:+w.textContent;m[c.getAttribute("r")]={v:x,f:tous(c,"f").length>0}}return m};
  const g=(m,a)=>m[a]?m[a].v:"",k=await lis("Klass"),o={noms:[],seuils:[],tests:{},mains:{},nt:0};if(g(k,"C3")!=="Numm"||!S[ONG.M2])throw Error("autre fichier");
  let n=0;while(g(k,"B"+(n+4))!==""){n++}for(let i=0;i<n;i++){const x=String(g(k,"C"+(i+4))).trim();o.noms.push(/^Schüler \d+$/.test(x)?"":x)}while(o.noms.length>20&&!o.noms.at(-1))o.noms.pop();
- for(let i=0;i<6;i++)o.seuils.push(g(k,"J"+(5+i)));const nb=(a,d)=>typeof g(k,a)==="number"?g(k,a):d;o.poids=Math.min(100,Math.max(0,nb("J14",POIDS)));o.mini=nb("J15",MINI);
+ for(let i=0;i<6;i++)o.seuils.push(g(k,"J"+(5+i)));const nb=(a,d)=>typeof g(k,a)==="number"?g(k,a):d;o.poids=Math.min(100,Math.max(0,nb("J14",POIDS)));if(o.poids===50&&!/départ/.test(g(k,"L14")))o.poids=POIDS/* fichier d’avant le 2 janv. 2027 : 50 était le réglage de départ */;o.mini=nb("J15",MINI);
  const b=await lis("Bilan"),col1=[...Object.keys(b)].filter(a=>/^[A-Z]+4$/.test(a)&&b[a].v==="Note fir de Bilan").map(a=>numC(a.slice(0,-1))).sort((x,y)=>x-y);
  if(col1.length===12)CK.forEach((c,i)=>{const z=o.mains[c]=[];for(let j=0;j<n;j++){const x=b[col(col1[i])+(j+5)];z.push(x&&!x.f&&x.v!==""?String(x.v):"")}});
  for(const c of CK){const m=await lis(ONG[c]);let a=0,f=0;for(const r in m){const q=/^([A-Z]+)1$/.exec(r);if(q&&m[r].v===TT)a=numC(q[1]);if(q&&m[r].v==="Total")f=numC(q[1])}if(!a||f<=a)throw Error("page "+ONG[c]);
